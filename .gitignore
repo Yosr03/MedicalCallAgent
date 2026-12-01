@@ -1,0 +1,103 @@
+# Python environments
+.venv/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.streamlit/secrets.toml
+credentials.json
+secrets.json
+
+# Local backups and logs
+backups/
+logs/
+*.log
+*.bak
+*.backup
+*.before_*
+*.before-*
+*_backup*
+*_ARCHIVED.txt
+
+# Audio recordings and generated audio
+data/audio/
+*.wav
+*.mp3
+*.flac
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Model artifacts - excluded by default
+models/*
+!models/xlmr_language_classifier.joblib
+!models/multi_intent_augmented.joblib
+
+# Large pretrained model files
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Temporary evaluation output
+evaluation/
+*.tmp
+*.temp
+
+# Historical source mutation scripts
+scripts/fix_*.py
+scripts/patch_*.py
+scripts/repair_*.py
+scripts/restore_*.py
+scripts/connect_*.py
+scripts/extend_*.py
+scripts/improve_*.py
+scripts/integrate_*.py
+scripts/finalize_*.py
+scripts/complete_v3_context.py
+scripts/prepare_multilingual_integration.py
+scripts/create_*router*.py
+scripts/create_*handler*.py
+scripts/create_*interpreter*.py
+scripts/create_*interruptions*.py
+scripts/create_*adapter*.py
+scripts/create_*safety*.py
+scripts/create_*clarification*.py
+scripts/create_medical_consistency.py
+scripts/create_safe_exam_pipeline.py
+
+# Historical source snapshots
+src/**/*_before_*.py
+
+# Unreviewed local diagnostic report
+data/exams/diagnostic_wp4_realiste.txt

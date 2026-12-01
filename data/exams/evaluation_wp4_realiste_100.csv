@@ -1,0 +1,101 @@
+﻿type,phrase,expected_exam_id,expected_status
+identification,Le docteur veut regarder mon genou droit avec une IRM,EX011,matched
+identification,Il me faut une IRM pour le genou gauche,EX012,matched
+identification,Je dois faire une radio du genou du cote droit,EX013,matched
+identification,Je voudrais une mammo des deux seins,EX010,matched
+identification,On m'a demande un scanner des poumons,EX004,matched
+identification,J'ai besoin d'une radio pour mes poumons,EX006,matched
+identification,Je dois faire une echo de la thyroide,EX009,matched
+identification,Mon medecin veut un scanner des arteres pulmonaires,EX108,matched
+identification,Je dois faire une IRM de l'hypophyse,EX083,matched
+identification,On m'a prescrit un scanner des voies urinaires,EX115,matched
+identification,Je dois passer un scanner des coronaires,EX125,matched
+identification,Je voudrais une echo du coeur,EX081,matched
+identification,"Je dois faire une IRM du genou, sans precision du cote",EX001,matched
+identification,"C'est pour mon genou gauche, une IRM",EX012,matched
+identification,C'est mon genou droit qu'il faut examiner en IRM,EX011,matched
+identification,Le medecin veut une radiographie de mon genou droit,EX013,matched
+identification,Je voudrais faire une radiographie pulmonaire,EX006,matched
+identification,C'est une echographie pour ma glande thyroide,EX009,matched
+identification,Le pneumologue m'a prescrit un scanner thoracique,EX004,matched
+identification,Je dois passer une mammographie des deux cotes,EX010,matched
+identification,J'ai une prescription pour une IRM de mon genou droit,EX011,matched
+identification,Est-ce que je peux reserver une IRM du genou gauche ?,EX012,matched
+identification,J'ai mal au genou droit et le medecin demande une radio,EX013,matched
+identification,Je cherche un rendez-vous pour une radio du thorax,EX006,matched
+identification,C'est pour verifier ma thyroide avec une echographie,EX009,matched
+identification,Il faut scanner mon thorax,EX004,matched
+identification,Le radiologue m'a demande une mammo bilaterale,EX010,matched
+identification,Mon ordonnance parle d'une IRM de la glande hypophysaire,EX083,matched
+identification,Je dois faire une echographie cardiaque,EX081,matched
+identification,Je cherche un rendez-vous pour un scanner coronaire,EX125,matched
+identification,Je dois faire un examen scanner des voies urinaires,EX115,matched
+identification,On doit examiner mes arteres pulmonaires au scanner,EX108,matched
+identification,Je dois passer une IRM au niveau du genou droit,EX011,matched
+identification,Le genou gauche est concerne par l'IRM,EX012,matched
+identification,Je veux faire une radio du genou a droite,EX013,matched
+identification,Une radiographie du thorax s'il vous plait,EX006,matched
+identification,Une echo thyroidienne pour mon controle,EX009,matched
+identification,Un scanner au niveau des poumons,EX004,matched
+identification,Une mammographie pour les deux seins,EX010,matched
+identification,Une echographie de mon coeur,EX081,matched
+identification,Une IRM au niveau de l'hypophyse,EX083,matched
+identification,Un scanner pour explorer les voies urinaires,EX115,matched
+identification,Un scanner des arteres du coeur,EX125,matched
+identification,Un angioscanner des poumons,EX108,matched
+identification,"IRM genou droit, c'est sur mon ordonnance",EX011,matched
+identification,"IRM genou gauche, je veux un rendez-vous",EX012,matched
+identification,"Radio genou droit, je voudrais une date",EX013,matched
+identification,Radio thorax pour cette semaine,EX006,matched
+identification,"Echo thyroide, c'est pour un bilan",EX009,matched
+identification,"Scanner poumons, c'est assez urgent",EX004,matched
+identification,"Mammo des deux seins, j'ai une ordonnance",EX010,matched
+identification,"Echo cardiaque, je cherche un rendez-vous",EX081,matched
+identification,"IRM hypophyse, c'est ce que le docteur a ecrit",EX083,matched
+identification,"Scanner urinaire, j'ai une prescription",EX115,matched
+identification,"Scanner coronaires, pour un controle",EX125,matched
+identification,"Scanner arteres pulmonaires, pour un bilan",EX108,matched
+identification,Mon docteur m'envoie faire une IRM du genou droit,EX011,matched
+identification,Je dois verifier le genou gauche par IRM,EX012,matched
+identification,Le genou droit doit etre radiographie,EX013,matched
+identification,Mon medecin veut une radio de ma cage thoracique,EX006,matched
+identification,On veut regarder ma thyroide par echographie,EX009,matched
+identification,Je cherche un scanner pour examiner les poumons,EX004,matched
+identification,J'ai une prescription de mammographie bilaterale,EX010,matched
+identification,Le cardiologue m'a prescrit une echographie du coeur,EX081,matched
+identification,Je cherche une IRM pour explorer l'hypophyse,EX083,matched
+identification,Le docteur a demande un scanner des voies urinaires,EX115,matched
+identification,Je cherche un scanner pour examiner les coronaires,EX125,matched
+identification,Il faut verifier les arteres pulmonaires par scanner,EX108,matched
+identification,C'est une IRM pour le genou de droite,EX011,matched
+identification,C'est une IRM pour le genou de gauche,EX012,matched
+ambiguity,Je veux une IRM du genou,,clarification
+ambiguity,Je veux une radio du genou,,clarification
+ambiguity,Je dois faire une IRM mais je ne sais plus de quelle partie,,clarification
+ambiguity,Je voudrais un scanner mais je ne sais pas lequel,,clarification
+ambiguity,Mon medecin a prescrit un examen d'imagerie,,clarification
+ambiguity,Je veux une IRM du genou droit ou gauche,,clarification
+ambiguity,Je voudrais une radio ou un scanner du thorax,,clarification
+ambiguity,Je veux une IRM du genou droit et une radio du thorax,,clarification
+ambiguity,Je veux une IRM du genou droit et une IRM cerebrale,,clarification
+ambiguity,Je veux une radio du thorax et une radio du genou droit,,clarification
+ambiguity,Je veux une IRM du genou droit et une IRM du genou gauche,,clarification
+ambiguity,Je veux une IRM du genou droit mais aussi une IRM du cerveau,,clarification
+ambiguity,Je ne veux pas une IRM du genou droit,,clarification
+ambiguity,Je crois que c'est une radio du genou droit,,clarification
+ambiguity,Je ne sais pas si c'est une radio ou une IRM,,clarification
+ambiguity,Je voulais une IRM du genou gauche finalement droit,,clarification
+ambiguity,Je veux une radio du genou droit pas gauche,,clarification
+ambiguity,Je veux une IRM du genou droit et gauche,,clarification
+ambiguity,Je souhaite une mammographie mais je ne sais pas laquelle,,clarification
+ambiguity,Je veux une radio du thorax et peut etre un scanner,,clarification
+ambiguity,Je ne sais plus si c'est le genou droit ou gauche,,clarification
+ambiguity,Le docteur m'a parle d'une IRM ou d'un scanner,,clarification
+ambiguity,Je veux une echographie mais je ne sais pas ou,,clarification
+ambiguity,Je voudrais une IRM du genou et du cerveau,,clarification
+ambiguity,Je dois faire une radio du thorax et du genou,,clarification
+ambiguity,"Je veux une IRM du genou droit, ou peut etre gauche",,clarification
+ambiguity,Le medecin a change la prescription du genou gauche au droit,,clarification
+ambiguity,Je cherche un rendez-vous mais je n'ai pas mon ordonnance,,clarification
+ambiguity,Je voudrais une IRM du genou droit et un autre examen,,clarification
+ambiguity,Je ne connais pas le nom exact de mon examen,,clarification

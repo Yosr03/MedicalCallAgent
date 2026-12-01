@@ -1,0 +1,37 @@
+﻿text,book_appointment,cancel_appointment,reschedule_appointment,ask_information,human_transfer,emergency
+I want to book an MRI appointment.,1,0,0,0,0,0
+Can I schedule a knee MRI?,1,0,0,0,0,0
+I need an appointment for a CT scan.,1,0,0,0,0,0
+I would like to book an ultrasound.,1,0,0,0,0,0
+Can you arrange a chest X-ray?,1,0,0,0,0,0
+Please cancel my appointment.,0,1,0,0,0,0
+I need to cancel my MRI booking.,0,1,0,0,0,0
+Can you cancel my appointment tomorrow?,0,1,0,0,0,0
+I would like to cancel my CT scan.,0,1,0,0,0,0
+Please remove my existing booking.,0,1,0,0,0,0
+I want to reschedule my appointment.,0,0,1,0,0,0
+Can I postpone my MRI?,0,0,1,0,0,0
+I need to change my appointment date.,0,0,1,0,0,0
+Can you move my CT scan to Friday?,0,0,1,0,0,0
+I would like another appointment time.,0,0,1,0,0,0
+What documents should I bring?,0,0,0,1,0,0
+What are your opening hours?,0,0,0,1,0,0
+Where is your imaging center?,0,0,0,1,0,0
+Do I need to fast before the scan?,0,0,0,1,0,0
+How should I prepare for an MRI?,0,0,0,1,0,0
+I want to speak with a human agent.,0,0,0,0,1,0
+Can you transfer me to a secretary?,0,0,0,0,1,0
+I need to talk to a receptionist.,0,0,0,0,1,0
+Please connect me to an operator.,0,0,0,0,1,0
+I cannot breathe.,0,0,0,0,0,1
+I have severe chest pain.,0,0,0,0,0,1
+I am bleeding heavily.,0,0,0,0,0,1
+Someone has lost consciousness.,0,0,0,0,0,1
+Book an MRI and tell me which documents to bring.,1,0,0,1,0,0
+Cancel my appointment and tell me your opening hours.,0,1,0,1,0,0
+Reschedule my scan and connect me to a secretary.,0,0,1,0,1,0
+I need an ultrasound appointment and your address.,1,0,0,1,0,0
+I cannot breathe and need an MRI.,1,0,0,0,0,1
+I have severe chest pain and want to speak to a person.,0,0,0,0,1,1
+I do not want to cancel my appointment.,0,0,0,0,0,0
+I am not booking an appointment today.,0,0,0,0,0,0

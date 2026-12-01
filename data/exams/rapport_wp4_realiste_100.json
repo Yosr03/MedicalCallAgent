@@ -1,0 +1,14 @@
+{
+  "evaluation_type": "manually_authored_synthetic_phrases",
+  "catalogue_size": 180,
+  "identification_cases": 70,
+  "top1_correct": 64,
+  "top1_accuracy": 91.43,
+  "decision_correct": 43,
+  "decision_accuracy": 61.43,
+  "ambiguity_cases": 30,
+  "ambiguity_correct": 30,
+  "ambiguity_accuracy": 100.0,
+  "booking_authorized_without_confirmation": 0,
+  "top1_target_85_met": true
+}

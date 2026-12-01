@@ -1,0 +1,12 @@
+{
+  "catalogue_size": 180,
+  "evaluation_type": "synthetic_template_regression",
+  "identification_cases": 100,
+  "top1_correct": 100,
+  "top1_accuracy": 100.0,
+  "decision_matched_correct": 95,
+  "ambiguity_cases": 10,
+  "ambiguity_safe": 10,
+  "booking_authorized_true": 0,
+  "top1_target_85_met_on_synthetic_set": true
+}

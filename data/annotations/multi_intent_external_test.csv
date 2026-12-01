@@ -1,0 +1,25 @@
+﻿text,book_appointment,cancel_appointment,reschedule_appointment,ask_information,human_transfer,emergency
+Could you find me an available slot for a brain MRI?,1,0,0,0,0,0
+I need to arrange a mammography examination.,1,0,0,0,0,0
+Is it possible to get an X-ray appointment next week?,1,0,0,0,0,0
+Please help me schedule an abdominal ultrasound.,1,0,0,0,0,0
+"I no longer need my appointment, please cancel it.",0,1,0,0,0,0
+Could you delete my reservation for Monday?,0,1,0,0,0,0
+I would like to withdraw my booking.,0,1,0,0,0,0
+Can we shift my appointment to next Tuesday?,0,0,1,0,0,0
+I need a different date for my MRI booking.,0,0,1,0,0,0
+Please move my examination to the afternoon.,0,0,1,0,0,0
+"My appointment is too early, can we change it?",0,0,1,0,0,0
+Do you accept patients on Sundays?,0,0,0,1,0,0
+Is there any special preparation for a CT scan?,0,0,0,1,0,0
+Which identification papers are required?,0,0,0,1,0,0
+Let me talk directly to your staff.,0,0,0,0,1,0
+I would prefer to speak to a real person.,0,0,0,0,1,0
+My father is struggling to breathe.,0,0,0,0,0,1
+There is a lot of blood and it will not stop.,0,0,0,0,0,1
+My mother suddenly collapsed and is unresponsive.,0,0,0,0,0,1
+I need a mammogram appointment and directions to your clinic.,1,0,0,1,0,0
+Please change my appointment and explain the preparation.,0,0,1,1,0,0
+Cancel my scan and put me through to the receptionist.,0,1,0,0,1,0
+Please do not cancel my appointment.,0,0,0,0,0,0
+"I am only asking about MRI prices, not making a booking.",0,0,0,1,0,0

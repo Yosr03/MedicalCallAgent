@@ -1,0 +1,56 @@
+﻿exam_id,laterality_required,allowed_lateralities
+EX001,True,Droite|Gauche|Bilatérale
+EX002,False,Non applicable
+EX003,False,Non applicable
+EX004,False,Non applicable
+EX005,False,Non applicable
+EX006,False,Non applicable
+EX007,True,Droite|Gauche|Bilatérale
+EX008,False,Non applicable
+EX009,False,Non applicable
+EX010,True,Bilatérale
+EX011,True,Droite
+EX012,True,Gauche
+EX013,True,Droite
+EX014,True,Gauche
+EX015,True,Gauche
+EX016,True,Droite|Gauche
+EX017,True,Droite|Gauche
+EX018,True,Droite|Gauche
+EX019,True,Droite|Gauche
+EX020,True,Droite|Gauche
+EX021,False,Non applicable
+EX022,False,Non applicable
+EX023,False,Non applicable
+EX024,False,Non applicable
+EX025,False,Non applicable
+EX026,False,Non applicable
+EX027,False,Non applicable
+EX028,True,Droite|Gauche
+EX029,True,Droite|Gauche
+EX030,True,Droite|Gauche
+EX031,True,Droite|Gauche
+EX032,True,Droite|Gauche
+EX033,False,Non applicable
+EX034,False,Non applicable
+EX035,False,Non applicable
+EX036,True,Droite|Gauche|Bilatérale
+EX037,True,Droite|Gauche|Bilatérale
+EX038,False,Non applicable
+EX039,False,Non applicable
+EX040,False,Non applicable
+EX041,True,Droite|Gauche|Bilatérale
+EX042,True,Droite|Gauche|Bilatérale
+EX043,False,Non applicable
+EX044,False,Non applicable
+EX045,False,Non applicable
+EX046,True,Droite|Gauche|Bilatérale
+EX047,True,Droite|Gauche|Bilatérale
+EX048,True,Droite|Gauche|Bilatérale
+EX049,False,Non applicable
+EX050,False,Non applicable
+EX051,False,Non applicable
+EX052,False,Non applicable
+EX053,False,Non applicable
+EX054,True,Droite|Gauche|Bilatérale
+EX055,True,Droite|Gauche|Bilatérale

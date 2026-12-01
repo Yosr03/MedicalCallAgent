@@ -1,0 +1,552 @@
+﻿text,book_appointment,cancel_appointment,reschedule_appointment,ask_information,human_transfer,emergency
+I have sudden weakness and trouble speaking and I want an imaging appointment.,1,0,0,0,0,1
+I would like to schedule a CT scan.,1,0,0,0,0,0
+I want to withdraw my appointment.,0,1,0,0,0,0
+I would like to schedule a abdominal ultrasound.,1,0,0,0,0,0
+I am struggling to breathe.,0,0,0,0,0,1
+Can we rearrange the appointment I booked yesterday for next week?,0,0,1,0,0,0
+Please cancel my scheduled MRI and tell me when the results will be ready.,0,1,0,1,0,0
+Please move my appointment to another day and give me the clinic address.,0,0,1,1,0,0
+I would like to schedule a mammogram.,1,0,0,0,0,0
+I do not need anything else.,0,0,0,0,0,0
+I would like to call off tomorrow's scan.,0,1,0,0,0,0
+I want to reschedule my appointment.,0,0,1,0,0,0
+I would like to schedule a pelvic ultrasound.,1,0,0,0,0,0
+Could you remove the appointment I booked yesterday from the schedule?,0,1,0,0,0,0
+Could you connect me with an employee?,0,0,0,0,1,0
+I would like to schedule a spinal MRI.,1,0,0,0,0,0
+Move my appointment next Monday to next week and let me speak to a secretary.,0,0,1,0,1,0
+I need to cancel my MRI booking.,0,1,0,0,0,0
+Someone here has collapsed and is unconscious.,0,0,0,0,0,1
+Please move my imaging appointment to another day and explain which documents I need.,0,0,1,1,0,0
+Please cancel my appointment next Monday and tell me about the preparation instructions.,0,1,0,1,0,0
+Please move my examination to another day.,0,0,1,0,0,0
+Is there a free appointment for a CT scan?,1,0,0,0,0,0
+Can you fit me in for a abdominal ultrasound?,1,0,0,0,0,0
+Could I arrange a pelvic ultrasound?,1,0,0,0,0,0
+Could I arrange a chest X-ray?,1,0,0,0,0,0
+Where is the imaging department located?,0,0,0,1,0,0
+Please help me reserve a slot for a brain MRI.,1,0,0,0,0,0
+Please arrange a shoulder MRI and tell me about the preparation instructions.,1,0,0,1,0,0
+Can we rearrange my appointment for next week?,0,0,1,0,0,0
+"Cancel my examination, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+Reschedule my scan and connect me to a secretary.,0,0,1,0,1,0
+I would like to change the date of my scheduled MRI.,0,0,1,0,0,0
+Please cancel my appointment and tell me when the results will be ready.,0,1,0,1,0,0
+I would like to schedule a knee MRI.,1,0,0,0,0,0
+Could you reschedule my examination?,0,0,1,0,0,0
+Please move my examination to another day and tell me when the results will be ready.,0,0,1,1,0,0
+What are your weekend working hours?,0,0,0,1,0,0
+I need an appointment for a CT scan.,1,0,0,0,0,0
+I would like to schedule a shoulder MRI.,1,0,0,0,0,0
+That is all for now.,0,0,0,0,0,0
+Move my existing booking to next week and let me speak to a secretary.,0,0,1,0,1,0
+Cancel my scheduled MRI and transfer me to reception.,0,1,0,0,1,0
+I will not be attending. Please cancel my appointment next Monday.,0,1,0,0,0,0
+Please move my appointment to another day and explain your weekend opening hours.,0,0,1,1,0,0
+Please arrange a abdominal ultrasound and explain which documents I need.,1,0,0,1,0,0
+I need to cancel my existing booking.,0,1,0,0,0,0
+Do not cancel my imaging appointment; move it to Friday instead.,0,0,1,0,0,0
+I am bleeding heavily and feel faint and I need to speak to someone.,0,0,0,0,1,1
+I am not cancelling my imaging appointment. What documents should I bring?,0,0,0,1,0,0
+Please move my imaging appointment to another day.,0,0,1,0,0,0
+I am bleeding heavily and feel faint.,0,0,0,0,0,1
+I need to make an appointment for a spinal MRI.,1,0,0,0,0,0
+Please do not change my scheduled MRI.,0,0,0,0,0,0
+Could I arrange a mammogram?,1,0,0,0,0,0
+Cancel my existing booking and find me another appointment.,1,1,0,0,0,0
+Please arrange a chest X-ray and tell me when the clinic opens.,1,0,0,1,0,0
+Could I speak with a receptionist?,0,0,0,0,1,0
+Is fasting required before an ultrasound?,0,0,0,1,0,0
+Please help me reserve a slot for a chest X-ray.,1,0,0,0,0,0
+Please move my appointment next Monday to another day and give me the clinic address.,0,0,1,1,0,0
+I have severe difficulty breathing and I need to speak to someone.,0,0,0,0,1,1
+Yes.,0,0,0,0,0,0
+Do not cancel my appointment; move it to Friday instead.,0,0,1,0,0,0
+Please do not change my imaging appointment.,0,0,0,0,0,0
+My relative is unconscious and not responding and I want an imaging appointment.,1,0,0,0,0,1
+Please arrange a brain MRI and explain which documents I need.,1,0,0,1,0,0
+Please remove my existing booking.,0,1,0,0,0,0
+I suddenly cannot move one side of my body and I need to speak to someone.,0,0,0,0,1,1
+What should I bring to the examination?,0,0,0,1,0,0
+Could you reschedule my imaging appointment?,0,0,1,0,0,0
+Someone here has collapsed and is unconscious and I need to speak to someone.,0,0,0,0,1,1
+"I want to keep my existing booking, but tell me your opening hours.",0,0,0,1,0,0
+I would like to schedule a brain MRI.,1,0,0,0,0,0
+Arrange a pelvic ultrasound and connect me to reception.,1,0,0,0,1,0
+I want a human operator instead.,0,0,0,0,1,0
+I would like to call off my appointment.,0,1,0,0,0,0
+Please arrange a mammogram and explain which documents I need.,1,0,0,1,0,0
+Cancel my examination and schedule a replacement appointment.,1,1,0,0,0,0
+I need to cancel my examination.,0,1,0,0,0,0
+I need to make an appointment for a CT scan.,1,0,0,0,0,0
+I am not cancelling my appointment next Monday. What documents should I bring?,0,0,0,1,0,0
+Could I arrange a dental X-ray?,1,0,0,0,0,0
+I need a different time for my existing booking.,0,0,1,0,0,0
+When does the clinic open?,0,0,0,1,0,0
+Could I arrange a shoulder MRI?,1,0,0,0,0,0
+"Cancel my appointment next Monday, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+My father suddenly became unconscious.,0,0,0,0,0,1
+Please move my appointment next Monday to another day and explain whether a referral is required.,0,0,1,1,0,0
+I would like to call off my examination.,0,1,0,0,0,0
+Please cancel my scheduled MRI.,0,1,0,0,0,0
+Cancel my appointment next Monday and transfer me to reception.,0,1,0,0,1,0
+My relative is unconscious and not responding and I need to speak to someone.,0,0,0,0,1,1
+I have severe chest pain and want to speak to a person.,0,0,0,0,1,1
+I need to cancel the appointment I booked yesterday.,0,1,0,0,0,0
+Cancel my examination and transfer me to reception.,0,1,0,0,1,0
+I want to book an MRI appointment.,1,0,0,0,0,0
+Can I postpone my MRI?,0,0,1,0,0,0
+I have sudden severe chest pain and I need to speak to someone.,0,0,0,0,1,1
+I need to talk to a receptionist.,0,0,0,0,1,0
+Please arrange a abdominal ultrasound and tell me when the results will be ready.,1,0,0,1,0,0
+I suddenly cannot move one side of my body and I want an imaging appointment.,1,0,0,0,0,1
+Is there a free appointment for a mammogram?,1,0,0,0,0,0
+Please help me reserve a slot for a abdominal ultrasound.,1,0,0,0,0,0
+I would like an appointment for a knee MRI next week.,1,0,0,0,0,0
+Please move the appointment I booked yesterday to another day and explain which documents I need.,0,0,1,1,0,0
+What is the procedure for changing a booking?,0,0,0,1,0,0
+I need a different time for my appointment next Monday.,0,0,1,0,0,0
+I want to withdraw my existing booking.,0,1,0,0,0,0
+Please arrange a pelvic ultrasound and explain whether a referral is required.,1,0,0,1,0,0
+Do I need to fast before the scan?,0,0,0,1,0,0
+Please arrange a spinal MRI and explain whether a referral is required.,1,0,0,1,0,0
+Arrange a brain MRI and connect me to reception.,1,0,0,0,1,0
+Could you remove my appointment next Monday from the schedule?,0,1,0,0,0,0
+What documents should I bring?,0,0,0,1,0,0
+"I want to keep tomorrow's scan, but tell me your opening hours.",0,0,0,1,0,0
+Can I make a booking for an abdominal ultrasound?,1,0,0,0,0,0
+Could you provide the clinic's location?,0,0,0,1,0,0
+I will not be attending. Please cancel my imaging appointment.,0,1,0,0,0,0
+I need to move my appointment to next month.,0,0,1,0,0,0
+Please help me reserve a slot for a pelvic ultrasound.,1,0,0,0,0,0
+I would like to change the date of tomorrow's scan.,0,0,1,0,0,0
+Do not cancel my scheduled MRI; move it to Friday instead.,0,0,1,0,0,0
+I would like to change the date of the appointment I booked yesterday.,0,0,1,0,0,0
+"Schedule a dental X-ray, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+What is the difference between MRI and CT?,0,0,0,1,0,0
+My breathing has become extremely difficult and I want an imaging appointment.,1,0,0,0,0,1
+Please cancel my imaging appointment and explain which documents I need.,0,1,0,1,0,0
+I have severe difficulty breathing and I want an imaging appointment.,1,0,0,0,0,1
+I need a different time for my examination.,0,0,1,0,0,0
+I am not cancelling my examination. What documents should I bring?,0,0,0,1,0,0
+"Cancel my scheduled MRI, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+I do not wish to cancel tomorrow's scan.,0,0,0,0,0,0
+I need to cancel tomorrow's scan.,0,1,0,0,0,0
+Please cancel my appointment and give me the clinic address.,0,1,0,1,0,0
+Could I arrange a abdominal ultrasound?,1,0,0,0,0,0
+I would like to call off my appointment next Monday.,0,1,0,0,0,0
+Many thanks for your help.,0,0,0,0,0,0
+I do not wish to cancel my appointment.,0,0,0,0,0,0
+"I want to keep my appointment, but tell me your opening hours.",0,0,0,1,0,0
+I would like an appointment for a spinal MRI next week.,1,0,0,0,0,0
+Please arrange a dental X-ray and give me the clinic address.,1,0,0,1,0,0
+Cancel the appointment I booked yesterday and transfer me to reception.,0,1,0,0,1,0
+Which documents are required?,0,0,0,1,0,0
+Could you reschedule my existing booking?,0,0,1,0,0,0
+Please arrange a chest X-ray and explain which documents I need.,1,0,0,1,0,0
+Do not cancel my appointment next Monday; move it to Friday instead.,0,0,1,0,0,0
+"Schedule a spinal MRI, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Please arrange a pelvic ultrasound and give me the clinic address.,1,0,0,1,0,0
+Are you open on public holidays?,0,0,0,1,0,0
+Is parking available near the center?,0,0,0,1,0,0
+Good morning.,0,0,0,0,0,0
+Could you reschedule the appointment I booked yesterday?,0,0,1,0,0,0
+Cancel my appointment and make a fresh booking.,1,1,0,0,0,0
+How should I prepare for an MRI?,0,0,0,1,0,0
+Please arrange a mammogram and tell me when the clinic opens.,1,0,0,1,0,0
+What is the cost of a CT scan?,0,0,0,1,0,0
+Please arrange a CT scan and explain which documents I need.,1,0,0,1,0,0
+Please arrange a brain MRI and tell me when the clinic opens.,1,0,0,1,0,0
+Please arrange a mammogram and explain whether a referral is required.,1,0,0,1,0,0
+Cancel my scheduled MRI and schedule a replacement appointment.,1,1,0,0,0,0
+I have already received the confirmation.,0,0,0,0,0,0
+Arrange a abdominal ultrasound and connect me to reception.,1,0,0,0,1,0
+Move my examination to next week and let me speak to a secretary.,0,0,1,0,1,0
+I have severe chest pain.,0,0,0,0,0,1
+No.,0,0,0,0,0,0
+"I won't be attending my scan, please cancel it.",0,1,0,0,0,0
+Cancel my scheduled MRI and make a fresh booking.,1,1,0,0,0,0
+Please cancel my examination and tell me when the results will be ready.,0,1,0,1,0,0
+I need assistance from a human operator.,0,0,0,0,1,0
+I need to cancel my appointment next Monday.,0,1,0,0,0,0
+I do not wish to cancel my imaging appointment.,0,0,0,0,0,0
+I need to postpone my examination.,0,0,1,0,0,0
+Is there a free appointment for a brain MRI?,1,0,0,0,0,0
+Please cancel my appointment next Monday and explain whether a referral is required.,0,1,0,1,0,0
+Please arrange a CT scan and explain whether a referral is required.,1,0,0,1,0,0
+Could you remove my existing booking from the schedule?,0,1,0,0,0,0
+I need an ultrasound appointment and your address.,1,0,0,1,0,0
+Can you fit me in for a pelvic ultrasound?,1,0,0,0,0,0
+I will not be attending. Please cancel my scheduled MRI.,0,1,0,0,0,0
+I would like to call off my existing booking.,0,1,0,0,0,0
+Arrange a mammogram and connect me to reception.,1,0,0,0,1,0
+Cancel the appointment I booked yesterday and make a fresh booking.,1,1,0,0,0,0
+Do you accept health insurance?,0,0,0,1,0,0
+Cancel my scheduled MRI and find me another appointment.,1,1,0,0,0,0
+I cannot breathe.,0,0,0,0,0,1
+Where is your imaging center?,0,0,0,1,0,0
+I have no further questions.,0,0,0,0,0,0
+Could I arrange a brain MRI?,1,0,0,0,0,0
+Please arrange a shoulder MRI and explain which documents I need.,1,0,0,1,0,0
+I have severe difficulty breathing.,0,0,0,0,0,1
+Cancel the appointment I booked yesterday and schedule a replacement appointment.,1,1,0,0,0,0
+Okay.,0,0,0,0,0,0
+Cancel my examination and find me another appointment.,1,1,0,0,0,0
+I am not cancelling my appointment. What documents should I bring?,0,0,0,1,0,0
+Please help me reserve a slot for a spinal MRI.,1,0,0,0,0,0
+I would like to change the date of my existing booking.,0,0,1,0,0,0
+"Schedule a chest X-ray, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Please help me reserve a slot for a mammogram.,1,0,0,0,0,0
+Please connect me to an operator.,0,0,0,0,1,0
+I am having a seizure.,0,0,0,0,0,1
+Cancel my appointment and find me another appointment.,1,1,0,0,0,0
+Cancel the appointment I booked yesterday and find me another appointment.,1,1,0,0,0,0
+Please cancel my appointment.,0,1,0,0,0,0
+I would like an appointment for a brain MRI next week.,1,0,0,0,0,0
+Could you shift my MRI to a later date?,0,0,1,0,0,0
+Please move my existing booking to another day and explain your weekend opening hours.,0,0,1,1,0,0
+I am not cancelling tomorrow's scan. What documents should I bring?,0,0,0,1,0,0
+What are your opening hours?,0,0,0,1,0,0
+Please change the time of my examination.,0,0,1,0,0,0
+Do not cancel my examination; move it to Friday instead.,0,0,1,0,0,0
+Please move my imaging appointment to another day and tell me when the clinic opens.,0,0,1,1,0,0
+I would like to book an ultrasound.,1,0,0,0,0,0
+Cancel my existing booking and transfer me to reception.,0,1,0,0,1,0
+"Cancel the appointment I booked yesterday, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+Please put me through to reception.,0,0,0,0,1,0
+I need to cancel my scheduled MRI.,0,1,0,0,0,0
+I have sudden severe chest pain and I want an imaging appointment.,1,0,0,0,0,1
+Can you fit me in for a chest X-ray?,1,0,0,0,0,0
+Please arrange a abdominal ultrasound and tell me when the clinic opens.,1,0,0,1,0,0
+I changed my mind.,0,0,0,0,0,0
+Cancel my appointment and tell me your opening hours.,0,1,0,1,0,0
+Can you explain the preparation instructions?,0,0,0,1,0,0
+I don't need to reschedule my imaging appointment.,0,0,0,0,0,0
+I am bleeding heavily.,0,0,0,0,0,1
+Can you cancel my appointment tomorrow?,0,1,0,0,0,0
+Can we rearrange my existing booking for next week?,0,0,1,0,0,0
+Is it possible to postpone my radiology appointment?,0,0,1,0,0,0
+Can you fit me in for a shoulder MRI?,1,0,0,0,0,0
+I would like to reserve a slot for a mammogram.,1,0,0,0,0,0
+Can we rearrange my examination for next week?,0,0,1,0,0,0
+Move the appointment I booked yesterday to next week and let me speak to a secretary.,0,0,1,0,1,0
+I would like an appointment for a shoulder MRI next week.,1,0,0,0,0,0
+I am losing consciousness and I want an imaging appointment.,1,0,0,0,0,1
+Can you fit me in for a spinal MRI?,1,0,0,0,0,0
+I will call again later.,0,0,0,0,0,0
+Please move my scheduled MRI to another day.,0,0,1,0,0,0
+I will not be attending. Please cancel my existing booking.,0,1,0,0,0,0
+What examinations does your center offer?,0,0,0,1,0,0
+Is there a cancellation fee?,0,0,0,1,0,0
+I would like to change the date of my appointment.,0,0,1,0,0,0
+I need a different time for tomorrow's scan.,0,0,1,0,0,0
+"Schedule a mammogram, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Please move the appointment I booked yesterday to another day and explain whether a referral is required.,0,0,1,1,0,0
+Please cancel tomorrow's scan and explain which documents I need.,0,1,0,1,0,0
+I don't need to reschedule tomorrow's scan.,0,0,0,0,0,0
+Please cancel tomorrow's scan and explain your weekend opening hours.,0,1,0,1,0,0
+"Cancel my existing booking, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+Could you reschedule my appointment?,0,0,1,0,0,0
+Please move tomorrow's scan to another day and explain your weekend opening hours.,0,0,1,1,0,0
+Could I arrange a knee MRI?,1,0,0,0,0,0
+Do not cancel tomorrow's scan; move it to Friday instead.,0,0,1,0,0,0
+Please move the appointment I booked yesterday to another day.,0,0,1,0,0,0
+I would like to change the date of my imaging appointment.,0,0,1,0,0,0
+I want to withdraw tomorrow's scan.,0,1,0,0,0,0
+I have sudden severe chest pain.,0,0,0,0,0,1
+My breathing has become extremely difficult and I need to speak to someone.,0,0,0,0,1,1
+Can we rearrange tomorrow's scan for next week?,0,0,1,0,0,0
+I want to withdraw my examination.,0,1,0,0,0,0
+I have uncontrolled heavy bleeding.,0,0,0,0,0,1
+Please arrange a abdominal ultrasound and provide information about the examination.,1,0,0,1,0,0
+Please cancel my imaging appointment and tell me when the clinic opens.,0,1,0,1,0,0
+I have sudden weakness and trouble speaking.,0,0,0,0,0,1
+I need to make an appointment for a pelvic ultrasound.,1,0,0,0,0,0
+Please cancel my scheduled MRI and explain which documents I need.,0,1,0,1,0,0
+Could I arrange a spinal MRI?,1,0,0,0,0,0
+I am not cancelling the appointment I booked yesterday. What documents should I bring?,0,0,0,1,0,0
+I am struggling to breathe and I want an imaging appointment.,1,0,0,0,0,1
+I would like an appointment for a abdominal ultrasound next week.,1,0,0,0,0,0
+"I want to keep my imaging appointment, but tell me your opening hours.",0,0,0,1,0,0
+Please move the appointment I booked yesterday to another day and provide information about the examination.,0,0,1,1,0,0
+Cancel my scheduled MRI and arrange another examination.,1,1,0,0,0,0
+Cancel tomorrow's scan and find me another appointment.,1,1,0,0,0,0
+Cancel tomorrow's scan and arrange another examination.,1,1,0,0,0,0
+Goodbye.,0,0,0,0,0,0
+Please arrange a shoulder MRI and explain your weekend opening hours.,1,0,0,1,0,0
+"Schedule a pelvic ultrasound, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Cancel my imaging appointment and transfer me to reception.,0,1,0,0,1,0
+Could you help me arrange a radiology appointment?,1,0,0,0,0,0
+I will not be attending. Please cancel my appointment.,0,1,0,0,0,0
+How much does the examination cost?,0,0,0,1,0,0
+Please move my appointment next Monday to another day and tell me about the preparation instructions.,0,0,1,1,0,0
+I would rather talk to a real employee.,0,0,0,0,1,0
+Can you fit me in for a CT scan?,1,0,0,0,0,0
+Cancel my scheduled MRI and reserve a different examination.,1,1,0,0,0,0
+I cannot hear you clearly.,0,0,0,0,0,0
+Let me talk to someone at the clinic.,0,0,0,0,1,0
+Please move my existing booking to another day and explain whether a referral is required.,0,0,1,1,0,0
+Could you remove my examination from the schedule?,0,1,0,0,0,0
+I need to speak to your medical secretary.,0,0,0,0,1,0
+Please cancel the appointment I booked yesterday and provide information about the examination.,0,1,0,1,0,0
+I need to get a brain scan scheduled.,1,0,0,0,0,0
+Please arrange a knee MRI and explain whether a referral is required.,1,0,0,1,0,0
+Could you remove my scheduled MRI from the schedule?,0,1,0,0,0,0
+Let me think.,0,0,0,0,0,0
+I need a different time for my appointment.,0,0,1,0,0,0
+Cancel my imaging appointment and arrange another examination.,1,1,0,0,0,0
+Please cancel my examination.,0,1,0,0,0,0
+Do not cancel the appointment I booked yesterday; move it to Friday instead.,0,0,1,0,0,0
+Do not cancel my existing booking; move it to Friday instead.,0,0,1,0,0,0
+I would like an appointment for a pelvic ultrasound next week.,1,0,0,0,0,0
+Please move my scheduled MRI to another day and explain which documents I need.,0,0,1,1,0,0
+I need to make an appointment for a brain MRI.,1,0,0,0,0,0
+Please move my appointment to another day.,0,0,1,0,0,0
+Do I need a referral?,0,0,0,1,0,0
+I am not cancelling my scheduled MRI. What documents should I bring?,0,0,0,1,0,0
+I need to make an appointment for a knee MRI.,1,0,0,0,0,0
+Cancel my imaging appointment and make a fresh booking.,1,1,0,0,0,0
+I am not sure.,0,0,0,0,0,0
+Please cancel my examination and tell me about the preparation instructions.,0,1,0,1,0,0
+I would like an appointment for a mammogram next week.,1,0,0,0,0,0
+Please cancel tomorrow's scan.,0,1,0,0,0,0
+I need to postpone my scheduled MRI.,0,0,1,0,0,0
+How does appointment scheduling work?,0,0,0,1,0,0
+Please arrange a dental X-ray and tell me when the clinic opens.,1,0,0,1,0,0
+"I want to keep my scheduled MRI, but tell me your opening hours.",0,0,0,1,0,0
+Please move tomorrow's scan to another day and tell me when the results will be ready.,0,0,1,1,0,0
+Cancel my appointment next Monday and arrange another examination.,1,1,0,0,0,0
+Cancel my imaging appointment and find me another appointment.,1,1,0,0,0,0
+I do not wish to cancel my existing booking.,0,0,0,0,0,0
+I would like an appointment for a dental X-ray next week.,1,0,0,0,0,0
+Please arrange a knee MRI and explain which documents I need.,1,0,0,1,0,0
+I will not be attending. Please cancel the appointment I booked yesterday.,0,1,0,0,0,0
+Cancel tomorrow's scan and transfer me to reception.,0,1,0,0,1,0
+Please cancel the appointment I booked yesterday.,0,1,0,0,0,0
+Is there a free appointment for a abdominal ultrasound?,1,0,0,0,0,0
+"Schedule a knee MRI, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Please arrange a knee MRI and tell me when the clinic opens.,1,0,0,1,0,0
+Please arrange a CT scan and tell me about the preparation instructions.,1,0,0,1,0,0
+Please cancel the appointment I booked yesterday and explain which documents I need.,0,1,0,1,0,0
+Please do not change tomorrow's scan.,0,0,0,0,0,0
+Please move my imaging appointment to another day and tell me about the preparation instructions.,0,0,1,1,0,0
+I am struggling to breathe and I need to speak to someone.,0,0,0,0,1,1
+Please repeat that.,0,0,0,0,0,0
+Please move tomorrow's scan to another day and explain which documents I need.,0,0,1,1,0,0
+Please arrange a spinal MRI and tell me when the clinic opens.,1,0,0,1,0,0
+I do not wish to cancel the appointment I booked yesterday.,0,0,0,0,0,0
+Can you fit me in for a mammogram?,1,0,0,0,0,0
+Please move my existing booking to another day.,0,0,1,0,0,0
+"I want to keep the appointment I booked yesterday, but tell me your opening hours.",0,0,0,1,0,0
+Arrange a knee MRI and connect me to reception.,1,0,0,0,1,0
+Please move my appointment to another day and tell me when the results will be ready.,0,0,1,1,0,0
+Please do not change my examination.,0,0,0,0,0,0
+I will not be attending. Please cancel my examination.,0,1,0,0,0,0
+Please cancel my existing booking and explain whether a referral is required.,0,1,0,1,0,0
+Could you tell me your business hours?,0,0,0,1,0,0
+Everything is fine.,0,0,0,0,0,0
+Please arrange a brain MRI and tell me when the results will be ready.,1,0,0,1,0,0
+I want to withdraw my imaging appointment.,0,1,0,0,0,0
+"I want to keep my examination, but tell me your opening hours.",0,0,0,1,0,0
+I need to cancel my appointment.,0,1,0,0,0,0
+I would like to call off my scheduled MRI.,0,1,0,0,0,0
+I would prefer to talk to a real person.,0,0,0,0,1,0
+What time do you close?,0,0,0,1,0,0
+Can you fit me in for a dental X-ray?,1,0,0,0,0,0
+I would like an appointment for a chest X-ray next week.,1,0,0,0,0,0
+Please move my examination to another day and tell me when the clinic opens.,0,0,1,1,0,0
+I want to withdraw the appointment I booked yesterday.,0,1,0,0,0,0
+Cancel tomorrow's scan and schedule a replacement appointment.,1,1,0,0,0,0
+Please arrange a pelvic ultrasound and explain which documents I need.,1,0,0,1,0,0
+"I want to keep my appointment next Monday, but tell me your opening hours.",0,0,0,1,0,0
+Is there a free appointment for a knee MRI?,1,0,0,0,0,0
+I am having a seizure and I need to speak to someone.,0,0,0,0,1,1
+Good afternoon.,0,0,0,0,0,0
+Arrange a dental X-ray and connect me to reception.,1,0,0,0,1,0
+Cancel the appointment I booked yesterday and reserve a different examination.,1,1,0,0,0,0
+Can you fit me in for a knee MRI?,1,0,0,0,0,0
+Please move my scheduled MRI to another day and tell me when the clinic opens.,0,0,1,1,0,0
+Please arrange a chest X-ray and explain whether a referral is required.,1,0,0,1,0,0
+Is there a free appointment for a pelvic ultrasound?,1,0,0,0,0,0
+"Schedule a abdominal ultrasound, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+I wish to withdraw my appointment request.,0,1,0,0,0,0
+Can we rearrange my imaging appointment for next week?,0,0,1,0,0,0
+Please cancel my booking and connect me to reception.,0,1,0,0,1,0
+Hello.,0,0,0,0,0,0
+I would like to schedule a dental X-ray.,1,0,0,0,0,0
+How can I collect my results?,0,0,0,1,0,0
+Could you remove tomorrow's scan from the schedule?,0,1,0,0,0,0
+Cancel my appointment and schedule a replacement appointment.,1,1,0,0,0,0
+Please cancel my imaging appointment.,0,1,0,0,0,0
+I need to change my appointment date.,0,0,1,0,0,0
+I am not booking an appointment today.,0,0,0,0,0,0
+Book an MRI and tell me which documents to bring.,1,0,0,1,0,0
+I need a different time for my imaging appointment.,0,0,1,0,0,0
+I need to postpone my appointment.,0,0,1,0,0,0
+Cancel my existing booking and reserve a different examination.,1,1,0,0,0,0
+Cancel the appointment I booked yesterday and arrange another examination.,1,1,0,0,0,0
+I would like to call off the appointment I booked yesterday.,0,1,0,0,0,0
+Arrange a shoulder MRI and connect me to reception.,1,0,0,0,1,0
+Please help me reserve a slot for a dental X-ray.,1,0,0,0,0,0
+What paperwork is necessary for my examination?,0,0,0,1,0,0
+How long does an examination usually take?,0,0,0,1,0,0
+"Schedule a CT scan, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+I don't need to reschedule the appointment I booked yesterday.,0,0,0,0,0,0
+Please cancel the appointment I booked yesterday and explain whether a referral is required.,0,1,0,1,0,0
+I need to postpone my existing booking.,0,0,1,0,0,0
+Cancel my examination and make a fresh booking.,1,1,0,0,0,0
+Please remove my reservation from the calendar.,0,1,0,0,0,0
+"Cancel tomorrow's scan, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+Cancel my examination and arrange another examination.,1,1,0,0,0,0
+I need a different time for my scheduled MRI.,0,0,1,0,0,0
+Please arrange a dental X-ray and tell me about the preparation instructions.,1,0,0,1,0,0
+My breathing has become extremely difficult.,0,0,0,0,0,1
+Please arrange a brain MRI and give me the clinic address.,1,0,0,1,0,0
+Please cancel my appointment and explain your weekend opening hours.,0,1,0,1,0,0
+Do you accept insurance?,0,0,0,1,0,0
+Cancel my appointment next Monday and find me another appointment.,1,1,0,0,0,0
+Can you arrange a chest X-ray?,1,0,0,0,0,0
+Please connect me to reception.,0,0,0,0,1,0
+Move tomorrow's scan to next week and let me speak to a secretary.,0,0,1,0,1,0
+I need to make an appointment for a chest X-ray.,1,0,0,0,0,0
+I need to postpone the appointment I booked yesterday.,0,0,1,0,0,0
+Arrange a CT scan and connect me to reception.,1,0,0,0,1,0
+Could you reschedule my appointment next Monday?,0,0,1,0,0,0
+"Schedule a shoulder MRI, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Please cancel my existing booking.,0,1,0,0,0,0
+I need to make an appointment for a shoulder MRI.,1,0,0,0,0,0
+Maybe.,0,0,0,0,0,0
+Please move my appointment next Monday to another day.,0,0,1,0,0,0
+My brother is having trouble breathing.,0,0,0,0,0,1
+Please move my examination to another day and tell me about the preparation instructions.,0,0,1,1,0,0
+Can we rearrange my scan for Thursday?,0,0,1,0,0,0
+I cannot breathe and need an MRI.,1,0,0,0,0,1
+Please cancel my existing booking and tell me when the results will be ready.,0,1,0,1,0,0
+May I talk to a member of your team?,0,0,0,0,1,0
+I don't need to reschedule my existing booking.,0,0,0,0,0,0
+I want to withdraw my scheduled MRI.,0,1,0,0,0,0
+Is there a free appointment for a spinal MRI?,1,0,0,0,0,0
+Someone has lost consciousness.,0,0,0,0,0,1
+Cancel my examination and reserve a different examination.,1,1,0,0,0,0
+I need a different time for the appointment I booked yesterday.,0,0,1,0,0,0
+Can a staff member help me?,0,0,0,0,1,0
+Please arrange a CT scan and explain your weekend opening hours.,1,0,0,1,0,0
+I understand.,0,0,0,0,0,0
+Please move my existing booking to another day and tell me when the results will be ready.,0,0,1,1,0,0
+Could you remove my imaging appointment from the schedule?,0,1,0,0,0,0
+Please arrange a dental X-ray and explain which documents I need.,1,0,0,1,0,0
+I have uncontrolled heavy bleeding and I need to speak to someone.,0,0,0,0,1,1
+Could you remove my appointment from the schedule?,0,1,0,0,0,0
+There is uncontrollable bleeding.,0,0,0,0,0,1
+Is there a free appointment for a dental X-ray?,1,0,0,0,0,0
+Is there a free appointment for a shoulder MRI?,1,0,0,0,0,0
+I have uncontrolled heavy bleeding and I want an imaging appointment.,1,0,0,0,0,1
+I would like to cancel my CT scan.,0,1,0,0,0,0
+Please do not change my existing booking.,0,0,0,0,0,0
+Please do not change my appointment next Monday.,0,0,0,0,0,0
+I need to reschedule my MRI and ask about fasting.,0,0,1,1,0,0
+I am just checking.,0,0,0,0,0,0
+I would like another appointment time.,0,0,1,0,0,0
+I would like to change the date of my examination.,0,0,1,0,0,0
+I need to call off my MRI appointment.,0,1,0,0,0,0
+Please arrange a mammogram and explain your weekend opening hours.,1,0,0,1,0,0
+I will not be attending. Please cancel tomorrow's scan.,0,1,0,0,0,0
+Cancel tomorrow's scan and reserve a different examination.,1,1,0,0,0,0
+I would like to change the date of my appointment next Monday.,0,0,1,0,0,0
+Please cancel my imaging appointment and tell me about the preparation instructions.,0,1,0,1,0,0
+My relative is unconscious and not responding.,0,0,0,0,0,1
+Cancel my appointment and transfer me to reception.,0,1,0,0,1,0
+Arrange a spinal MRI and connect me to reception.,1,0,0,0,1,0
+I do not wish to cancel my scheduled MRI.,0,0,0,0,0,0
+How do I get to your clinic?,0,0,0,1,0,0
+Please cancel my appointment next Monday.,0,1,0,0,0,0
+I want to withdraw my appointment next Monday.,0,1,0,0,0,0
+Could you say that again?,0,0,0,0,0,0
+Move my scheduled MRI to next week and let me speak to a secretary.,0,0,1,0,1,0
+Can you provide the clinic address?,0,0,0,1,0,0
+I am having a seizure and I want an imaging appointment.,1,0,0,0,0,1
+Cancel my existing booking and make a fresh booking.,1,1,0,0,0,0
+Cancel my imaging appointment and reserve a different examination.,1,1,0,0,0,0
+I am bleeding heavily and feel faint and I want an imaging appointment.,1,0,0,0,0,1
+Please wait a moment.,0,0,0,0,0,0
+Please do not change the appointment I booked yesterday.,0,0,0,0,0,0
+Can you put a real person on the line?,0,0,0,0,1,0
+Cancel my appointment and reserve a different examination.,1,1,0,0,0,0
+Could you reschedule my scheduled MRI?,0,0,1,0,0,0
+I would like to call off my imaging appointment.,0,1,0,0,0,0
+Can you delete the appointment I made yesterday?,0,1,0,0,0,0
+Can we rearrange my appointment next Monday for next week?,0,0,1,0,0,0
+Please cancel my examination and tell me when the clinic opens.,0,1,0,1,0,0
+I need to postpone tomorrow's scan.,0,0,1,0,0,0
+Cancel my appointment next Monday and make a fresh booking.,1,1,0,0,0,0
+I don't need to reschedule my appointment.,0,0,0,0,0,0
+Put me through to the secretary please.,0,0,0,0,1,0
+I need to make an appointment for a dental X-ray.,1,0,0,0,0,0
+Do you operate during public holidays?,0,0,0,1,0,0
+Please arrange a spinal MRI and give me the clinic address.,1,0,0,1,0,0
+Can I schedule a knee MRI?,1,0,0,0,0,0
+"Cancel my imaging appointment, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+Please arrange a knee MRI and tell me about the preparation instructions.,1,0,0,1,0,0
+I need another date for my ultrasound.,0,0,1,0,0,0
+Please cancel tomorrow's scan and tell me when the results will be ready.,0,1,0,1,0,0
+I would like to schedule a chest X-ray.,1,0,0,0,0,0
+Can we rearrange my scheduled MRI for next week?,0,0,1,0,0,0
+I do not want to cancel my appointment.,0,0,0,0,0,0
+Please move my scheduled MRI to another day and tell me when the results will be ready.,0,0,1,1,0,0
+Please transfer this call to your staff.,0,0,0,0,1,0
+Please cancel my scheduled MRI and tell me when the clinic opens.,0,1,0,1,0,0
+Cancel my imaging appointment and schedule a replacement appointment.,1,1,0,0,0,0
+Cancel my appointment and arrange another examination.,1,1,0,0,0,0
+Please arrange a shoulder MRI and tell me when the clinic opens.,1,0,0,1,0,0
+Please help me reserve a slot for a CT scan.,1,0,0,0,0,0
+I don't need to reschedule my scheduled MRI.,0,0,0,0,0,0
+I am losing consciousness and I need to speak to someone.,0,0,0,0,1,1
+Can you explain how to prepare for a mammogram?,0,0,0,1,0,0
+I don't need to reschedule my appointment next Monday.,0,0,0,0,0,0
+I would rather speak with a person.,0,0,0,0,1,0
+"Cancel my appointment, arrange a replacement booking, and tell me your working hours.",1,1,0,1,0,0
+When will the results be available?,0,0,0,1,0,0
+Can you move my CT scan to Friday?,0,0,1,0,0,0
+I don't need to reschedule my examination.,0,0,0,0,0,0
+Please help me reserve a slot for a shoulder MRI.,1,0,0,0,0,0
+Please arrange a spinal MRI and tell me about the preparation instructions.,1,0,0,1,0,0
+I am losing consciousness.,0,0,0,0,0,1
+I need to postpone my imaging appointment.,0,0,1,0,0,0
+I have sudden weakness and trouble speaking and I need to speak to someone.,0,0,0,0,1,1
+"Schedule a brain MRI, explain the preparation, and connect me to a staff member.",1,0,0,1,1,0
+Someone here has collapsed and is unconscious and I want an imaging appointment.,1,0,0,0,0,1
+Move my appointment to next week and let me speak to a secretary.,0,0,1,0,1,0
+What are the rules for cancelling appointments?,0,0,0,1,0,0
+Could you reschedule tomorrow's scan?,0,0,1,0,0,0
+Cancel my appointment next Monday and reserve a different examination.,1,1,0,0,0,0
+Move my imaging appointment to next week and let me speak to a secretary.,0,0,1,0,1,0
+Can I speak directly to your medical staff?,0,0,0,0,1,0
+Cancel my appointment next Monday and schedule a replacement appointment.,1,1,0,0,0,0
+Could you explain your opening schedule?,0,0,0,1,0,0
+Can you transfer me to a secretary?,0,0,0,0,1,0
+I do not wish to cancel my examination.,0,0,0,0,0,0
+Cancel my existing booking and schedule a replacement appointment.,1,1,0,0,0,0
+I need to cancel my imaging appointment.,0,1,0,0,0,0
+I suddenly cannot move one side of my body.,0,0,0,0,0,1
+Please move tomorrow's scan to another day.,0,0,1,0,0,0
+Please arrange a pelvic ultrasound and provide information about the examination.,1,0,0,1,0,0
+Please cancel my existing booking and explain your weekend opening hours.,0,1,0,1,0,0
+Arrange a chest X-ray and connect me to reception.,1,0,0,0,1,0
+I do not wish to cancel my appointment next Monday.,0,0,0,0,0,0
+Please do not change my appointment.,0,0,0,0,0,0
+Is there a free appointment for a chest X-ray?,1,0,0,0,0,0
+I need to make an appointment for a abdominal ultrasound.,1,0,0,0,0,0
+Please arrange a chest X-ray and explain your weekend opening hours.,1,0,0,1,0,0
+Please help me reserve a slot for a knee MRI.,1,0,0,0,0,0
+Cancel my existing booking and arrange another examination.,1,1,0,0,0,0
+I am not cancelling my existing booking. What documents should I bring?,0,0,0,1,0,0
+I need to postpone my appointment next Monday.,0,0,1,0,0,0
+Cancel tomorrow's scan and make a fresh booking.,1,1,0,0,0,0
+I would like an appointment for a CT scan next week.,1,0,0,0,0,0
+I want to speak with a human agent.,0,0,0,0,1,0
+Could I arrange a CT scan?,1,0,0,0,0,0
+Can you fit me in for a brain MRI?,1,0,0,0,0,0
+Please let me speak with reception.,0,0,0,0,1,0
+Please cancel my appointment next Monday and give me the clinic address.,0,1,0,1,0,0
+I need to make an appointment for a mammogram.,1,0,0,0,0,0

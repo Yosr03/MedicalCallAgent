@@ -1,0 +1,57 @@
+﻿phrase,expected_exam_id,top1,laterality_required,first_score,second_score,score_gap
+Le docteur veut regarder mon genou droit avec une IRM,EX011,EX011,True,86.7,77.8,8.9
+Il me faut une IRM pour le genou gauche,EX012,EX012,True,89.7,66.7,23.0
+Je dois faire une radio du genou du cote droit,EX013,EX013,True,76.5,72.7,3.8
+Je voudrais une mammo des deux seins,EX010,EX010,True,70.6,59.6,11.0
+On m'a demande un scanner des poumons,EX004,EX004,False,75.0,63.6,11.4
+J'ai besoin d'une radio pour mes poumons,EX006,EX006,False,76.9,47.3,29.6
+Je dois faire une echo de la thyroide,EX009,EX009,False,81.8,50.0,31.8
+Je dois faire une IRM de l'hypophyse,EX083,EX083,False,76.9,62.5,14.4
+Je voudrais une echo du coeur,EX081,EX170,False,48.9,46.7,2.2
+"Je dois faire une IRM du genou, sans precision du cote",EX001,EX001,True,100.0,,
+"C'est pour mon genou gauche, une IRM",EX012,EX012,True,87.5,77.8,9.7
+C'est mon genou droit qu'il faut examiner en IRM,EX011,EX011,True,86.7,77.8,8.9
+Le medecin veut une radiographie de mon genou droit,EX013,EX013,True,83.9,83.3,0.6
+C'est une echographie pour ma glande thyroide,EX009,EX009,False,87.0,55.6,31.4
+Le pneumologue m'a prescrit un scanner thoracique,EX004,EX004,False,100.0,,
+Je dois passer une mammographie des deux cotes,EX010,EX010,True,100.0,75.0,25.0
+J'ai une prescription pour une IRM de mon genou droit,EX011,EX011,True,88.9,77.8,11.1
+Est-ce que je peux reserver une IRM du genou gauche ?,EX012,EX012,True,100.0,,
+J'ai mal au genou droit et le medecin demande une radio,EX013,EX013,True,76.5,63.6,12.9
+Je cherche un rendez-vous pour une radio du thorax,EX006,EX006,False,81.1,47.8,33.3
+C'est pour verifier ma thyroide avec une echographie,EX009,EX009,False,71.0,58.3,12.7
+Il faut scanner mon thorax,EX004,EX004,False,73.3,66.7,6.6
+Le radiologue m'a demande une mammo bilaterale,EX010,EX010,True,82.1,66.7,15.4
+Mon ordonnance parle d'une IRM de la glande hypophysaire,EX083,EX083,False,89.7,62.5,27.2
+Je dois faire une echographie cardiaque,EX081,EX081,False,64.7,58.3,6.4
+Je cherche un rendez-vous pour un scanner coronaire,EX125,EX126,False,68.3,63.6,4.7
+Je dois passer une IRM au niveau du genou droit,EX011,EX011,True,90.9,75.0,15.9
+Le genou gauche est concerne par l'IRM,EX012,EX012,True,83.9,70.6,13.3
+Je veux faire une radio du genou a droite,EX013,EX013,True,80.0,72.7,7.3
+Une radiographie du thorax s'il vous plait,EX006,EX006,False,100.0,,
+Une echo thyroidienne pour mon controle,EX009,EX009,False,92.3,63.5,28.8
+Un scanner au niveau des poumons,EX004,EX004,False,75.0,63.4,11.6
+Une mammographie pour les deux seins,EX010,EX010,True,100.0,75.0,25.0
+Une echographie de mon coeur,EX081,EX081,False,68.8,65.2,3.6
+Une IRM au niveau de l'hypophyse,EX083,EX083,False,76.9,57.1,19.8
+Un scanner des arteres du coeur,EX125,EX125,False,66.7,44.4,22.3
+"IRM genou droit, c'est sur mon ordonnance",EX011,EX001,True,100.0,100.0,0.0
+"IRM genou gauche, je veux un rendez-vous",EX012,EX001,True,100.0,100.0,0.0
+"Radio genou droit, je voudrais une date",EX013,EX007,True,100.0,100.0,0.0
+Radio thorax pour cette semaine,EX006,EX006,False,100.0,58.8,41.2
+"Echo thyroide, c'est pour un bilan",EX009,EX009,False,100.0,54.2,45.8
+"Scanner poumons, c'est assez urgent",EX004,EX004,False,100.0,70.3,29.7
+"Mammo des deux seins, j'ai une ordonnance",EX010,EX015,True,70.0,63.6,6.4
+"Echo cardiaque, je cherche un rendez-vous",EX081,EX081,False,71.4,62.5,8.9
+"IRM hypophyse, c'est ce que le docteur a ecrit",EX083,EX083,False,89.7,66.7,23.0
+Mon docteur m'envoie faire une IRM du genou droit,EX011,EX011,True,100.0,,
+Je dois verifier le genou gauche par IRM,EX012,EX012,True,84.2,75.0,9.2
+Le genou droit doit etre radiographie,EX013,EX007,True,80.0,77.4,2.6
+Mon medecin veut une radio de ma cage thoracique,EX006,EX133,False,62.2,60.0,2.2
+On veut regarder ma thyroide par echographie,EX009,EX009,False,71.0,56.7,14.3
+Je cherche un scanner pour examiner les poumons,EX004,EX004,False,75.0,60.9,14.1
+J'ai une prescription de mammographie bilaterale,EX010,EX010,True,100.0,,
+Le cardiologue m'a prescrit une echographie du coeur,EX081,EX081,False,64.7,63.8,0.9
+Je cherche une IRM pour explorer l'hypophyse,EX083,EX083,False,76.9,54.5,22.4
+C'est une IRM pour le genou de droite,EX011,EX011,True,81.2,66.7,14.5
+C'est une IRM pour le genou de gauche,EX012,EX012,True,81.2,66.7,14.5

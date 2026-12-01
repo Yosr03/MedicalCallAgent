@@ -1,0 +1,19 @@
+=== VALIDATION WP4 - 180 EXAMENS ===
+Catalogue charge : 180
+Regles chargees : 180
+
+TESTS REPRESENTATIFS :
+OK | EX011 | obtenu=EX011 | Je veux une IRM du genou droit
+OK | EX012 | obtenu=EX012 | Je voudrais une IRM du genou gauche
+OK | EX013 | obtenu=EX013 | Je veux une radiographie du genou droit
+OK | EX010 | obtenu=EX010 | Je souhaite une mammographie bilaterale
+
+RECONNAISSANCE DES NOMS DU CATALOGUE :
+Examens testes : 180
+Examens absents des candidats : 0
+
+STATUTS :
+candidates_only : 180
+
+ANOMALIES :
+Aucune absence detectee

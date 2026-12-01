@@ -1,0 +1,56 @@
+﻿exam_id,exam_name,modality,region,laterality,keywords,available
+EX001,IRM du genou,IRM,Genou,À préciser,irm genou|imagerie genou,True
+EX002,IRM cérébrale,IRM,Cerveau,Non applicable,irm cerveau|irm tête,True
+EX003,IRM lombaire,IRM,Colonne lombaire,Non applicable,irm dos|irm lombaire,True
+EX004,Scanner thoracique,Scanner,Thorax,Non applicable,scanner poumons|scanner thorax,True
+EX005,Scanner abdominal,Scanner,Abdomen,Non applicable,scanner ventre|scanner abdomen,True
+EX006,Radiographie du thorax,Radio,Thorax,Non applicable,radio poumons|radio thorax,True
+EX007,Radiographie du genou,Radio,Genou,À préciser,radio genou|radiographie genou,True
+EX008,Échographie abdominale,Échographie,Abdomen,Non applicable,echo ventre|echographie abdomen,True
+EX009,Échographie thyroïdienne,Échographie,Thyroïde,Non applicable,echo thyroide|echographie thyroide,True
+EX010,Mammographie bilatérale,Mammographie,Seins,Bilatérale,mammographie|radio seins,True
+EX011,IRM du genou droit,IRM,Genou,Droite,irm genou droit|irm genou droite,True
+EX012,IRM du genou gauche,IRM,Genou,Gauche,irm genou gauche,True
+EX013,Radiographie du genou droit,Radio,Genou,Droite,radio genou droit|radiographie genou droit,True
+EX014,Radiographie du genou gauche,Radio,Genou,Gauche,radio genou gauche|radiographie genou gauche,True
+EX015,Mammographie du sein gauche,Mammographie,Seins,Gauche,mammographie sein gauche|mammo gauche,True
+EX016,IRM - Épaule,IRM,Épaule,À préciser,irm épaule,True
+EX017,IRM - Coude,IRM,Coude,À préciser,irm coude,True
+EX018,IRM - Poignet,IRM,Poignet,À préciser,irm poignet,True
+EX019,IRM - Hanche,IRM,Hanche,À préciser,irm hanche,True
+EX020,IRM - Cheville,IRM,Cheville,À préciser,irm cheville,True
+EX021,IRM - Bassin,IRM,Bassin,Non applicable,irm bassin,True
+EX022,IRM - Colonne cervicale,IRM,Colonne cervicale,Non applicable,irm colonne cervicale,True
+EX023,IRM - Colonne dorsale,IRM,Colonne dorsale,Non applicable,irm colonne dorsale,True
+EX024,Scanner - Cerveau,Scanner,Cerveau,Non applicable,scanner cerveau,True
+EX025,Scanner - Bassin,Scanner,Bassin,Non applicable,scanner bassin,True
+EX026,Scanner - Sinus,Scanner,Sinus,Non applicable,scanner sinus,True
+EX027,Scanner - Colonne cervicale,Scanner,Colonne cervicale,Non applicable,scanner colonne cervicale,True
+EX028,Radio - Épaule,Radio,Épaule,À préciser,radio épaule,True
+EX029,Radio - Coude,Radio,Coude,À préciser,radio coude,True
+EX030,Radio - Poignet,Radio,Poignet,À préciser,radio poignet,True
+EX031,Radio - Cheville,Radio,Cheville,À préciser,radio cheville,True
+EX032,Échographie - Épaule,Échographie,Épaule,À préciser,échographie épaule,True
+EX033,Échographie - Reins,Échographie,Reins,Non applicable,échographie reins,True
+EX034,Échographie - Vessie,Échographie,Vessie,Non applicable,échographie vessie,True
+EX035,Échographie - Prostate,Échographie,Prostate,Non applicable,échographie prostate,True
+EX036,IRM - Main,IRM,Main,À préciser,irm main,True
+EX037,IRM - Pied,IRM,Pied,À préciser,irm pied,True
+EX038,IRM - Cou,IRM,Cou,Non applicable,irm cou,True
+EX039,IRM - Utérus,IRM,Utérus,Non applicable,irm utérus,True
+EX040,IRM - Cœur,IRM,Cœur,Non applicable,irm cœur,True
+EX041,Scanner - Main,Scanner,Main,À préciser,scanner main,True
+EX042,Scanner - Pied,Scanner,Pied,À préciser,scanner pied,True
+EX043,Scanner - Cou,Scanner,Cou,Non applicable,scanner cou,True
+EX044,Scanner - Reins,Scanner,Reins,Non applicable,scanner reins,True
+EX045,Scanner - Colonne lombaire,Scanner,Colonne lombaire,Non applicable,scanner colonne lombaire,True
+EX046,Radio - Main,Radio,Main,À préciser,radio main,True
+EX047,Radio - Pied,Radio,Pied,À préciser,radio pied,True
+EX048,Radio - Hanche,Radio,Hanche,À préciser,radio hanche,True
+EX049,Radio - Bassin,Radio,Bassin,Non applicable,radio bassin,True
+EX050,Radio - Colonne cervicale,Radio,Colonne cervicale,Non applicable,radio colonne cervicale,True
+EX051,Échographie - Utérus,Échographie,Utérus,Non applicable,échographie utérus,True
+EX052,Échographie - Ovaires,Échographie,Ovaires,Non applicable,échographie ovaires,True
+EX053,Échographie - Cou,Échographie,Cou,Non applicable,échographie cou,True
+EX054,Échographie - Poignet,Échographie,Poignet,À préciser,échographie poignet,True
+EX055,Échographie - Hanche,Échographie,Hanche,À préciser,échographie hanche,True

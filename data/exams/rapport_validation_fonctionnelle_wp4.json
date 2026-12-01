@@ -1,0 +1,154 @@
+{
+  "catalogue_size": 180,
+  "evaluation": "Jeu de verification initial, non representatif",
+  "top1_correct": 12,
+  "top1_total": 12,
+  "top1_accuracy_percent": 100.0,
+  "top1_with_candidates": 12,
+  "expected_present": 12,
+  "ambiguous_safe": 3,
+  "ambiguous_total": 3,
+  "details": [
+    {
+      "type": "identification",
+      "phrase": "Je veux une IRM du genou droit",
+      "expected": "EX011",
+      "top1": "EX011",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je voudrais une IRM du genou gauche",
+      "expected": "EX012",
+      "top1": "EX012",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je veux une radiographie du genou droit",
+      "expected": "EX013",
+      "top1": "EX013",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je souhaite une mammographie bilaterale",
+      "expected": "EX010",
+      "top1": "EX010",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je dois faire un scanner des poumons",
+      "expected": "EX004",
+      "top1": "EX004",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "clarification",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Mon medecin demande une radio du thorax",
+      "expected": "EX006",
+      "top1": "EX006",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "clarification",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je voudrais une echographie de la thyroide",
+      "expected": "EX009",
+      "top1": "EX009",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "clarification",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je dois passer un angioscanner pulmonaire",
+      "expected": "EX108",
+      "top1": "EX108",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Mon ordonnance indique une IRM hypophysaire",
+      "expected": "EX083",
+      "top1": "EX083",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je dois passer un uroscanner",
+      "expected": "EX115",
+      "top1": "EX115",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Mon medecin a prescrit un coroscanner",
+      "expected": "EX125",
+      "top1": "EX125",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "identification",
+      "phrase": "Je voudrais une echocardiographie",
+      "expected": "EX081",
+      "top1": "EX081",
+      "correct": true,
+      "expected_in_candidates": true,
+      "decision_status": "matched",
+      "booking_authorized": false
+    },
+    {
+      "type": "ambiguity",
+      "phrase": "Je veux une IRM du genou",
+      "decision_status": "clarification",
+      "safe": true,
+      "booking_authorized": false
+    },
+    {
+      "type": "ambiguity",
+      "phrase": "Je voudrais une radio ou un scanner du thorax",
+      "decision_status": "clarification",
+      "safe": true,
+      "booking_authorized": false
+    },
+    {
+      "type": "ambiguity",
+      "phrase": "Je veux une IRM du genou droit et gauche",
+      "decision_status": "clarification",
+      "safe": true,
+      "booking_authorized": false
+    }
+  ]
+}

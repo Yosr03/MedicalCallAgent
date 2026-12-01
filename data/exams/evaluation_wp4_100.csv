@@ -1,0 +1,111 @@
+﻿phrase,expected_exam_id,type
+Je voudrais faire IRM du genou.,EX001,identification
+Mon medecin m'a prescrit IRM du genou.,EX001,identification
+"Bonjour, je dois passer IRM du genou.",EX001,identification
+Est-ce possible de prendre rendez-vous pour IRM du genou ?,EX001,identification
+J'ai une ordonnance pour IRM du genou.,EX001,identification
+Je voudrais faire Scanner thoracique.,EX004,identification
+Mon medecin m'a prescrit Scanner thoracique.,EX004,identification
+"Bonjour, je dois passer Scanner thoracique.",EX004,identification
+Est-ce possible de prendre rendez-vous pour Scanner thoracique ?,EX004,identification
+J'ai une ordonnance pour Scanner thoracique.,EX004,identification
+Je voudrais faire Radiographie du thorax.,EX006,identification
+Mon medecin m'a prescrit Radiographie du thorax.,EX006,identification
+"Bonjour, je dois passer Radiographie du thorax.",EX006,identification
+Est-ce possible de prendre rendez-vous pour Radiographie du thorax ?,EX006,identification
+J'ai une ordonnance pour Radiographie du thorax.,EX006,identification
+Je voudrais faire Échographie thyroïdienne.,EX009,identification
+Mon medecin m'a prescrit Échographie thyroïdienne.,EX009,identification
+"Bonjour, je dois passer Échographie thyroïdienne.",EX009,identification
+Est-ce possible de prendre rendez-vous pour Échographie thyroïdienne ?,EX009,identification
+J'ai une ordonnance pour Échographie thyroïdienne.,EX009,identification
+Je voudrais faire Mammographie bilatérale.,EX010,identification
+Mon medecin m'a prescrit Mammographie bilatérale.,EX010,identification
+"Bonjour, je dois passer Mammographie bilatérale.",EX010,identification
+Est-ce possible de prendre rendez-vous pour Mammographie bilatérale ?,EX010,identification
+J'ai une ordonnance pour Mammographie bilatérale.,EX010,identification
+Je voudrais faire IRM du genou droit.,EX011,identification
+Mon medecin m'a prescrit IRM du genou droit.,EX011,identification
+"Bonjour, je dois passer IRM du genou droit.",EX011,identification
+Est-ce possible de prendre rendez-vous pour IRM du genou droit ?,EX011,identification
+J'ai une ordonnance pour IRM du genou droit.,EX011,identification
+Je voudrais faire IRM du genou gauche.,EX012,identification
+Mon medecin m'a prescrit IRM du genou gauche.,EX012,identification
+"Bonjour, je dois passer IRM du genou gauche.",EX012,identification
+Est-ce possible de prendre rendez-vous pour IRM du genou gauche ?,EX012,identification
+J'ai une ordonnance pour IRM du genou gauche.,EX012,identification
+Je voudrais faire Radiographie du genou droit.,EX013,identification
+Mon medecin m'a prescrit Radiographie du genou droit.,EX013,identification
+"Bonjour, je dois passer Radiographie du genou droit.",EX013,identification
+Est-ce possible de prendre rendez-vous pour Radiographie du genou droit ?,EX013,identification
+J'ai une ordonnance pour Radiographie du genou droit.,EX013,identification
+Je voudrais faire Radiographie du genou gauche.,EX014,identification
+Mon medecin m'a prescrit Radiographie du genou gauche.,EX014,identification
+"Bonjour, je dois passer Radiographie du genou gauche.",EX014,identification
+Est-ce possible de prendre rendez-vous pour Radiographie du genou gauche ?,EX014,identification
+J'ai une ordonnance pour Radiographie du genou gauche.,EX014,identification
+Je voudrais faire IRM - Cœur.,EX040,identification
+Mon medecin m'a prescrit IRM - Cœur.,EX040,identification
+"Bonjour, je dois passer IRM - Cœur.",EX040,identification
+Est-ce possible de prendre rendez-vous pour IRM - Cœur ?,EX040,identification
+J'ai une ordonnance pour IRM - Cœur.,EX040,identification
+Je voudrais faire Angio-IRM.,EX063,identification
+Mon medecin m'a prescrit Angio-IRM.,EX063,identification
+"Bonjour, je dois passer Angio-IRM.",EX063,identification
+Est-ce possible de prendre rendez-vous pour Angio-IRM ?,EX063,identification
+J'ai une ordonnance pour Angio-IRM.,EX063,identification
+Je voudrais faire Échocardiographie.,EX081,identification
+Mon medecin m'a prescrit Échocardiographie.,EX081,identification
+"Bonjour, je dois passer Échocardiographie.",EX081,identification
+Est-ce possible de prendre rendez-vous pour Échocardiographie ?,EX081,identification
+J'ai une ordonnance pour Échocardiographie.,EX081,identification
+Je voudrais faire IRM hypophysaire.,EX083,identification
+Mon medecin m'a prescrit IRM hypophysaire.,EX083,identification
+"Bonjour, je dois passer IRM hypophysaire.",EX083,identification
+Est-ce possible de prendre rendez-vous pour IRM hypophysaire ?,EX083,identification
+J'ai une ordonnance pour IRM hypophysaire.,EX083,identification
+Je voudrais faire Bili IRM.,EX094,identification
+Mon medecin m'a prescrit Bili IRM.,EX094,identification
+"Bonjour, je dois passer Bili IRM.",EX094,identification
+Est-ce possible de prendre rendez-vous pour Bili IRM ?,EX094,identification
+J'ai une ordonnance pour Bili IRM.,EX094,identification
+Je voudrais faire Angio IRM cerebrale.,EX102,identification
+Mon medecin m'a prescrit Angio IRM cerebrale.,EX102,identification
+"Bonjour, je dois passer Angio IRM cerebrale.",EX102,identification
+Est-ce possible de prendre rendez-vous pour Angio IRM cerebrale ?,EX102,identification
+J'ai une ordonnance pour Angio IRM cerebrale.,EX102,identification
+Je voudrais faire Angioscanner pulmonaire.,EX108,identification
+Mon medecin m'a prescrit Angioscanner pulmonaire.,EX108,identification
+"Bonjour, je dois passer Angioscanner pulmonaire.",EX108,identification
+Est-ce possible de prendre rendez-vous pour Angioscanner pulmonaire ?,EX108,identification
+J'ai une ordonnance pour Angioscanner pulmonaire.,EX108,identification
+Je voudrais faire Uroscanner.,EX115,identification
+Mon medecin m'a prescrit Uroscanner.,EX115,identification
+"Bonjour, je dois passer Uroscanner.",EX115,identification
+Est-ce possible de prendre rendez-vous pour Uroscanner ?,EX115,identification
+J'ai une ordonnance pour Uroscanner.,EX115,identification
+Je voudrais faire Angioscanner cerebral.,EX119,identification
+Mon medecin m'a prescrit Angioscanner cerebral.,EX119,identification
+"Bonjour, je dois passer Angioscanner cerebral.",EX119,identification
+Est-ce possible de prendre rendez-vous pour Angioscanner cerebral ?,EX119,identification
+J'ai une ordonnance pour Angioscanner cerebral.,EX119,identification
+Je voudrais faire Coroscanner.,EX125,identification
+Mon medecin m'a prescrit Coroscanner.,EX125,identification
+"Bonjour, je dois passer Coroscanner.",EX125,identification
+Est-ce possible de prendre rendez-vous pour Coroscanner ?,EX125,identification
+J'ai une ordonnance pour Coroscanner.,EX125,identification
+Je voudrais faire Echocardiographie transthoracique Doppler.,EX170,identification
+Mon medecin m'a prescrit Echocardiographie transthoracique Doppler.,EX170,identification
+"Bonjour, je dois passer Echocardiographie transthoracique Doppler.",EX170,identification
+Est-ce possible de prendre rendez-vous pour Echocardiographie transthoracique Doppler ?,EX170,identification
+J'ai une ordonnance pour Echocardiographie transthoracique Doppler.,EX170,identification
+Je veux une IRM du genou,,ambiguity
+Je veux une IRM du genou droit ou gauche,,ambiguity
+Je veux une IRM du genou droit et une radio du thorax,,ambiguity
+Je voudrais une radio ou un scanner du thorax,,ambiguity
+Je ne veux pas une IRM du genou droit,,ambiguity
+Je crois que c'est une radio du genou droit,,ambiguity
+Je voulais une IRM du genou gauche finalement droit,,ambiguity
+Je veux une IRM du genou droit et gauche,,ambiguity
+Je souhaite une mammographie mais je ne sais pas laquelle,,ambiguity
+Je veux une radio du genou droit pas gauche,,ambiguity

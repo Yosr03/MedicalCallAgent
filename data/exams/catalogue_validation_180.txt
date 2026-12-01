@@ -1,0 +1,15 @@
+VALIDATION STRUCTURELLE DU CATALOGUE
+Examens : 180
+Regles : 180
+IDs uniques : OK
+Noms uniques : OK
+Correspondance examens/regles : OK
+Validation medicale : NON EFFECTUEE
+Tests WP4 sur 180 examens : NON EFFECTUES
+
+REPARTITION :
+IRM : 51
+Mammographie : 2
+Radio : 42
+Scanner : 43
+Échographie : 42

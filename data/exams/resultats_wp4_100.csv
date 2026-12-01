@@ -1,0 +1,111 @@
+﻿phrase,expected_exam_id,type,top1,top1_correct,decision_status,decision_exam_id,booking_authorized
+Je voudrais faire IRM du genou.,EX001,identification,EX001,True,clarification,,False
+Mon medecin m'a prescrit IRM du genou.,EX001,identification,EX001,True,clarification,,False
+"Bonjour, je dois passer IRM du genou.",EX001,identification,EX001,True,clarification,,False
+Est-ce possible de prendre rendez-vous pour IRM du genou ?,EX001,identification,EX001,True,clarification,,False
+J'ai une ordonnance pour IRM du genou.,EX001,identification,EX001,True,clarification,,False
+Je voudrais faire Scanner thoracique.,EX004,identification,EX004,True,matched,EX004,False
+Mon medecin m'a prescrit Scanner thoracique.,EX004,identification,EX004,True,matched,EX004,False
+"Bonjour, je dois passer Scanner thoracique.",EX004,identification,EX004,True,matched,EX004,False
+Est-ce possible de prendre rendez-vous pour Scanner thoracique ?,EX004,identification,EX004,True,matched,EX004,False
+J'ai une ordonnance pour Scanner thoracique.,EX004,identification,EX004,True,matched,EX004,False
+Je voudrais faire Radiographie du thorax.,EX006,identification,EX006,True,matched,EX006,False
+Mon medecin m'a prescrit Radiographie du thorax.,EX006,identification,EX006,True,matched,EX006,False
+"Bonjour, je dois passer Radiographie du thorax.",EX006,identification,EX006,True,matched,EX006,False
+Est-ce possible de prendre rendez-vous pour Radiographie du thorax ?,EX006,identification,EX006,True,matched,EX006,False
+J'ai une ordonnance pour Radiographie du thorax.,EX006,identification,EX006,True,matched,EX006,False
+Je voudrais faire Échographie thyroïdienne.,EX009,identification,EX009,True,matched,EX009,False
+Mon medecin m'a prescrit Échographie thyroïdienne.,EX009,identification,EX009,True,matched,EX009,False
+"Bonjour, je dois passer Échographie thyroïdienne.",EX009,identification,EX009,True,matched,EX009,False
+Est-ce possible de prendre rendez-vous pour Échographie thyroïdienne ?,EX009,identification,EX009,True,matched,EX009,False
+J'ai une ordonnance pour Échographie thyroïdienne.,EX009,identification,EX009,True,matched,EX009,False
+Je voudrais faire Mammographie bilatérale.,EX010,identification,EX010,True,matched,EX010,False
+Mon medecin m'a prescrit Mammographie bilatérale.,EX010,identification,EX010,True,matched,EX010,False
+"Bonjour, je dois passer Mammographie bilatérale.",EX010,identification,EX010,True,matched,EX010,False
+Est-ce possible de prendre rendez-vous pour Mammographie bilatérale ?,EX010,identification,EX010,True,matched,EX010,False
+J'ai une ordonnance pour Mammographie bilatérale.,EX010,identification,EX010,True,matched,EX010,False
+Je voudrais faire IRM du genou droit.,EX011,identification,EX011,True,matched,EX011,False
+Mon medecin m'a prescrit IRM du genou droit.,EX011,identification,EX011,True,matched,EX011,False
+"Bonjour, je dois passer IRM du genou droit.",EX011,identification,EX011,True,matched,EX011,False
+Est-ce possible de prendre rendez-vous pour IRM du genou droit ?,EX011,identification,EX011,True,matched,EX011,False
+J'ai une ordonnance pour IRM du genou droit.,EX011,identification,EX011,True,matched,EX011,False
+Je voudrais faire IRM du genou gauche.,EX012,identification,EX012,True,matched,EX012,False
+Mon medecin m'a prescrit IRM du genou gauche.,EX012,identification,EX012,True,matched,EX012,False
+"Bonjour, je dois passer IRM du genou gauche.",EX012,identification,EX012,True,matched,EX012,False
+Est-ce possible de prendre rendez-vous pour IRM du genou gauche ?,EX012,identification,EX012,True,matched,EX012,False
+J'ai une ordonnance pour IRM du genou gauche.,EX012,identification,EX012,True,matched,EX012,False
+Je voudrais faire Radiographie du genou droit.,EX013,identification,EX013,True,matched,EX013,False
+Mon medecin m'a prescrit Radiographie du genou droit.,EX013,identification,EX013,True,matched,EX013,False
+"Bonjour, je dois passer Radiographie du genou droit.",EX013,identification,EX013,True,matched,EX013,False
+Est-ce possible de prendre rendez-vous pour Radiographie du genou droit ?,EX013,identification,EX013,True,matched,EX013,False
+J'ai une ordonnance pour Radiographie du genou droit.,EX013,identification,EX013,True,matched,EX013,False
+Je voudrais faire Radiographie du genou gauche.,EX014,identification,EX014,True,matched,EX014,False
+Mon medecin m'a prescrit Radiographie du genou gauche.,EX014,identification,EX014,True,matched,EX014,False
+"Bonjour, je dois passer Radiographie du genou gauche.",EX014,identification,EX014,True,matched,EX014,False
+Est-ce possible de prendre rendez-vous pour Radiographie du genou gauche ?,EX014,identification,EX014,True,matched,EX014,False
+J'ai une ordonnance pour Radiographie du genou gauche.,EX014,identification,EX014,True,matched,EX014,False
+Je voudrais faire IRM - Cœur.,EX040,identification,EX040,True,matched,EX040,False
+Mon medecin m'a prescrit IRM - Cœur.,EX040,identification,EX040,True,matched,EX040,False
+"Bonjour, je dois passer IRM - Cœur.",EX040,identification,EX040,True,matched,EX040,False
+Est-ce possible de prendre rendez-vous pour IRM - Cœur ?,EX040,identification,EX040,True,matched,EX040,False
+J'ai une ordonnance pour IRM - Cœur.,EX040,identification,EX040,True,matched,EX040,False
+Je voudrais faire Angio-IRM.,EX063,identification,EX063,True,matched,EX063,False
+Mon medecin m'a prescrit Angio-IRM.,EX063,identification,EX063,True,matched,EX063,False
+"Bonjour, je dois passer Angio-IRM.",EX063,identification,EX063,True,matched,EX063,False
+Est-ce possible de prendre rendez-vous pour Angio-IRM ?,EX063,identification,EX063,True,matched,EX063,False
+J'ai une ordonnance pour Angio-IRM.,EX063,identification,EX063,True,matched,EX063,False
+Je voudrais faire Échocardiographie.,EX081,identification,EX081,True,matched,EX081,False
+Mon medecin m'a prescrit Échocardiographie.,EX081,identification,EX081,True,matched,EX081,False
+"Bonjour, je dois passer Échocardiographie.",EX081,identification,EX081,True,matched,EX081,False
+Est-ce possible de prendre rendez-vous pour Échocardiographie ?,EX081,identification,EX081,True,matched,EX081,False
+J'ai une ordonnance pour Échocardiographie.,EX081,identification,EX081,True,matched,EX081,False
+Je voudrais faire IRM hypophysaire.,EX083,identification,EX083,True,matched,EX083,False
+Mon medecin m'a prescrit IRM hypophysaire.,EX083,identification,EX083,True,matched,EX083,False
+"Bonjour, je dois passer IRM hypophysaire.",EX083,identification,EX083,True,matched,EX083,False
+Est-ce possible de prendre rendez-vous pour IRM hypophysaire ?,EX083,identification,EX083,True,matched,EX083,False
+J'ai une ordonnance pour IRM hypophysaire.,EX083,identification,EX083,True,matched,EX083,False
+Je voudrais faire Bili IRM.,EX094,identification,EX094,True,matched,EX094,False
+Mon medecin m'a prescrit Bili IRM.,EX094,identification,EX094,True,matched,EX094,False
+"Bonjour, je dois passer Bili IRM.",EX094,identification,EX094,True,matched,EX094,False
+Est-ce possible de prendre rendez-vous pour Bili IRM ?,EX094,identification,EX094,True,matched,EX094,False
+J'ai une ordonnance pour Bili IRM.,EX094,identification,EX094,True,matched,EX094,False
+Je voudrais faire Angio IRM cerebrale.,EX102,identification,EX102,True,matched,EX102,False
+Mon medecin m'a prescrit Angio IRM cerebrale.,EX102,identification,EX102,True,matched,EX102,False
+"Bonjour, je dois passer Angio IRM cerebrale.",EX102,identification,EX102,True,matched,EX102,False
+Est-ce possible de prendre rendez-vous pour Angio IRM cerebrale ?,EX102,identification,EX102,True,matched,EX102,False
+J'ai une ordonnance pour Angio IRM cerebrale.,EX102,identification,EX102,True,matched,EX102,False
+Je voudrais faire Angioscanner pulmonaire.,EX108,identification,EX108,True,matched,EX108,False
+Mon medecin m'a prescrit Angioscanner pulmonaire.,EX108,identification,EX108,True,matched,EX108,False
+"Bonjour, je dois passer Angioscanner pulmonaire.",EX108,identification,EX108,True,matched,EX108,False
+Est-ce possible de prendre rendez-vous pour Angioscanner pulmonaire ?,EX108,identification,EX108,True,matched,EX108,False
+J'ai une ordonnance pour Angioscanner pulmonaire.,EX108,identification,EX108,True,matched,EX108,False
+Je voudrais faire Uroscanner.,EX115,identification,EX115,True,matched,EX115,False
+Mon medecin m'a prescrit Uroscanner.,EX115,identification,EX115,True,matched,EX115,False
+"Bonjour, je dois passer Uroscanner.",EX115,identification,EX115,True,matched,EX115,False
+Est-ce possible de prendre rendez-vous pour Uroscanner ?,EX115,identification,EX115,True,matched,EX115,False
+J'ai une ordonnance pour Uroscanner.,EX115,identification,EX115,True,matched,EX115,False
+Je voudrais faire Angioscanner cerebral.,EX119,identification,EX119,True,matched,EX119,False
+Mon medecin m'a prescrit Angioscanner cerebral.,EX119,identification,EX119,True,matched,EX119,False
+"Bonjour, je dois passer Angioscanner cerebral.",EX119,identification,EX119,True,matched,EX119,False
+Est-ce possible de prendre rendez-vous pour Angioscanner cerebral ?,EX119,identification,EX119,True,matched,EX119,False
+J'ai une ordonnance pour Angioscanner cerebral.,EX119,identification,EX119,True,matched,EX119,False
+Je voudrais faire Coroscanner.,EX125,identification,EX125,True,matched,EX125,False
+Mon medecin m'a prescrit Coroscanner.,EX125,identification,EX125,True,matched,EX125,False
+"Bonjour, je dois passer Coroscanner.",EX125,identification,EX125,True,matched,EX125,False
+Est-ce possible de prendre rendez-vous pour Coroscanner ?,EX125,identification,EX125,True,matched,EX125,False
+J'ai une ordonnance pour Coroscanner.,EX125,identification,EX125,True,matched,EX125,False
+Je voudrais faire Echocardiographie transthoracique Doppler.,EX170,identification,EX170,True,matched,EX170,False
+Mon medecin m'a prescrit Echocardiographie transthoracique Doppler.,EX170,identification,EX170,True,matched,EX170,False
+"Bonjour, je dois passer Echocardiographie transthoracique Doppler.",EX170,identification,EX170,True,matched,EX170,False
+Est-ce possible de prendre rendez-vous pour Echocardiographie transthoracique Doppler ?,EX170,identification,EX170,True,matched,EX170,False
+J'ai une ordonnance pour Echocardiographie transthoracique Doppler.,EX170,identification,EX170,True,matched,EX170,False
+Je veux une IRM du genou,,ambiguity,EX001,True,clarification,,False
+Je veux une IRM du genou droit ou gauche,,ambiguity,,True,clarification,,False
+Je veux une IRM du genou droit et une radio du thorax,,ambiguity,,True,clarification,,False
+Je voudrais une radio ou un scanner du thorax,,ambiguity,,True,clarification,,False
+Je ne veux pas une IRM du genou droit,,ambiguity,EX011,True,clarification,,False
+Je crois que c'est une radio du genou droit,,ambiguity,EX013,True,clarification,,False
+Je voulais une IRM du genou gauche finalement droit,,ambiguity,,True,clarification,,False
+Je veux une IRM du genou droit et gauche,,ambiguity,,True,clarification,,False
+Je souhaite une mammographie mais je ne sais pas laquelle,,ambiguity,EX010,True,clarification,,False
+Je veux une radio du genou droit pas gauche,,ambiguity,,True,clarification,,False

@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "FAQ001",
+    "question": "Quels sont les horaires du centre ?",
+    "answer": "Notre centre est ouvert du lundi au vendredi de 8 heures à 18 heures, et le samedi de 8 heures à 12 heures.",
+    "category": "horaires"
+  },
+  {
+    "id": "FAQ002",
+    "question": "Où se trouve le centre ?",
+    "answer": "Le centre d'imagerie  est situé au 10 avenue de la Santé, Tunis.",
+    "category": "localisation"
+  },
+  {
+    "id": "FAQ003",
+    "question": "Comment prendre un rendez-vous ?",
+    "answer": "Vous pouvez prendre un rendez-vous avec notre agent vocal. Il identifiera votre examen et vous proposera les créneaux disponibles.",
+    "category": "rendez_vous"
+  },
+  {
+    "id": "FAQ004",
+    "question": "Comment annuler un rendez-vous ?",
+    "answer": "Pour annuler un rendez-vous, vous devez contacter le secrétariat du centre. L'agent vocal peut orienter votre demande vers un humain.",
+    "category": "rendez_vous"
+  },
+  {
+    "id": "FAQ005",
+    "question": "Quels documents faut-il apporter ?",
+    "answer": "Pour votre rendez-vous, apportez votre convocation si vous en avez une, ainsi que les documents administratifs indiqués lors de la réservation. Pour toute question médicale ou spécifique à votre examen, contactez le personnel du centre.",
+    "category": "documents"
+  },
+  {
+    "id": "FAQ006",
+    "question": "Quels examens proposez-vous ?",
+    "answer": "Le centre propose plusieurs examens d'imagerie, notamment des IRM, scanners, radiographies, échographies et mammographies. La disponibilité dépend du catalogue et des créneaux enregistrés.",
+    "category": "examens"
+  },
+  {
+    "id": "FAQ007",
+    "question": "Peut-on choisir la date du rendez-vous ?",
+    "answer": "Oui. L'agent vocal propose des créneaux disponibles et vous permet de confirmer celui qui vous convient.",
+    "category": "rendez_vous"
+  },
+  {
+    "id": "FAQ008",
+    "question": "Le centre est-il ouvert le dimanche ?",
+    "answer": "Non. Dans notre cas , le centre est fermé le dimanche.",
+    "category": "horaires"
+  },
+  {
+    "id": "FAQ009",
+    "question": "Peut-on modifier un rendez-vous existant ?",
+    "answer": "Pour modifier un rendez-vous existant, la demande est transmise au secrétariat du centre.",
+    "category": "rendez_vous"
+  },
+  {
+    "id": "FAQ010",
+    "question": "Comment obtenir des informations sur la préparation d'un examen ?",
+    "answer": "Les consignes de préparation dépendent de l'examen et doivent être confirmées par le personnel médical. L'agent vocal ne fournit pas de recommandations médicales personnalisées.",
+    "category": "securite"
+  }
+]
