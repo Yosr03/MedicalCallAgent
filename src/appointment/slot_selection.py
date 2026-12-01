@@ -67,3 +67,53 @@ def select_slot(patient_text, available_slots):
         return None
 
     return available_slots[index]
+
+
+# Strict multilingual selection of a proposed slot.
+def select_multilingual_slot(text, available_slots):
+    import unicodedata
+    import re
+
+    if not isinstance(text, str):
+        return None
+
+    normalized = "".join(
+        c for c in unicodedata.normalize("NFKD", text.casefold())
+        if not unicodedata.combining(c)
+    )
+    normalized = re.sub(r"[.!?]+$", "", normalized.strip())
+    normalized = " ".join(normalized.split())
+
+    choices = {
+        0: {
+            "1", "option 1", "first", "the first",
+            "the first one", "first slot",
+            "premier", "le premier", "la premiere",
+            "premiere", "premier creneau",
+            "awel", "el awel", "loul", "el loul",
+            "nheb el awel",
+        },
+        1: {
+            "2", "option 2", "second", "the second",
+            "the second one", "second slot",
+            "deuxieme", "le deuxieme", "la deuxieme",
+            "deuxieme creneau",
+            "theni", "el theni", "etheni",
+            "nheb el theni",
+        },
+        2: {
+            "3", "option 3", "third", "the third",
+            "the third one", "third slot",
+            "troisieme", "le troisieme", "la troisieme",
+            "troisieme creneau",
+            "theleth", "el theleth", "ethelet",
+            "nheb el theleth",
+        },
+    }
+
+    for index, aliases in choices.items():
+        if normalized in aliases:
+            if index < len(available_slots):
+                return available_slots[index].copy()
+
+    return None
