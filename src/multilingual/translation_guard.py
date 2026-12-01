@@ -592,3 +592,67 @@ def restore_temporal_translation(
         text=candidate,
         corrections=additions
     )
+
+
+# Controlled terminology correction for explicit chest CT requests.
+_normalize_terminology_base = normalize_translated_terminology
+
+def normalize_translated_terminology(original, translated):
+    translated, corrections = _normalize_terminology_base(
+        original, translated
+    )
+
+    source = extract_entities(original, "fr")
+    target = extract_entities(translated, "en")
+
+    if (
+        source["modality"] == ["ct"]
+        and not target["modality"]
+        and source["anatomy"] == target["anatomy"] == ["chest"]
+        and source["laterality"] == target["laterality"]
+        and not source["negation"]
+        and not target["negation"]
+        and not source["sensitive"]
+        and not target["sensitive"]
+        and re.search(r"\bscanner thoracique\b", normalize(original))
+        and not re.search(
+            r"\b(?:et|ou|mais|and|or|but)\b",
+            original + " " + translated,
+            re.I
+        )
+        and len(re.findall(r"\bscan\b", translated, re.I)) == 1
+        and re.search(r"\bchest scan\b", translated, re.I)
+    ):
+        translated = re.sub(
+            r"\bchest scan\b",
+            "chest CT scan",
+            translated,
+            count=1,
+            flags=re.I
+        )
+        corrections.append("explicit_chest_ct_restoration")
+
+    return translated, corrections
+
+
+# Do not append dates to unresolved relative date expressions.
+_restore_temporal_base = restore_temporal_translation
+
+def restore_temporal_translation(original, translated, reference=None):
+    if re.search(
+        r"\b(?:the next day|the following day|the day after)\b(?!\s+tomorrow\b)",
+        translated,
+        re.I
+    ):
+        return {
+            "status": "needs_clarification",
+            "reason": "ambiguous_relative_date",
+            "translated": translated,
+            "corrections": [],
+            "booking_authorized": False,
+            "automatic_action_allowed": False,
+        }
+
+    return _restore_temporal_base(
+        original, translated, reference
+    )
