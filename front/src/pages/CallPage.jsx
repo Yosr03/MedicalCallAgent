@@ -1,0 +1,388 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import {
+  ArrowLeft, PhoneCall, PhoneOff, Mic,
+  Headset, LoaderCircle, CheckCircle2,
+  AlertCircle
+} from 'lucide-react'
+
+import {
+  startCall, sendAudio, endCall
+} from '../services/callApi'
+
+import {
+  createRecorder, playResponse
+} from '../services/audioRecorder'
+
+import { createSpeechDetector } from '../services/speechDetector'
+
+export default function CallPage() {
+  const [status, setStatus] = useState('idle')
+  const [seconds, setSeconds] = useState(0)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [booked, setBooked] = useState(false)
+
+  const callRef = useRef(null)
+  const recorderRef = useRef(null)
+  const detectorRef = useRef(null)
+  const startedAt = useRef(null)
+  const mounted = useRef(true)
+  const busy = useRef(false)
+
+  const active = !['idle', 'ended'].includes(status)
+
+  useEffect(() => {
+    mounted.current = true
+
+    const timer = setInterval(() => {
+      if (startedAt.current) {
+        setSeconds(Math.floor(
+          (Date.now() - startedAt.current) / 1000
+        ))
+      }
+    }, 1000)
+
+    return () => {
+      mounted.current = false
+      clearInterval(timer)
+      detectorRef.current?.close().catch(() => {})
+      recorderRef.current?.close()
+
+      if (callRef.current) {
+        endCall(callRef.current).catch(() => {})
+      }
+    }
+  }, [])
+
+  async function handleResponse(result) {
+    if (!mounted.current) return
+
+    setMessage(result.response || '')
+    setStatus('speaking')
+
+    try {
+      await playResponse(result.audio_base64)
+
+      if (!result.audio_base64) {
+        setError('La réponse audio est indisponible.')
+      }
+    } catch {
+      setError('Impossible de lire la réponse audio.')
+    }
+
+    if (!mounted.current) return
+
+    if (result.booking_completed) {
+      setBooked(true)
+      setStatus('completed')
+    } else if (
+      result.status === 'human_handoff_requested'
+      || result.status === 'emergency_handoff'
+    ) {
+      setStatus('handoff')
+    } else {
+      await startAutomaticListening()
+    }
+  }
+
+  async function startAutomaticListening() {
+    if (!mounted.current || !callRef.current) return
+
+    try {
+      recorderRef.current.start()
+      setStatus('recording')
+      await detectorRef.current.start()
+    } catch {
+      detectorRef.current?.stop()
+      setError('Impossible de reprendre l\u2019ecoute.')
+      setStatus('failed')
+    }
+  }
+
+  async function connect() {
+    if (busy.current) return
+
+    busy.current = true
+    setError('')
+    setMessage('')
+    setBooked(false)
+    setSeconds(0)
+    setStatus('connecting')
+
+    try {
+      const recorder = await createRecorder()
+
+      if (!mounted.current) {
+        recorder.close()
+        return
+      }
+
+      recorderRef.current = recorder
+      detectorRef.current = createSpeechDetector(
+        recorder.stream,
+        () => {
+          submitRecording(true)
+        }
+      )
+
+      const result = await startCall('fr')
+
+      if (!mounted.current) {
+        await endCall(result.call_id)
+        return
+      }
+
+      callRef.current = result.call_id
+      startedAt.current = Date.now()
+
+      await handleResponse(result)
+
+    } catch {
+      await detectorRef.current?.close().catch(() => {})
+      detectorRef.current = null
+      recorderRef.current?.close()
+      recorderRef.current = null
+
+      setError(
+        'Connexion impossible. Vérifiez le microphone et le serveur.'
+      )
+
+      setStatus('idle')
+    } finally {
+      busy.current = false
+    }
+  }
+
+  function beginRecording() {
+    if (busy.current || status !== 'ready') return
+
+    try {
+      setError('')
+      recorderRef.current.start()
+      setStatus('recording')
+    } catch {
+      setError('Impossible de démarrer le microphone.')
+    }
+  }
+
+  async function submitRecording(automatic = false) {
+    if (busy.current || !callRef.current) return
+    if (!automatic && status !== 'recording') return
+
+    detectorRef.current?.stop()
+
+    busy.current = true
+    setStatus('processing')
+
+    try {
+      const wav = await recorderRef.current.stop()
+      const result = await sendAudio(callRef.current, wav)
+
+      await handleResponse(result)
+
+    } catch {
+      setError(
+        'Le traitement a échoué. Terminez cet appel et réessayez.'
+      )
+      setStatus('failed')
+    } finally {
+      busy.current = false
+    }
+  }
+
+  async function hangUp() {
+    if (busy.current) return
+
+    busy.current = true
+    setError('')
+
+    try {
+      await detectorRef.current?.close()
+      detectorRef.current = null
+
+      recorderRef.current?.close()
+      recorderRef.current = null
+
+      if (callRef.current) {
+        await endCall(callRef.current)
+        callRef.current = null
+      }
+
+      startedAt.current = null
+      setStatus('ended')
+
+    } catch {
+      setError('Impossible de fermer la session. Réessayez.')
+      setStatus('failed')
+    } finally {
+      busy.current = false
+    }
+  }
+
+  const labels = {
+    idle: 'Accueil téléphonique',
+    connecting: 'Connexion en cours...',
+    ready: 'À votre écoute',
+    recording: 'Nous vous écoutons...',
+    processing: 'Traitement de votre demande...',
+    speaking: 'Votre interlocuteur vous répond',
+    handoff: 'Assistance humaine nécessaire',
+    completed: 'Rendez-vous confirmé',
+    failed: 'Appel interrompu',
+    ended: 'Appel terminé'
+  }
+
+  const duration =
+    String(Math.floor(seconds / 60)).padStart(2, '0')
+    + ':'
+    + String(seconds % 60).padStart(2, '0')
+
+  const locked = [
+    'connecting', 'processing', 'speaking'
+  ].includes(status)
+
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-teal-50 to-slate-100 px-6 py-8">
+
+      <div className="mx-auto max-w-5xl">
+
+        {!active && (
+          <Link to="/" className="inline-flex items-center gap-2 font-medium text-teal-800">
+            <ArrowLeft size={20} />
+            Retour au centre
+          </Link>
+        )}
+
+        <section className="mx-auto mt-10 max-w-xl rounded-3xl border border-slate-200 bg-white px-8 py-12 text-center shadow-xl shadow-teal-900/5">
+
+          <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+            <Headset size={52} strokeWidth={1.5} />
+          </div>
+
+          <h1 className="mt-6 text-4xl font-bold text-slate-800">
+            Imago Santé
+          </h1>
+
+          <p className="mt-2 text-slate-500">
+            Secrétariat médical
+          </p>
+
+          <div className="mt-7 flex items-center justify-center gap-2 text-teal-700">
+            {locked ? (
+              <LoaderCircle className="animate-spin" size={19} />
+            ) : (
+              <span className="h-2.5 w-2.5 rounded-full bg-teal-500" />
+            )}
+
+            <span className="font-medium">
+              {labels[status]}
+            </span>
+          </div>
+
+          <div className="mt-5 font-mono text-4xl font-semibold text-slate-800">
+            {duration}
+          </div>
+
+          <div className="my-8 flex h-16 items-center justify-center gap-1.5">
+            {[12,24,18,40,28,52,35,60,44,26,52,35,24,18,12].map((h,i) => (
+              <span
+                key={i}
+                className={`w-1.5 rounded-full ${
+                  ['recording','speaking'].includes(status)
+                    ? 'animate-pulse bg-teal-500'
+                    : 'bg-slate-200'
+                }`}
+                style={{
+                  height: h,
+                  animationDelay: `${i * 65}ms`
+                }}
+              />
+            ))}
+          </div>
+
+          {message && (
+            <div aria-live="polite" className="mb-7 rounded-xl bg-slate-50 p-5 leading-relaxed text-slate-700">
+              {message}
+            </div>
+          )}
+
+          {error && (
+            <div role="alert" className="mb-5 flex items-center gap-3 rounded-xl bg-red-50 p-4 text-left text-red-700">
+              <AlertCircle size={22} className="shrink-0" />
+              {error}
+            </div>
+          )}
+
+          {booked && (
+            <div className="mb-5 flex items-center justify-center gap-2 font-medium text-teal-700">
+              <CheckCircle2 size={22} />
+              Votre rendez-vous est enregistré
+            </div>
+          )}
+
+          {!active ? (
+            <>
+              <p className="mb-5 text-sm text-slate-500">
+                Environnement de démonstration.
+                Utilisez uniquement des données de test.
+              </p>
+
+              <button
+                onClick={connect}
+                className="inline-flex items-center gap-3 rounded-full bg-teal-700 px-8 py-4 text-lg font-semibold text-white hover:bg-teal-800"
+              >
+                <PhoneCall size={23} />
+                Appeler le centre
+              </button>
+            </>
+          ) : (
+            <div className="flex justify-center gap-10">
+
+              <div>
+                <button
+                  aria-label={status === 'recording' ? 'Envoyer la réponse' : 'Parler'}
+                  disabled={!['ready','recording'].includes(status)}
+                  onClick={status === 'recording' ? () => submitRecording() : beginRecording}
+                  className={`rounded-full p-6 text-white transition disabled:opacity-30 ${
+                    status === 'recording'
+                      ? 'animate-pulse bg-teal-600'
+                      : 'bg-teal-800'
+                  }`}
+                >
+                  <Mic size={28} />
+                </button>
+
+                <p className="mt-3 text-sm font-medium">
+                  {status === 'recording' ? 'Terminer ma phrase' : 'Parler'}
+                </p>
+              </div>
+
+              <div>
+                <button
+                  aria-label="Raccrocher"
+                  onClick={hangUp}
+                  disabled={locked}
+                  className="rounded-full bg-red-500 p-6 text-white hover:bg-red-600 disabled:opacity-30"
+                >
+                  <PhoneOff size={28} />
+                </button>
+
+                <p className="mt-3 text-sm font-medium">
+                  Raccrocher
+                </p>
+              </div>
+
+            </div>
+          )}
+
+        </section>
+
+        <p className="mt-8 text-center text-sm text-slate-500">
+          Imago Santé · Accueil et prise de rendez-vous
+        </p>
+
+      </div>
+    </main>
+  )
+}

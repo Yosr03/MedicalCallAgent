@@ -35,9 +35,6 @@ def qualify_request(patient_text):
     if not text:
         return "human_transfer"
 
-    if not text:
-        return "human_transfer"
-
     # 1. Demande explicite d'un agent humain
     human_patterns = [
         "parler a un humain",
@@ -148,3 +145,93 @@ def qualify_request(patient_text):
     # Demande non comprise : transfert humain
     return "human_transfer"
 
+
+IVR_MESSAGES = {
+    "fr": (
+        "Bonjour, bienvenue dans notre centre d'imagerie medicale. "
+        "Pour un nouveau rendez-vous, dites 1. "
+        "Pour un rendez-vous existant, dites 2. "
+        "Pour une information generale, dites 3. "
+        "Pour parler a un agent humain, dites 4. "
+        "En cas d'urgence, signalez-le immediatement."
+    ),
+    "en": (
+        "Hello, welcome to our medical imaging centre. "
+        "For a new appointment, say 1. "
+        "For an existing appointment, say 2. "
+        "For general information, say 3. "
+        "To speak to a human agent, say 4. "
+        "Please tell us immediately if this is an emergency."
+    ),
+    "arabizi": (
+        "Aslema, marhba bik fi centre imagerie medicale. "
+        "Rendez-vous jdid, 9oul 1. "
+        "Rendez-vous deja mawjoud, 9oul 2. "
+        "Information, 9oul 3. "
+        "Bech tahki maa agent, 9oul 4. "
+        "Ken fama urgence, 9olna taw."
+    )
+}
+
+IVR_CHOICES = {
+    "new_appointment": {
+        "1", "un", "one", "wahed",
+        "nouveau rendez-vous", "nouveau rdv",
+        "new appointment", "rendez-vous jdid"
+    },
+    "existing_appointment": {
+        "2", "deux", "two", "thnin",
+        "rendez-vous existant", "rdv existant",
+        "existing appointment", "rendez-vous deja mawjoud"
+    },
+    "general_information": {
+        "3", "trois", "three", "thletha",
+        "information", "information generale",
+        "general information"
+    },
+    "human_transfer": {
+        "4", "quatre", "four", "arb3a",
+        "autre", "other", "agent humain",
+        "human agent"
+    }
+}
+
+
+def get_ivr_message(language="fr"):
+    return IVR_MESSAGES.get(language, IVR_MESSAGES["fr"])
+
+
+def qualify_ivr_choice(text):
+
+    from src.safety.multilingual_emergency import (
+        detect_multilingual_emergency
+    )
+    from src.orchestration.confirmation_interruptions import (
+        detect_confirmation_interruption
+    )
+
+    def output(branch, reason):
+        return {
+            "branch": branch,
+            "reason": reason,
+            "llm_calls": 0,
+            "booking_authorized": False,
+            "automatic_action_allowed": False
+        }
+
+    if not isinstance(text, str) or not text.strip():
+        return output("human_transfer", "empty_choice")
+
+    if detect_multilingual_emergency(text)["emergency_detected"]:
+        return output("human_transfer", "emergency")
+
+    if detect_confirmation_interruption(text)["action"] == "human_handoff":
+        return output("human_transfer", "explicit_human_request")
+
+    normalized = normalize_text(text).rstrip(".!?").strip()
+
+    for branch, choices in IVR_CHOICES.items():
+        if normalized in choices:
+            return output(branch, "explicit_ivr_choice")
+
+    return output("human_transfer", "unrecognized_choice")

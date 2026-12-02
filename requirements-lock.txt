@@ -13,6 +13,7 @@ colorama==0.4.6
 cryptography==50.0.2
 ctranslate2==4.9.0
 distro==1.9.0
+fastapi==0.165.0
 faster-whisper==1.2.1
 filelock==4.2.12
 flatbuffers==25.12.19
@@ -39,6 +40,7 @@ narwhals==2.29.0
 networkx==3.6.1
 numpy==2.4.6
 onnxruntime==1.32.0
+opentelemetry-api==1.45.3
 packaging==26.3
 pandas==3.1.1
 pathvalidate==3.3.1
