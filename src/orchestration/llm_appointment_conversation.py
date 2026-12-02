@@ -24,6 +24,9 @@ class LLMAppointmentConversation(AppointmentConversation):
 
         status = result.get("status")
 
+        if status in {"clarification", "needs_clarification"}:
+            return self._try_exam_fallback(text, result)
+
         if status not in {
             "waiting_confirmation",
             "waiting_laterality"
@@ -303,6 +306,23 @@ class LLMAppointmentConversation(AppointmentConversation):
 
 
     def _medical_scope_detected(self, text):
+
+        import re
+
+        if re.search(
+            r"\b(?:should i|do i need to)\s+"
+            r"(?:get|have|undergo)\b",
+            text.lower()
+        ):
+            return True
+
+        if re.search(
+            r"\bdo i need\s+(?:a|an)\s+"
+            r"(?:ct scan|mri|x-ray|ultrasound)\b",
+            text.lower()
+        ):
+            return True
+
         import re
         import unicodedata
 
@@ -338,3 +358,104 @@ class LLMAppointmentConversation(AppointmentConversation):
             re.search(pattern, normalized)
             for pattern in patterns
         )
+
+
+    def _try_exam_fallback(self, text, result):
+
+        from src.llm.exam_fallback import resolve_exam_with_fallback
+        from src.safety.multilingual_emergency import (
+            detect_multilingual_emergency
+        )
+
+        original = {
+            **result,
+            "llm_calls_this_turn": 0
+        }
+
+        state = self.router.dialogue.state
+
+        if state.stage != "waiting_request":
+            return original
+
+        if state.exam or state.confirmed:
+            return original
+
+        if detect_multilingual_emergency(text).get("emergency_detected"):
+            return original
+
+        if self._medical_scope_detected(text):
+            return original
+
+        # Only explicit examination booking requests.
+        tasks = getattr(state, "pending_tasks", []) or []
+
+        if tasks:
+            if len(tasks) != 1:
+                return original
+
+            if tasks[0].get("intent") != "book_appointment":
+                return original
+        else:
+            # V3 clears pending tasks after exam ambiguity.
+            # Accept only known exam-matching clarification reasons.
+            reason = str(result.get("reason", ""))
+
+            if result.get("status") != "clarification":
+                return original
+
+            if not reason.startswith((
+                "Examen probable",
+                "Plusieurs protocoles possibles"
+            )):
+                return original
+
+            if not getattr(state, "normalized_request", ""):
+                return original
+
+        normalized = getattr(state, "normalized_request", "")
+
+        if not normalized:
+            return original
+
+        calls = 0
+
+        try:
+            translated = self.exam_adapter.translate(normalized)
+
+            if self._medical_scope_detected(translated):
+                return original
+
+            if self.llm_agent is None:
+                self.llm_agent = GeminiAgent()
+
+            before = self.llm_agent.calls
+
+            fallback = resolve_exam_with_fallback(
+                translated,
+                self.llm_agent
+            )
+
+            calls = self.llm_agent.calls - before
+
+            return {
+                **original,
+                "llm_calls_this_turn": calls,
+                "fallback_source": fallback.get("source"),
+                "fallback_candidate": (
+                    fallback.get("exam")
+                    if fallback.get("candidate_proposed")
+                    else None
+                ),
+                "candidate_proposed": fallback.get(
+                    "candidate_proposed", False
+                ),
+                "booking_authorized": False,
+                "automatic_action_allowed": False
+            }
+
+        except Exception as error:
+            return {
+                **original,
+                "llm_calls_this_turn": calls,
+                "fallback_error": type(error).__name__
+            }

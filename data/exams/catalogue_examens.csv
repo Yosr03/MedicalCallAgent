@@ -34,3 +34,148 @@ EX032,Échographie - Épaule,Échographie,Épaule,À préciser,échographie épa
 EX033,Échographie - Reins,Échographie,Reins,Non applicable,échographie reins,True
 EX034,Échographie - Vessie,Échographie,Vessie,Non applicable,échographie vessie,True
 EX035,Échographie - Prostate,Échographie,Prostate,Non applicable,échographie prostate,True
+EX036,IRM - Main,IRM,Main,À préciser,irm main,True
+EX037,IRM - Pied,IRM,Pied,À préciser,irm pied,True
+EX038,IRM - Cou,IRM,Cou,Non applicable,irm cou,True
+EX039,IRM - Utérus,IRM,Utérus,Non applicable,irm utérus,True
+EX040,IRM - Cœur,IRM,Cœur,Non applicable,irm cœur,True
+EX041,Scanner - Main,Scanner,Main,À préciser,scanner main,True
+EX042,Scanner - Pied,Scanner,Pied,À préciser,scanner pied,True
+EX043,Scanner - Cou,Scanner,Cou,Non applicable,scanner cou,True
+EX044,Scanner - Reins,Scanner,Reins,Non applicable,scanner reins,True
+EX045,Scanner - Colonne lombaire,Scanner,Colonne lombaire,Non applicable,scanner colonne lombaire,True
+EX046,Radio - Main,Radio,Main,À préciser,radio main,True
+EX047,Radio - Pied,Radio,Pied,À préciser,radio pied,True
+EX048,Radio - Hanche,Radio,Hanche,À préciser,radio hanche,True
+EX049,Radio - Bassin,Radio,Bassin,Non applicable,radio bassin,True
+EX050,Radio - Colonne cervicale,Radio,Colonne cervicale,Non applicable,radio colonne cervicale,True
+EX051,Échographie - Utérus,Échographie,Utérus,Non applicable,échographie utérus,True
+EX052,Échographie - Ovaires,Échographie,Ovaires,Non applicable,échographie ovaires,True
+EX053,Échographie - Cou,Échographie,Cou,Non applicable,échographie cou,True
+EX054,Échographie - Poignet,Échographie,Poignet,À préciser,échographie poignet,True
+EX055,Échographie - Hanche,Échographie,Hanche,À préciser,échographie hanche,True
+EX056,IRM thoracique,IRM,Thorax,Non applicable,irm thoracique,False
+EX057,IRM abdominale,IRM,Abdomen,Non applicable,irm abdominale,False
+EX058,IRM mammaire,IRM,Seins,Non applicable,irm mammaire,False
+EX059,IRM rénale,IRM,Reins,Non applicable,irm rénale,False
+EX060,IRM prostatique,IRM,Prostate,Non applicable,irm prostatique,False
+EX061,IRM ovarienne,IRM,Ovaires,Non applicable,irm ovarienne,False
+EX062,IRM des sinus,IRM,Sinus,Non applicable,irm des sinus,False
+EX063,Angio-IRM,IRM,Vaisseaux,Non applicable,angio-irm,False
+EX064,Scanner du genou,Scanner,Genou,À préciser,scanner du genou,False
+EX065,Scanner de l'épaule,Scanner,Épaule,À préciser,scanner de l'épaule,False
+EX066,Scanner du coude,Scanner,Coude,À préciser,scanner du coude,False
+EX067,Scanner du poignet,Scanner,Poignet,À préciser,scanner du poignet,False
+EX068,Scanner de la hanche,Scanner,Hanche,À préciser,scanner de la hanche,False
+EX069,Scanner de la cheville,Scanner,Cheville,À préciser,scanner de la cheville,False
+EX070,Scanner dorsal,Scanner,Colonne dorsale,Non applicable,scanner dorsal,False
+EX071,Radiographie lombaire,Radio,Colonne lombaire,Non applicable,radiographie lombaire,False
+EX072,Radiographie dorsale,Radio,Colonne dorsale,Non applicable,radiographie dorsale,False
+EX073,Radiographie abdominale,Radio,Abdomen,Non applicable,radiographie abdominale,False
+EX074,Radiographie des sinus,Radio,Sinus,Non applicable,radiographie des sinus,False
+EX075,Échographie mammaire,Échographie,Seins,Non applicable,échographie mammaire,False
+EX076,Échographie du genou,Échographie,Genou,À préciser,échographie du genou,False
+EX077,Échographie du coude,Échographie,Coude,À préciser,échographie du coude,False
+EX078,Échographie de la main,Échographie,Main,À préciser,échographie de la main,False
+EX079,Échographie de la cheville,Échographie,Cheville,À préciser,échographie de la cheville,False
+EX080,Échographie du pied,Échographie,Pied,À préciser,échographie du pied,False
+EX081,Échocardiographie,Échographie,Cœur,Non applicable,échocardiographie,False
+EX082,Échographie vasculaire,Échographie,Vaisseaux,Non applicable,échographie vasculaire,False
+EX083,IRM hypophysaire,IRM,Cerveau,Non applicable,irm hypophysaire,False
+EX084,IRM des orbites,IRM,Cerveau,Non applicable,irm des orbites,False
+EX085,IRM des conduits auditifs internes,IRM,Cerveau,Non applicable,irm des conduits auditifs internes,False
+EX086,IRM cerebrale avec perfusion,IRM,Cerveau,Non applicable,irm cerebrale avec perfusion,False
+EX087,IRM cerebrale de diffusion,IRM,Cerveau,Non applicable,irm cerebrale de diffusion,False
+EX088,IRM cerebrale avec spectroscopie,IRM,Cerveau,Non applicable,irm cerebrale avec spectroscopie,False
+EX089,IRM cerebrale avec injection,IRM,Cerveau,Non applicable,irm cerebrale avec injection,False
+EX090,IRM lombaire avec injection,IRM,Colonne lombaire,Non applicable,irm lombaire avec injection,False
+EX091,IRM cervicale avec injection,IRM,Colonne cervicale,Non applicable,irm cervicale avec injection,False
+EX092,IRM dorsale avec injection,IRM,Colonne dorsale,Non applicable,irm dorsale avec injection,False
+EX093,IRM hepatique,IRM,Abdomen,Non applicable,irm hepatique,False
+EX094,Bili IRM,IRM,Abdomen,Non applicable,bili irm,False
+EX095,IRM pancreatique,IRM,Abdomen,Non applicable,irm pancreatique,False
+EX096,IRM des surrenales,IRM,Abdomen,Non applicable,irm des surrenales,False
+EX097,IRM pelvienne avec injection,IRM,Bassin,Non applicable,irm pelvienne avec injection,False
+EX098,IRM prostatique multiparametrique,IRM,Prostate,Non applicable,irm prostatique multiparametrique,False
+EX099,IRM pour bilan d endometriose,IRM,Utérus,Non applicable,irm pour bilan d endometriose,False
+EX100,IRM cardiaque de stress,IRM,Cœur,Non applicable,irm cardiaque de stress,False
+EX101,IRM cardiaque de viabilite,IRM,Cœur,Non applicable,irm cardiaque de viabilite,False
+EX102,Angio IRM cerebrale,IRM,Vaisseaux,Non applicable,angio irm cerebrale,False
+EX103,Angio IRM des troncs supra aortiques,IRM,Vaisseaux,Non applicable,angio irm des troncs supra aortiques,False
+EX104,Angio IRM des membres inferieurs,IRM,Vaisseaux,Non applicable,angio irm des membres inferieurs,False
+EX105,IRM du genou avec injection,IRM,Genou,À préciser,irm du genou avec injection,False
+EX106,Arthro IRM de l epaule,IRM,Épaule,À préciser,arthro irm de l epaule,False
+EX107,Arthro IRM de la hanche,IRM,Hanche,À préciser,arthro irm de la hanche,False
+EX108,Angioscanner pulmonaire,Scanner,Thorax,Non applicable,angioscanner pulmonaire,False
+EX109,Scanner thoracique faible dose,Scanner,Thorax,Non applicable,scanner thoracique faible dose,False
+EX110,Scanner thoracique haute resolution,Scanner,Thorax,Non applicable,scanner thoracique haute resolution,False
+EX111,Scanner thoracique avec injection,Scanner,Thorax,Non applicable,scanner thoracique avec injection,False
+EX112,Scanner abdominal avec injection,Scanner,Abdomen,Non applicable,scanner abdominal avec injection,False
+EX113,Scanner hepatique multiphasique,Scanner,Abdomen,Non applicable,scanner hepatique multiphasique,False
+EX114,Scanner pancreatique multiphasique,Scanner,Abdomen,Non applicable,scanner pancreatique multiphasique,False
+EX115,Uroscanner,Scanner,Reins,Non applicable,uroscanner,False
+EX116,Scanner renal sans injection,Scanner,Reins,Non applicable,scanner renal sans injection,False
+EX117,Scanner abdomino pelvien,Scanner,Bassin,Non applicable,scanner abdomino pelvien,False
+EX118,Scanner cerebral avec injection,Scanner,Cerveau,Non applicable,scanner cerebral avec injection,False
+EX119,Angioscanner cerebral,Scanner,Cerveau,Non applicable,angioscanner cerebral,False
+EX120,Scanner des orbites,Scanner,Cerveau,Non applicable,scanner des orbites,False
+EX121,Scanner des rochers,Scanner,Cerveau,Non applicable,scanner des rochers,False
+EX122,Scanner des sinus basse dose,Scanner,Sinus,Non applicable,scanner des sinus basse dose,False
+EX123,Scanner cervical avec reconstruction,Scanner,Colonne cervicale,Non applicable,scanner cervical avec reconstruction,False
+EX124,Scanner lombaire avec reconstruction,Scanner,Colonne lombaire,Non applicable,scanner lombaire avec reconstruction,False
+EX125,Coroscanner,Scanner,Cœur,Non applicable,coroscanner,False
+EX126,Score calcique coronaire,Scanner,Cœur,Non applicable,score calcique coronaire,False
+EX127,Angioscanner de l aorte,Scanner,Vaisseaux,Non applicable,angioscanner de l aorte,False
+EX128,Angioscanner des membres inferieurs,Scanner,Vaisseaux,Non applicable,angioscanner des membres inferieurs,False
+EX129,Angioscanner des troncs supra aortiques,Scanner,Vaisseaux,Non applicable,angioscanner des troncs supra aortiques,False
+EX130,Arthroscanner de l epaule,Scanner,Épaule,À préciser,arthroscanner de l epaule,False
+EX131,Arthroscanner de la hanche,Scanner,Hanche,À préciser,arthroscanner de la hanche,False
+EX132,Arthroscanner du genou,Scanner,Genou,À préciser,arthroscanner du genou,False
+EX133,Radiographie thoracique de face,Radio,Thorax,Non applicable,radiographie thoracique de face,False
+EX134,Radiographie thoracique de profil,Radio,Thorax,Non applicable,radiographie thoracique de profil,False
+EX135,Radiographie abdomen sans preparation,Radio,Abdomen,Non applicable,radiographie abdomen sans preparation,False
+EX136,Radiographie du bassin de face,Radio,Bassin,Non applicable,radiographie du bassin de face,False
+EX137,Radiographie lombaire de face,Radio,Colonne lombaire,Non applicable,radiographie lombaire de face,False
+EX138,Radiographie lombaire de profil,Radio,Colonne lombaire,Non applicable,radiographie lombaire de profil,False
+EX139,Radiographie lombaire dynamique,Radio,Colonne lombaire,Non applicable,radiographie lombaire dynamique,False
+EX140,Radiographie cervicale de face,Radio,Colonne cervicale,Non applicable,radiographie cervicale de face,False
+EX141,Radiographie cervicale de profil,Radio,Colonne cervicale,Non applicable,radiographie cervicale de profil,False
+EX142,Radiographie cervicale dynamique,Radio,Colonne cervicale,Non applicable,radiographie cervicale dynamique,False
+EX143,Radiographie dorsale de face,Radio,Colonne dorsale,Non applicable,radiographie dorsale de face,False
+EX144,Radiographie dorsale de profil,Radio,Colonne dorsale,Non applicable,radiographie dorsale de profil,False
+EX145,Radiographie du genou en charge,Radio,Genou,À préciser,radiographie du genou en charge,False
+EX146,Radiographie axiale de rotule,Radio,Genou,À préciser,radiographie axiale de rotule,False
+EX147,Radiographie de la hanche de profil,Radio,Hanche,À préciser,radiographie de la hanche de profil,False
+EX148,Radiographie de l epaule de face,Radio,Épaule,À préciser,radiographie de l epaule de face,False
+EX149,Radiographie de l epaule en rotation externe,Radio,Épaule,À préciser,radiographie de l epaule en rotation externe,False
+EX150,Radiographie du poignet de profil,Radio,Poignet,À préciser,radiographie du poignet de profil,False
+EX151,Radiographie de la main de face,Radio,Main,À préciser,radiographie de la main de face,False
+EX152,Radiographie de la cheville de profil,Radio,Cheville,À préciser,radiographie de la cheville de profil,False
+EX153,Radiographie du pied en charge,Radio,Pied,À préciser,radiographie du pied en charge,False
+EX154,Radiographie du coude de profil,Radio,Coude,À préciser,radiographie du coude de profil,False
+EX155,Radiographie des sinus de face,Radio,Sinus,Non applicable,radiographie des sinus de face,False
+EX156,Radiographie des sacro iliaques,Radio,Bassin,Non applicable,radiographie des sacro iliaques,False
+EX157,Radiographie du rachis entier,Radio,Colonne dorsale,Non applicable,radiographie du rachis entier,False
+EX158,Echographie hepatique,Échographie,Abdomen,Non applicable,echographie hepatique,False
+EX159,Echographie de la vesicule biliaire,Échographie,Abdomen,Non applicable,echographie de la vesicule biliaire,False
+EX160,Echographie pancreatique,Échographie,Abdomen,Non applicable,echographie pancreatique,False
+EX161,Echographie renale avec Doppler,Échographie,Reins,Non applicable,echographie renale avec doppler,False
+EX162,Echographie vesicale avec residu post mictionnel,Échographie,Vessie,Non applicable,echographie vesicale avec residu post mictionnel,False
+EX163,Echographie prostatique endorectale,Échographie,Prostate,Non applicable,echographie prostatique endorectale,False
+EX164,Echographie pelvienne endovaginale,Échographie,Utérus,Non applicable,echographie pelvienne endovaginale,False
+EX165,Echographie pelvienne sus pubienne,Échographie,Utérus,Non applicable,echographie pelvienne sus pubienne,False
+EX166,Echographie folliculaire,Échographie,Ovaires,Non applicable,echographie folliculaire,False
+EX167,Echographie mammaire ciblee,Échographie,Seins,À préciser,echographie mammaire ciblee,False
+EX168,Echographie thyroidienne avec Doppler,Échographie,Thyroïde,Non applicable,echographie thyroidienne avec doppler,False
+EX169,Echographie des glandes salivaires,Échographie,Cou,Non applicable,echographie des glandes salivaires,False
+EX170,Echocardiographie transthoracique Doppler,Échographie,Cœur,Non applicable,echocardiographie transthoracique doppler,False
+EX171,Echocardiographie transoesophagienne,Échographie,Cœur,Non applicable,echocardiographie transoesophagienne,False
+EX172,Echocardiographie de stress,Échographie,Cœur,Non applicable,echocardiographie de stress,False
+EX173,Doppler veineux des membres inferieurs,Échographie,Vaisseaux,À préciser,doppler veineux des membres inferieurs,False
+EX174,Doppler arteriel des membres inferieurs,Échographie,Vaisseaux,À préciser,doppler arteriel des membres inferieurs,False
+EX175,Doppler des troncs supra aortiques,Échographie,Vaisseaux,Non applicable,doppler des troncs supra aortiques,False
+EX176,Echographie de la coiffe des rotateurs,Échographie,Épaule,À préciser,echographie de la coiffe des rotateurs,False
+EX177,Echographie du tendon rotulien,Échographie,Genou,À préciser,echographie du tendon rotulien,False
+EX178,Echographie du tendon d Achille,Échographie,Cheville,À préciser,echographie du tendon d achille,False
+EX179,Echographie du canal carpien,Échographie,Poignet,À préciser,echographie du canal carpien,False
+EX180,Echographie des tendons de la hanche,Échographie,Hanche,À préciser,echographie des tendons de la hanche,False

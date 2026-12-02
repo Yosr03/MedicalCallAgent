@@ -109,6 +109,15 @@ RULES:
   request, return null instead.
 - Never invent a catalogue ID.
 - If laterality is missing, do not guess an examination ID.
+- When stage is exam_candidate_selection:
+  * Select only an exact ID from allowed_candidates.
+  * Never select an examination outside this list.
+  * Compare the explicit patient wording with candidate names.
+  * Do not infer a specialized medical protocol.
+  * If several candidates remain plausible, return null.
+  * If the request does not explicitly support a candidate, return null.
+  * Ask for confirmation of any proposed candidate.
+  * Preserve explicit laterality and never guess it.
 - Return the required JSON structure.
 '''
 

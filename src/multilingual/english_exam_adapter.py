@@ -18,6 +18,16 @@ class EnglishExamAdapter:
         self.model.eval()
 
     def translate(self, text):
+
+        from src.multilingual.translation_guard import (
+            controlled_exam_translation
+        )
+
+        controlled = controlled_exam_translation(text)
+
+        if controlled is not None:
+            return controlled
+
         inputs = self.tokenizer(
             text,
             return_tensors="pt",

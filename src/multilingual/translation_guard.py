@@ -656,3 +656,128 @@ def restore_temporal_translation(original, translated, reference=None):
     return _restore_temporal_base(
         original, translated, reference
     )
+
+
+# Extended bilingual medical vocabulary.
+CONCEPTS["anatomy"].update({
+    "lung": {
+        "fr": r"\b(?:poumons?|pulmonaires?)\b",
+        "en": r"\b(?:lungs?|pulmonary)\b",
+    },
+    "heart": {
+        "fr": r"\b(?:coeur|cardiaques?)\b",
+        "en": r"\b(?:heart|cardiac)\b",
+    },
+    "urinary_tract": {
+        "fr": r"\b(?:voies urinaires|appareil urinaire|tractus urinaire)\b",
+        "en": r"\b(?:urinary tract|urinary system)\b",
+    },
+    "coronary": {
+        "fr": r"\b(?:arteres )?coronaires?\b",
+        "en": r"\b(?:coronary arteries|coronary artery|coronary)\b",
+    },
+    "kidney": {
+        "fr": r"\b(?:reins?|renale?|renaux)\b",
+        "en": r"\b(?:kidneys?|renal)\b",
+    },
+    "pelvis": {
+        "fr": r"\b(?:bassin|pelvis|pelvien|pelvienne)\b",
+        "en": r"\b(?:pelvis|pelvic)\b",
+    },
+    "spine": {
+        "fr": r"\b(?:rachis|colonne vertebrale)\b",
+        "en": r"\b(?:spine|spinal column)\b",
+    },
+})
+
+CONCEPTS["anatomy"]["heart"]["fr"] = (
+    r"\b(?:coeur|c\u0153ur|cardiaques?)\b"
+)
+
+# Controlled EN -> FR examination terminology.
+# Preserve all surrounding words, including dates and negation.
+EXAM_TERMINOLOGY_EN_FR = (
+    (r"\bchest x[- ]ray\b", "radiographie thoracique"),
+    (r"\bchest ct scan\b", "scanner thoracique"),
+    (r"\bcardiac ultrasound\b", "echographie cardiaque"),
+    (r"\bct scan of the chest\b", "scanner thoracique"),
+    (r"\bx[- ]ray of the chest\b", "radiographie thoracique"),
+)
+
+def controlled_exam_translation(text):
+
+    # Full administrative requests only.
+    # Complex requests remain on the existing translation path.
+    match = re.fullmatch(
+        r"(?:i want to book|i would like to book|i need)"
+        r"\s+(?:a|an)\s+(.+?)[.]?",
+        normalize(text)
+    )
+
+    if not match:
+        return None
+
+    exam = match.group(1)
+
+    for pattern, french in EXAM_TERMINOLOGY_EN_FR:
+        if re.fullmatch(pattern, exam):
+            candidate = "Je voudrais un rendez-vous pour " + french
+
+            if check_translation(
+                text, candidate, "en", "fr"
+            )["consistent"]:
+                return candidate
+
+    return None
+
+
+# Controlled French administrative examination requests.
+EXAM_TERMINOLOGY_FR_EN = (
+    (r"radiographie pulmonaire", "pulmonary X-ray"),
+    (r"radiographie thoracique", "chest X-ray"),
+    (r"scanner thoracique", "chest CT scan"),
+    (r"echographie cardiaque", "cardiac ultrasound"),
+    (r"echo cardiaque", "cardiac ultrasound"),
+    (r"scanner des voies urinaires", "CT scan of the urinary tract"),
+    (r"scanner des coronaires", "CT scan of the coronary arteries"),
+)
+
+def controlled_french_translation(text):
+
+    normalized = normalize(text).rstrip(".")
+
+    for french, english in EXAM_TERMINOLOGY_FR_EN:
+
+        patterns = (
+            r"(?:je voudrais faire|je souhaite faire|"
+            r"je veux faire|je voudrais|je veux)"
+            r"\s+(?:un|une)\s+" + french,
+
+            french + r",?\s+je cherche un rendez vous",
+
+            r"je voudrais un rendez vous pour "
+            r"(?:un |une )?" + french,
+        )
+
+        if any(re.fullmatch(p, normalized) for p in patterns):
+
+            candidate = "I want to book a " + english
+
+            if check_translation(
+                text, candidate, "fr", "en"
+            )["consistent"]:
+                return candidate
+
+    return None
+
+
+_normalize_glossary_base = normalize_translated_terminology
+
+def normalize_translated_terminology(original, translated):
+
+    controlled = controlled_french_translation(original)
+
+    if controlled is not None:
+        return controlled, ["controlled_bilingual_glossary"]
+
+    return _normalize_glossary_base(original, translated)
