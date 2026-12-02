@@ -1,0 +1,181 @@
+id,text,language,label,category,family_id,source
+FRU0001,Je vous ai deja explique trois fois.,fr,1,repetition,repetition_1,synthetic_pilot
+FRU0002,Combien de fois dois-je repeter ?,fr,1,repetition,repetition_2,synthetic_pilot
+FRU0003,Je viens de vous donner cette information.,fr,1,repetition,repetition_3,synthetic_pilot
+FRU0004,Vous me reposez toujours la meme question.,fr,1,repetition,repetition_4,synthetic_pilot
+FRU0005,Arretez de me faire repeter.,fr,1,repetition,repetition_5,synthetic_pilot
+FRU0006,Vous ne comprenez rien.,fr,1,misunderstanding,misunderstanding_1,synthetic_pilot
+FRU0007,Ce n'est toujours pas ce que je demande.,fr,1,misunderstanding,misunderstanding_2,synthetic_pilot
+FRU0008,Vous comprenez tout de travers.,fr,1,misunderstanding,misunderstanding_3,synthetic_pilot
+FRU0009,Pourquoi vous ne m'ecoutez pas ?,fr,1,misunderstanding,misunderstanding_4,synthetic_pilot
+FRU0010,Votre systeme ne comprend jamais ma demande.,fr,1,misunderstanding,misunderstanding_5,synthetic_pilot
+FRU0011,Votre systeme me fait perdre mon temps.,fr,1,system_failure,system_failure_1,synthetic_pilot
+FRU0012,J'en ai marre de ce robot.,fr,1,system_failure,system_failure_2,synthetic_pilot
+FRU0013,Cette conversation ne sert a rien.,fr,1,system_failure,system_failure_3,synthetic_pilot
+FRU0014,Votre assistant est incapable de m'aider.,fr,1,system_failure,system_failure_4,synthetic_pilot
+FRU0015,Cela fait dix minutes que vous tournez en rond.,fr,1,system_failure,system_failure_5,synthetic_pilot
+FRU0016,I already told you three times.,en,1,repetition,repetition_1,synthetic_pilot
+FRU0017,How many times must I repeat myself?,en,1,repetition,repetition_2,synthetic_pilot
+FRU0018,I just gave you that information.,en,1,repetition,repetition_3,synthetic_pilot
+FRU0019,You keep asking the same question.,en,1,repetition,repetition_4,synthetic_pilot
+FRU0020,Stop making me repeat myself.,en,1,repetition,repetition_5,synthetic_pilot
+FRU0021,You never understand what I say.,en,1,misunderstanding,misunderstanding_1,synthetic_pilot
+FRU0022,That is still not what I asked for.,en,1,misunderstanding,misunderstanding_2,synthetic_pilot
+FRU0023,You keep getting everything wrong.,en,1,misunderstanding,misunderstanding_3,synthetic_pilot
+FRU0024,Why are you not listening to me?,en,1,misunderstanding,misunderstanding_4,synthetic_pilot
+FRU0025,Your system cannot understand my request.,en,1,misunderstanding,misunderstanding_5,synthetic_pilot
+FRU0026,Your system is wasting my time.,en,1,system_failure,system_failure_1,synthetic_pilot
+FRU0027,I am fed up with this robot.,en,1,system_failure,system_failure_2,synthetic_pilot
+FRU0028,This conversation is pointless.,en,1,system_failure,system_failure_3,synthetic_pilot
+FRU0029,Your assistant is completely useless.,en,1,system_failure,system_failure_4,synthetic_pilot
+FRU0030,We have been going in circles for ten minutes.,en,1,system_failure,system_failure_5,synthetic_pilot
+FRU0031,9otlek barcha marrat.,arabizi,1,repetition,repetition_1,synthetic_pilot
+FRU0032,9adech men marra lezemni n3awed ?,arabizi,1,repetition,repetition_2,synthetic_pilot
+FRU0033,Tawa 9otlek el ma3louma.,arabizi,1,repetition,repetition_3,synthetic_pilot
+FRU0034,Kol marra tes2elni nafs sou2el.,arabizi,1,repetition,repetition_4,synthetic_pilot
+FRU0035,Bara yezzi mel ta3wid.,arabizi,1,repetition,repetition_5,synthetic_pilot
+FRU0036,Enti ma tefhem chay.,arabizi,1,misunderstanding,misunderstanding_1,synthetic_pilot
+FRU0037,Moch hedha elli nheb 3lih.,arabizi,1,misunderstanding,misunderstanding_2,synthetic_pilot
+FRU0038,Dima tefhemni bel ghalet.,arabizi,1,misunderstanding,misunderstanding_3,synthetic_pilot
+FRU0039,3lech ma tesma3nich ?,arabizi,1,misunderstanding,misunderstanding_4,synthetic_pilot
+FRU0040,Systeme mte3kom ma fhemech talab mte3i.,arabizi,1,misunderstanding,misunderstanding_5,synthetic_pilot
+FRU0041,Systeme mte3kom ydhaya3li wa9ti.,arabizi,1,system_failure,system_failure_1,synthetic_pilot
+FRU0042,Mallit men hal robot.,arabizi,1,system_failure,system_failure_2,synthetic_pilot
+FRU0043,El conversation hedhi ma fiha 7atta fayda.,arabizi,1,system_failure,system_failure_3,synthetic_pilot
+FRU0044,Robot hedha ma y3awen fi chay.,arabizi,1,system_failure,system_failure_4,synthetic_pilot
+FRU0045,3anna 3achra d9aye9 ndourou fi nafs el 7keya.,arabizi,1,system_failure,system_failure_5,synthetic_pilot
+FRU0046,Je voudrais prendre un rendez-vous.,fr,0,administrative,administrative_1,synthetic_pilot
+FRU0047,Quels sont vos horaires ?,fr,0,administrative,administrative_2,synthetic_pilot
+FRU0048,Je souhaite modifier mon rendez-vous.,fr,0,administrative,administrative_3,synthetic_pilot
+FRU0049,Est-ce possible demain matin ?,fr,0,administrative,administrative_4,synthetic_pilot
+FRU0050,Pouvez-vous repeter le dernier creneau ?,fr,0,administrative,administrative_5,synthetic_pilot
+FRU0051,J'ai mal au genou.,fr,0,medical_emotion,medical_emotion_1,synthetic_pilot
+FRU0052,Je suis inquiet pour mon examen.,fr,0,medical_emotion,medical_emotion_2,synthetic_pilot
+FRU0053,J'ai peur de passer une IRM.,fr,0,medical_emotion,medical_emotion_3,synthetic_pilot
+FRU0054,Je suis triste depuis quelques jours.,fr,0,medical_emotion,medical_emotion_4,synthetic_pilot
+FRU0055,Cette douleur me fatigue.,fr,0,medical_emotion,medical_emotion_5,synthetic_pilot
+FRU0056,Le prix est trop eleve.,fr,0,external_dissatisfaction,external_dissatisfaction_1,synthetic_pilot
+FRU0057,Je suis decu de ne pas etre disponible demain.,fr,0,external_dissatisfaction,external_dissatisfaction_2,synthetic_pilot
+FRU0058,Je n'aime pas les espaces fermes.,fr,0,external_dissatisfaction,external_dissatisfaction_3,synthetic_pilot
+FRU0059,Le trajet jusqu'au centre est fatigant.,fr,0,external_dissatisfaction,external_dissatisfaction_4,synthetic_pilot
+FRU0060,Malheureusement je travaille ce matin.,fr,0,external_dissatisfaction,external_dissatisfaction_5,synthetic_pilot
+FRU0061,I would like to book an appointment.,en,0,administrative,administrative_1,synthetic_pilot
+FRU0062,What are your opening hours?,en,0,administrative,administrative_2,synthetic_pilot
+FRU0063,I need to change my appointment.,en,0,administrative,administrative_3,synthetic_pilot
+FRU0064,Is tomorrow morning available?,en,0,administrative,administrative_4,synthetic_pilot
+FRU0065,Could you repeat the last available slot?,en,0,administrative,administrative_5,synthetic_pilot
+FRU0066,My knee hurts.,en,0,medical_emotion,medical_emotion_1,synthetic_pilot
+FRU0067,I am worried about my examination.,en,0,medical_emotion,medical_emotion_2,synthetic_pilot
+FRU0068,I am scared of having an MRI.,en,0,medical_emotion,medical_emotion_3,synthetic_pilot
+FRU0069,I have been feeling sad recently.,en,0,medical_emotion,medical_emotion_4,synthetic_pilot
+FRU0070,This pain makes me tired.,en,0,medical_emotion,medical_emotion_5,synthetic_pilot
+FRU0071,The price is too high.,en,0,external_dissatisfaction,external_dissatisfaction_1,synthetic_pilot
+FRU0072,I am disappointed that I cannot come tomorrow.,en,0,external_dissatisfaction,external_dissatisfaction_2,synthetic_pilot
+FRU0073,I dislike enclosed spaces.,en,0,external_dissatisfaction,external_dissatisfaction_3,synthetic_pilot
+FRU0074,The journey to the clinic is exhausting.,en,0,external_dissatisfaction,external_dissatisfaction_4,synthetic_pilot
+FRU0075,Unfortunately I am working this morning.,en,0,external_dissatisfaction,external_dissatisfaction_5,synthetic_pilot
+FRU0076,Nheb ne5ou rendez vous.,arabizi,0,administrative,administrative_1,synthetic_pilot
+FRU0077,Wa9tech te7lou ?,arabizi,0,administrative,administrative_2,synthetic_pilot
+FRU0078,Nheb nbadel el rendez vous.,arabizi,0,administrative,administrative_3,synthetic_pilot
+FRU0079,Fama creneau ghodwa sbe7 ?,arabizi,0,administrative,administrative_4,synthetic_pilot
+FRU0080,Tnajem t3awedli e5er creneau ?,arabizi,0,administrative,administrative_5,synthetic_pilot
+FRU0081,Rokbti touja3ni.,arabizi,0,medical_emotion,medical_emotion_1,synthetic_pilot
+FRU0082,Ena 9ale9 mel examen.,arabizi,0,medical_emotion,medical_emotion_2,synthetic_pilot
+FRU0083,N5af mel IRM.,arabizi,0,medical_emotion,medical_emotion_3,synthetic_pilot
+FRU0084,Ena 7zin hal ayamet.,arabizi,0,medical_emotion,medical_emotion_4,synthetic_pilot
+FRU0085,El wja3 hedha ta3ebni.,arabizi,0,medical_emotion,medical_emotion_5,synthetic_pilot
+FRU0086,Soum ghali barcha.,arabizi,0,external_dissatisfaction,external_dissatisfaction_1,synthetic_pilot
+FRU0087,Mouch fer7an 5ater ghodwa ma najamch neji.,arabizi,0,external_dissatisfaction,external_dissatisfaction_2,synthetic_pilot
+FRU0088,Ma n7ebech el blayes msakra.,arabizi,0,external_dissatisfaction,external_dissatisfaction_3,synthetic_pilot
+FRU0089,Tri9 lel centre tet3eb.,arabizi,0,external_dissatisfaction,external_dissatisfaction_4,synthetic_pilot
+FRU0090,Malheureusement ne5dem sbe7.,arabizi,0,external_dissatisfaction,external_dissatisfaction_5,synthetic_pilot
+FRU0091,On avance ou pas ?,fr,1,implicit_frustration,implicit_frustration_1,synthetic_enrichment
+FRU0092,Vous comptez enfin repondre a ma question ?,fr,1,implicit_frustration,implicit_frustration_2,synthetic_enrichment
+FRU0093,Je n'obtiens aucune reponse utile avec vous.,fr,1,implicit_frustration,implicit_frustration_3,synthetic_enrichment
+FRU0094,Je commence a perdre patience avec cet assistant.,fr,1,implicit_frustration,implicit_frustration_4,synthetic_enrichment
+FRU0095,A quoi bon continuer cette conversation ?,fr,1,implicit_frustration,implicit_frustration_5,synthetic_enrichment
+FRU0096,Are we getting anywhere with this?,en,1,implicit_frustration,implicit_frustration_1,synthetic_enrichment
+FRU0097,Will you ever answer my question?,en,1,implicit_frustration,implicit_frustration_2,synthetic_enrichment
+FRU0098,I am getting no useful answers from you.,en,1,implicit_frustration,implicit_frustration_3,synthetic_enrichment
+FRU0099,I am losing patience with this assistant.,en,1,implicit_frustration,implicit_frustration_4,synthetic_enrichment
+FRU0100,What is the point of continuing this conversation?,en,1,implicit_frustration,implicit_frustration_5,synthetic_enrichment
+FRU0101,Bech net9admou wala le ?,arabizi,1,implicit_frustration,implicit_frustration_1,synthetic_enrichment
+FRU0102,Wa9tech bech tjewbni 3la sou2eli ?,arabizi,1,implicit_frustration,implicit_frustration_2,synthetic_enrichment
+FRU0103,Ma 3titni 7atta ijeba tenfa3ni.,arabizi,1,implicit_frustration,implicit_frustration_3,synthetic_enrichment
+FRU0104,Bdit nef9ed sabri m3a hal assistant.,arabizi,1,implicit_frustration,implicit_frustration_4,synthetic_enrichment
+FRU0105,Chnowa el fayda men hal conversation ?,arabizi,1,implicit_frustration,implicit_frustration_5,synthetic_enrichment
+FRU0106,Vous avez encore oublie ma demande.,fr,1,failed_dialogue,failed_dialogue_1,synthetic_enrichment
+FRU0107,Je dois tout recommencer a cause de vous.,fr,1,failed_dialogue,failed_dialogue_2,synthetic_enrichment
+FRU0108,Vous me proposez encore le mauvais examen.,fr,1,failed_dialogue,failed_dialogue_3,synthetic_enrichment
+FRU0109,Impossible d'obtenir un rendez-vous avec votre robot.,fr,1,failed_dialogue,failed_dialogue_4,synthetic_enrichment
+FRU0110,Chaque reponse de votre assistant complique les choses.,fr,1,failed_dialogue,failed_dialogue_5,synthetic_enrichment
+FRU0111,You have forgotten my request again.,en,1,failed_dialogue,failed_dialogue_1,synthetic_enrichment
+FRU0112,I have to start all over because of you.,en,1,failed_dialogue,failed_dialogue_2,synthetic_enrichment
+FRU0113,You are offering me the wrong examination again.,en,1,failed_dialogue,failed_dialogue_3,synthetic_enrichment
+FRU0114,Getting an appointment through your bot is impossible.,en,1,failed_dialogue,failed_dialogue_4,synthetic_enrichment
+FRU0115,Every answer from your assistant makes things harder.,en,1,failed_dialogue,failed_dialogue_5,synthetic_enrichment
+FRU0116,Nsit talab mte3i marra o5ra.,arabizi,1,failed_dialogue,failed_dialogue_1,synthetic_enrichment
+FRU0117,Lezemni nabda meloul 3la 5atrek.,arabizi,1,failed_dialogue,failed_dialogue_2,synthetic_enrichment
+FRU0118,3tini examen ghalet marra o5ra.,arabizi,1,failed_dialogue,failed_dialogue_3,synthetic_enrichment
+FRU0119,Mesta7il ne5ou rendez vous m3a robot mte3kom.,arabizi,1,failed_dialogue,failed_dialogue_4,synthetic_enrichment
+FRU0120,Kol ijeba mte3ek tzid tsa3eb el 7keya.,arabizi,1,failed_dialogue,failed_dialogue_5,synthetic_enrichment
+FRU0121,Franchement votre assistant m'agace.,fr,1,loss_of_patience,loss_of_patience_1,synthetic_enrichment
+FRU0122,"J'abandonne, vous ne m'aidez pas du tout.",fr,1,loss_of_patience,loss_of_patience_2,synthetic_enrichment
+FRU0123,Je suis fatigue de discuter avec votre robot.,fr,1,loss_of_patience,loss_of_patience_3,synthetic_enrichment
+FRU0124,C'est insupportable de passer par ce systeme.,fr,1,loss_of_patience,loss_of_patience_4,synthetic_enrichment
+FRU0125,Vous rendez une simple reservation interminable.,fr,1,loss_of_patience,loss_of_patience_5,synthetic_enrichment
+FRU0126,Honestly your assistant is annoying me.,en,1,loss_of_patience,loss_of_patience_1,synthetic_enrichment
+FRU0127,"I give up, you are not helping at all.",en,1,loss_of_patience,loss_of_patience_2,synthetic_enrichment
+FRU0128,I am tired of dealing with your bot.,en,1,loss_of_patience,loss_of_patience_3,synthetic_enrichment
+FRU0129,Using this system is unbearable.,en,1,loss_of_patience,loss_of_patience_4,synthetic_enrichment
+FRU0130,You are making a simple booking take forever.,en,1,loss_of_patience,loss_of_patience_5,synthetic_enrichment
+FRU0131,Sara7a el assistant mte3kom 9ala9ni.,arabizi,1,loss_of_patience,loss_of_patience_1,synthetic_enrichment
+FRU0132,Sayeb 3liya ma 3awentnich jemla.,arabizi,1,loss_of_patience,loss_of_patience_2,synthetic_enrichment
+FRU0133,T3ebt men el 7keya m3a robot mte3kom.,arabizi,1,loss_of_patience,loss_of_patience_3,synthetic_enrichment
+FRU0134,Ma3adech nesta7mel hal systeme.,arabizi,1,loss_of_patience,loss_of_patience_4,synthetic_enrichment
+FRU0135,Rendez vous sahl 5allitou ma youfech.,arabizi,1,loss_of_patience,loss_of_patience_5,synthetic_enrichment
+FRU0136,"Non merci, je prefere un autre creneau.",fr,0,polite_correction,polite_correction_1,synthetic_enrichment
+FRU0137,Je crois que vous avez mal entendu mon nom.,fr,0,polite_correction,polite_correction_2,synthetic_enrichment
+FRU0138,Je vais reformuler ma demande.,fr,0,polite_correction,polite_correction_3,synthetic_enrichment
+FRU0139,"Excusez-moi, je voulais dire jeudi.",fr,0,polite_correction,polite_correction_4,synthetic_enrichment
+FRU0140,Pourriez-vous parler plus lentement ?,fr,0,polite_correction,polite_correction_5,synthetic_enrichment
+FRU0141,"No thank you, I prefer another slot.",en,0,polite_correction,polite_correction_1,synthetic_enrichment
+FRU0142,I think you misheard my name.,en,0,polite_correction,polite_correction_2,synthetic_enrichment
+FRU0143,Let me rephrase my request.,en,0,polite_correction,polite_correction_3,synthetic_enrichment
+FRU0144,"Sorry, I meant Thursday.",en,0,polite_correction,polite_correction_4,synthetic_enrichment
+FRU0145,Could you speak more slowly?,en,0,polite_correction,polite_correction_5,synthetic_enrichment
+FRU0146,Le merci nheb creneau e5er.,arabizi,0,polite_correction,polite_correction_1,synthetic_enrichment
+FRU0147,Netsawer sma3t esmi bel ghalet.,arabizi,0,polite_correction,polite_correction_2,synthetic_enrichment
+FRU0148,Taw n3awed nfaser talab mte3i.,arabizi,0,polite_correction,polite_correction_3,synthetic_enrichment
+FRU0149,Same7ni no9sed nhar el 5mis.,arabizi,0,polite_correction,polite_correction_4,synthetic_enrichment
+FRU0150,Tnajem ta7ki bel chwaya ?,arabizi,0,polite_correction,polite_correction_5,synthetic_enrichment
+FRU0151,J'en ai marre de cette douleur.,fr,0,external_negative,external_negative_1,synthetic_enrichment
+FRU0152,Les embouteillages me font perdre mon temps.,fr,0,external_negative,external_negative_2,synthetic_enrichment
+FRU0153,Je suis fatigue apres ma journee de travail.,fr,0,external_negative,external_negative_3,synthetic_enrichment
+FRU0154,Cette maladie m'inquiete beaucoup.,fr,0,external_negative,external_negative_4,synthetic_enrichment
+FRU0155,Je suis decu de devoir reporter mon examen.,fr,0,external_negative,external_negative_5,synthetic_enrichment
+FRU0156,I am fed up with this pain.,en,0,external_negative,external_negative_1,synthetic_enrichment
+FRU0157,Traffic is wasting my time.,en,0,external_negative,external_negative_2,synthetic_enrichment
+FRU0158,I am tired after my working day.,en,0,external_negative,external_negative_3,synthetic_enrichment
+FRU0159,This illness worries me a lot.,en,0,external_negative,external_negative_4,synthetic_enrichment
+FRU0160,I am disappointed about postponing my examination.,en,0,external_negative,external_negative_5,synthetic_enrichment
+FRU0161,Mallit men hal wja3.,arabizi,0,external_negative,external_negative_1,synthetic_enrichment
+FRU0162,El circulation tdhaya3li wa9ti.,arabizi,0,external_negative,external_negative_2,synthetic_enrichment
+FRU0163,T3ebt ba3d nhar kemel 5edma.,arabizi,0,external_negative,external_negative_3,synthetic_enrichment
+FRU0164,El mardh hedha 9ala9ni barcha.,arabizi,0,external_negative,external_negative_4,synthetic_enrichment
+FRU0165,Mouch fer7an 5ater bech n2a5er el examen.,arabizi,0,external_negative,external_negative_5,synthetic_enrichment
+FRU0166,Combien de fois par semaine etes-vous ouverts ?,fr,0,neutral_complex,neutral_complex_1,synthetic_enrichment
+FRU0167,Je souhaite parler a une personne.,fr,0,neutral_complex,neutral_complex_2,synthetic_enrichment
+FRU0168,Je ne suis pas frustre par votre assistant.,fr,0,neutral_complex,neutral_complex_3,synthetic_enrichment
+FRU0169,"Merci, votre robot m'a bien aide.",fr,0,neutral_complex,neutral_complex_4,synthetic_enrichment
+FRU0170,J'ai deja fait cet examen trois fois.,fr,0,neutral_complex,neutral_complex_5,synthetic_enrichment
+FRU0171,How many times a week are you open?,en,0,neutral_complex,neutral_complex_1,synthetic_enrichment
+FRU0172,I would like to speak to a person.,en,0,neutral_complex,neutral_complex_2,synthetic_enrichment
+FRU0173,I am not frustrated with your assistant.,en,0,neutral_complex,neutral_complex_3,synthetic_enrichment
+FRU0174,"Thank you, your robot was helpful.",en,0,neutral_complex,neutral_complex_4,synthetic_enrichment
+FRU0175,I have already had this examination three times.,en,0,neutral_complex,neutral_complex_5,synthetic_enrichment
+FRU0176,9adech men marra te7lou fel jem3a ?,arabizi,0,neutral_complex,neutral_complex_1,synthetic_enrichment
+FRU0177,Nheb na7ki m3a ensen.,arabizi,0,neutral_complex,neutral_complex_2,synthetic_enrichment
+FRU0178,Ena mouch 9ale9 men assistant mte3kom.,arabizi,0,neutral_complex,neutral_complex_3,synthetic_enrichment
+FRU0179,Merci robot mte3kom 3awenni.,arabizi,0,neutral_complex,neutral_complex_4,synthetic_enrichment
+FRU0180,3malt el examen hedha thleth marrat.,arabizi,0,neutral_complex,neutral_complex_5,synthetic_enrichment

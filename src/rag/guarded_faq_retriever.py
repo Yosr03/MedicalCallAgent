@@ -290,6 +290,19 @@ class GuardedFAQRetriever:
         return None
 
     def guarded_search(self, question):
+        from src.ivr.administrative_faq_guard import (
+            detect_administrative_faq
+        )
+
+        faq_id = detect_administrative_faq(question)
+
+        if faq_id and faq_id in self.engine.documents:
+            return (
+                "answered",
+                faq_id,
+                "administrative_information_rule"
+            )
+
         active = self.engine.retrieve(question)
         if active['status'] == 'answered':
             return ('answered', active['source'], 'exact_alias')

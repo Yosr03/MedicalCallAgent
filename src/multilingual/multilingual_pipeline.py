@@ -21,6 +21,46 @@ from src.orchestration.confirmation_interruptions import (
 )
 
 
+
+def explicit_english_request(text):
+
+    import re
+
+    text = " ".join(text.lower().strip().split())
+
+    prefix = re.match(
+        r"^(?:i need|i want|i would like|i have|"
+        r"can i|could i|may i|please book)\s+",
+        text
+    )
+
+    if not prefix:
+        return False
+
+    remaining = text[prefix.end():]
+
+    if not re.fullmatch(r"[a-z\s.,?!'-]+", remaining):
+        return False
+
+    allowed = {
+        "a", "an", "the", "to", "for", "of", "my",
+        "book", "schedule", "get", "have", "need",
+        "appointment", "examination", "exam",
+        "mri", "ct", "scan", "x-ray", "ultrasound",
+        "brain", "head", "knee", "chest", "back",
+        "shoulder", "abdomen", "ankle", "wrist",
+        "right", "left", "both",
+        "today", "tomorrow", "morning", "afternoon",
+        "evening", "next", "this", "week", "please"
+    }
+
+    words = re.findall(r"[a-z]+(?:-[a-z]+)?", remaining)
+
+    return bool(words) and all(
+        word in allowed for word in words
+    )
+
+
 class MultilingualPipeline:
 
     def __init__(
@@ -142,7 +182,25 @@ class MultilingualPipeline:
         result["language"] = language
         result["language_confidence"] = confidence
 
-        if confidence < self.language_threshold:
+        result["language_detection_method"] = "xlmr"
+        result["raw_detected_language"] = language
+        result["raw_language_confidence"] = confidence
+
+        english_override = (
+            language == "arabizi"
+            and arabizi_candidate["status"] != "normalized"
+            and explicit_english_request(text)
+        )
+
+        if english_override:
+            language = "en"
+            result["language"] = "en"
+            result["language_confidence"] = None
+            result["language_detection_method"] = (
+                "explicit_english_rule"
+            )
+
+        if not english_override and confidence < self.language_threshold:
 
             return finish(
                 reason="uncertain_language"
@@ -295,6 +353,29 @@ class MultilingualPipeline:
                 status="human_handoff_requested",
                 intents=["human_transfer"],
                 reason="classified_human_request"
+            )
+
+        from src.ivr.administrative_faq_guard import (
+            detect_administrative_faq
+        )
+
+        faq_id = detect_administrative_faq(text)
+
+        if faq_id:
+            canonical_questions = {
+                "FAQ003": "How can I book an appointment?",
+                "FAQ004": "How can I cancel an appointment?",
+                "FAQ007": "Can I choose my appointment date?",
+                "FAQ009": "How can I reschedule my appointment?"
+            }
+
+            return finish(
+                intents=["ask_information"],
+                status="classified",
+                normalized_text=canonical_questions[faq_id],
+                requires_confirmation=False,
+                reason="administrative_information_rule",
+                administrative_faq_id=faq_id
             )
 
         return finish(

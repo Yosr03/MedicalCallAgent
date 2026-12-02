@@ -1,0 +1,61 @@
+text,language,label,family_id
+Votre service automatique me balade depuis le debut.,fr,1,external_001
+Your automated service has been giving me the runaround.,en,1,external_001
+Service automatique mte3kom dawwa5ni meloul.,arabizi,1,external_001
+Vous avez efface toutes les informations que je viens de saisir.,fr,1,external_002
+You wiped out all the details I just entered.,en,1,external_002
+Fasa5tli kol el ma3loumet elli da5althom.,arabizi,1,external_002
+Je vais raccrocher si vous continuez comme ca.,fr,1,external_003
+I will hang up if you carry on like this.,en,1,external_003
+Bech nsakker ken tkamal haka.,arabizi,1,external_003
+Votre interface me renvoie constamment au menu principal.,fr,1,external_004
+Your interface keeps sending me back to the main menu.,en,1,external_004
+Kol chwaya trajja3ni lel menu principal.,arabizi,1,external_004
+Pourquoi votre assistant valide des choses que je refuse ?,fr,1,external_005
+Why does your assistant accept things I have declined?,en,1,external_005
+3lech el assistant yvalidi 7ajet ena refedhhom ?,arabizi,1,external_005
+Je regrette d'avoir utilise votre service automatique.,fr,1,external_006
+I regret using your automated service.,en,1,external_006
+Ndemt elli sta3malt service mte3kom.,arabizi,1,external_006
+Votre robot ne respecte aucune de mes preferences.,fr,1,external_007
+Your bot disregards every preference I provide.,en,1,external_007
+Robot mte3kom ma ya7tarem 7atta choix mte3i.,arabizi,1,external_007
+Une reservation devrait etre plus simple que ce parcours absurde.,fr,1,external_008
+Booking should be easier than this ridiculous process.,en,1,external_008
+Moch ma39oul kol hal ta39id bech ne5ou rendez vous.,arabizi,1,external_008
+Vous interrompez chacune de mes phrases.,fr,1,external_009
+You cut me off every time I try to speak.,en,1,external_009
+Kol ma nabda na7ki ta9ta3li klemi.,arabizi,1,external_009
+Ce service automatique est une catastrophe.,fr,1,external_010
+This automated service is a disaster.,en,1,external_010
+Service automatique hedha kartha.,arabizi,1,external_010
+Je dois rentrer chez moi avant dix-sept heures.,fr,0,external_011
+I need to get home before five.,en,0,external_011
+Lezemni narja3 lel dar 9bal el 5amsa.,arabizi,0,external_011
+Mon medecin m'a recommande cet examen.,fr,0,external_012
+My doctor recommended this examination.,en,0,external_012
+Tabibi 9alli na3mel el examen hedha.,arabizi,0,external_012
+La douleur m'a empeche de dormir.,fr,0,external_013
+The pain kept me awake last night.,en,0,external_013
+El wja3 ma 5allenich nor9od el bere7.,arabizi,0,external_013
+Le bruit de la machine me fait peur.,fr,0,external_014
+The noise of the machine frightens me.,en,0,external_014
+Sout el machine y5awwefni.,arabizi,0,external_014
+Merci de patienter pendant que je cherche mon ordonnance.,fr,0,external_015
+Please wait while I find my prescription.,en,0,external_015
+Estanna chwaya nal9a ordonnance mte3i.,arabizi,0,external_015
+Je prefere recevoir la confirmation par message.,fr,0,external_016
+I would prefer confirmation by text message.,en,0,external_016
+Nfaddel confirmation bel message.,arabizi,0,external_016
+"Pardon, mon telephone fonctionne mal.",fr,0,external_017
+"Sorry, my phone is not working properly.",en,0,external_017
+Same7ni talifouni fih mochkla.,arabizi,0,external_017
+Je suis contrarie par le retard du bus.,fr,0,external_018
+I am upset about the bus being late.,en,0,external_018
+Ena met9ale9 5ater el car ta5ret.,arabizi,0,external_018
+Est-ce que je peux prendre le temps de reflechir ?,fr,0,external_019
+May I take some time to think?,en,0,external_019
+Najem ne5ou chwaya wa9t n5amem ?,arabizi,0,external_019
+"Votre reponse est claire, mais je dois verifier mon agenda.",fr,0,external_020
+"Your answer is clear, but I need to check my calendar.",en,0,external_020
+Ijebtek wadha7a ama lezemni nchouf agenda mte3i.,arabizi,0,external_020

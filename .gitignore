@@ -101,3 +101,5 @@ src/**/*_before_*.py
 
 # Unreviewed local diagnostic report
 data/exams/diagnostic_wp4_realiste.txt
+!models/frustration_mlp_v3.pt
+!models/frustration_hybrid_features.joblib
