@@ -92,7 +92,7 @@ flowchart TD
     Z --> J
 ```
 
-La d?tection de frustration, le LLM conversationnel, la r?servation compl?te et la cha?ne audio de bout en bout constituent des objectifs d'int?gration encore ouverts.
+Le parcours textuel integre Gemini, la frustration, la reservation transactionnelle et les journaux anonymises. La validation audio reste a effectuer.
 
 ---
 
@@ -220,7 +220,41 @@ La recherche SQLite prend en compte :
 
 La recherche est effectu?e en lecture seule.
 
-L'int?gration conversationnelle compl?te des disponibilit?s et la confirmation finale de r?servation restent en d?veloppement.
+Les disponibilites et la reservation transactionnelle sont integrees au parcours textuel.
+
+### 5.7 Reservation transactionnelle
+
+- Selection multilingue des creneaux.
+- Questionnaire fixe de securite.
+- Confirmation finale obligatoire.
+- Transaction SQLite et protection contre les doubles reservations.
+
+### 5.8 Detection de frustration
+
+- MiniLM : 384 dimensions.
+- TF-IDF et SVD : 64 dimensions.
+- MLP PyTorch : 448 -> 32 -> 1.
+- Seuil : 0.60.
+- F1 interne : 0.8621.
+- F1 externe synthetique : 0.7719.
+- Objectif indicatif de 0.80 non atteint en externe.
+- Inference moyenne a chaud : environ 29 ms.
+
+### 5.9 Agent Gemini
+
+- Modele : gemini-3.5-flash-lite.
+- Maximum un appel LLM par tour.
+- Sortie JSON validee avec Pydantic.
+- Revalidation des examens par le gazetteer.
+- Comptabilisation des appels et jetons.
+- Reponses multilingues controlees.
+- Gestion des erreurs API.
+
+### 5.10 Journalisation anonymisee
+
+Les journaux JSONL contiennent uniquement des metadonnees.
+Aucun texte patient, identifiant, examen ou creneau.
+Le fichier logs/anonymous_dialogue.jsonl est exclu de Git.
 
 ---
 
@@ -416,9 +450,9 @@ Les tests audio n?cessitent des mod?les et p?riph?riques sp?cifiques et ne doive
 | WP2 | STT, qualit? audio et TTS | Composants d?velopp?s, validation compl?te report?e |
 | WP3 | Qualification et filtrage | Fonctionnel sur les sc?narios textuels test?s |
 | WP4 | Identification des examens | Matching d?velopp?, validation compl?te ? poursuivre |
-| WP5 | D?tection neuronale de frustration | ? r?aliser |
-| WP6 | Agent virtuel, LLM, agenda et confirmation | En cours |
-| WP7 | Escalade humaine et journalisation | Escalade logicielle test?e, journalisation ? compl?ter |
+| WP5 | Detection neuronale de frustration | Integree, F1 externe sous la cible |
+| WP6 | Agent virtuel et agenda | Parcours textuel teste |
+| WP7 | Escalade et journalisation | Tests textuels reussis |
 
 ---
 
@@ -441,20 +475,21 @@ Ces m?canismes ne constituent pas une certification de s?curit? m?dicale.
 
 ---
 
-## 13. Limites et prochaines ?tapes
+## 13. Limites et prochaines etapes
 
-- V?rifier la restauration temporelle avec le mod?le de traduction r?el.
-- ?tendre les demandes de disponibilit? en Arabizi.
-- Int?grer la m?moire temporelle au gestionnaire conversationnel.
-- Connecter les disponibilit?s dynamiques au routeur V3.
-- Finaliser la s?lection multilingue des cr?neaux.
-- Int?grer le questionnaire de s?curit? pr?-examen.
-- Finaliser la confirmation et la r?servation transactionnelle.
-- Entra?ner et ?valuer le d?tecteur neuronal de frustration.
-- Int?grer le LLM conversationnel avec sortie JSON structur?e.
-- Finaliser la retraduction et la synth?se vocale.
-- Mettre en place les journaux anonymis?s.
-- ?valuer le WER, la qualit? audio et la latence de bout en bout.
+- Verifier les 180 examens, 200 phrases et 20 audios.
+- Valider globalement les quatre branches de qualification.
+- Comparer gazetteer seul et gazetteer avec LLM.
+- Completer les disponibilites independantes.
+- Finaliser la couverture multilingue et la retraduction.
+- Analyser les erreurs du detecteur de frustration.
+- Evaluer le SNR, le WER et la qualite TTS.
+- Integrer le message IVR et le pipeline audio vers audio.
+- Mesurer la latence de bout en bout.
+- Finaliser le demonstrateur et les livrables.
+
+Les tests vocaux restent reportes.
+Le prototype ne constitue pas un dispositif medical valide.
 
 ---
 
