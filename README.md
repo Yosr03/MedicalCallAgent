@@ -1,6 +1,6 @@
 # MedicalCallAgent
 
-### Agent conversationnel intelligent pour la prise de rendez-vous en imagerie m?dicale
+### Agent conversationnel intelligent pour la prise de rendez-vous en imagerie médicale
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-orange)
@@ -8,84 +8,84 @@
 ![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
 ![Status](https://img.shields.io/badge/Status-In%20development-yellow)
 
-> Projet acad?mique d'ing?nierie ? Deep Learning, NLP et intelligence artificielle conversationnelle.
+> Projet académique d'ingénierie — Deep Learning, NLP et intelligence artificielle conversationnelle.
 >
-> Version interm?diaire en cours de d?veloppement. Ce prototype n'est pas destin? ? un usage clinique r?el.
+> Version intermédiaire en cours de développement. Ce prototype n'est pas destiné à un usage clinique réel.
 
 ---
 
-## 1. Contexte et probl?matique
+## 1. Contexte et problématique
 
-Les centres d'imagerie m?dicale re?oivent quotidiennement des appels concernant les prises de rendez-vous, les disponibilit?s des examens et les informations administratives.
+Les centres d'imagerie médicale reçoivent quotidiennement des appels concernant les prises de rendez-vous, les disponibilités des examens et les informations administratives.
 
-La diversit? des formulations, des langues et des examens demand?s rend leur traitement automatique complexe.
+La diversité des formulations, des langues et des examens demandés rend leur traitement automatique complexe.
 
-**Comment concevoir un agent conversationnel multilingue capable de comprendre les demandes des patients, d'identifier les examens d'imagerie m?dicale et de g?rer la logistique des rendez-vous tout en garantissant un comportement s?curis? et une faible latence ?**
+**Comment concevoir un agent conversationnel multilingue capable de comprendre les demandes des patients, d'identifier les examens d'imagerie médicale et de gérer la logistique des rendez-vous tout en garantissant un comportement sécurisé et une faible latence ?**
 
-MedicalCallAgent propose une architecture combinant traitement automatique du langage, mod?les de Deep Learning, recherche d'information, r?gles m?tier et gestion conversationnelle.
+MedicalCallAgent propose une architecture combinant traitement automatique du langage, modèles de Deep Learning, recherche d'information, règles métier et gestion conversationnelle.
 
 ---
 
 ## 2. Objectifs
 
-- Comprendre les demandes formul?es en fran?ais, anglais et Arabizi tunisien.
+- Comprendre les demandes formulées en français, anglais et Arabizi tunisien.
 - Identifier les intentions simples et multiples.
-- Identifier les examens ? partir d'un catalogue m?dical fictif.
-- D?tecter les ambigu?t?s et demander des clarifications.
-- R?pondre aux questions administratives ? partir d'une base documentaire.
-- Consulter dynamiquement un agenda simul?.
-- Collecter les informations n?cessaires ? la prise de rendez-vous.
-- Pr?voir un transfert humain lorsque la demande d?passe le p?rim?tre autoris?.
+- Identifier les examens à partir d'un catalogue médical fictif.
+- Détecter les ambiguïtés et demander des clarifications.
+- Répondre aux questions administratives à partir d'une base documentaire.
+- Consulter dynamiquement un agenda simulé.
+- Collecter les informations nécessaires à la prise de rendez-vous.
+- Prévoir un transfert humain lorsque la demande dépasse le périmètre autorisé.
 - Construire progressivement un pipeline vocal de bout en bout.
-- Entra?ner un mod?le neuronal de d?tection de frustration.
+- Entraîner un modèle neuronal de détection de frustration.
 
-Le syst?me ne r?alise aucun diagnostic et ne prend aucune d?cision clinique.
+Le système ne réalise aucun diagnostic et ne prend aucune décision clinique.
 
 ---
 
-## 3. Architecture g?n?rale
+## 3. Architecture générale
 
-Le diagramme suivant repr?sente l'architecture cible du projet.
-Certains composants sont encore en cours d'int?gration.
+Le diagramme suivant représente l'architecture cible du projet.
+Certains composants sont encore en cours d'intégration.
 
 ```mermaid
 flowchart TD
-    A[Appel patient] --> B[IVR et contr?le qualit? audio]
+    A[Appel patient] --> B[IVR et contrôle qualité audio]
     B --> C[Speech-to-Text - Whisper]
-    C --> D[D?tection de langue - XLM-RoBERTa]
+    C --> D[Détection de langue - XLM-RoBERTa]
     D --> E[Normalisation et traduction vers anglais]
     E --> F[Qualification et classification des intentions]
 
     F --> G[Nouveau rendez-vous]
     F --> H[Rendez-vous existant]
-    F --> I[Information g?n?rale]
+    F --> I[Information générale]
     F --> J[Autre - Transfert humain]
 
     G --> K[Gazetteer et RapidFuzz]
-    K --> L{Examen identifi? ?}
+    K --> L{Examen identifié ?}
     L -->|Non| M[Clarification ou LLM de secours]
     M --> K
     L -->|Oui| N[Confirmation examen]
 
-    I --> O[RAG s?curis?]
+    I --> O[RAG sécurisé]
     O --> P[FAQ administrative]
-    O --> Q[Disponibilit?s SQLite]
+    O --> Q[Disponibilités SQLite]
 
     N --> R[Gestionnaire conversationnel]
     H --> R
     Q --> R
 
-    R --> S[Collecte et s?lection du cr?neau]
-    S --> T[Questionnaire de s?curit?]
+    R --> S[Collecte et sélection du créneau]
+    S --> T[Questionnaire de sécurité]
     T --> U[Confirmation finale]
-    U --> V[R?servation SQLite]
+    U --> V[Réservation SQLite]
 
-    P --> W[G?n?ration de r?ponse]
+    P --> W[Génération de réponse]
     V --> W
     W --> X[Retraduction]
     X --> Y[Text-to-Speech - Piper]
 
-    C -.-> Z[Contr?les de s?curit? et frustration]
+    C -.-> Z[Contrôles de sécurité et frustration]
     F -.-> Z
     R -.-> Z
     T -.-> Z
@@ -96,59 +96,59 @@ Le parcours textuel integre Gemini, la frustration, la reservation transactionne
 
 ---
 
-## 4. Technologies utilis?es
+## 4. Technologies utilisées
 
-| Technologie | R?le |
+| Technologie | Rôle |
 |---|---|
-| Python 3.11 | D?veloppement principal |
-| PyTorch | Inf?rence et composants neuronaux |
-| XLM-RoBERTa | Repr?sentations multilingues pour la d?tection de langue |
-| MarianMT | Traduction automatique fran?ais-anglais et anglais-fran?ais |
+| Python 3.11 | Développement principal |
+| PyTorch | Inférence et composants neuronaux |
+| XLM-RoBERTa | Représentations multilingues pour la détection de langue |
+| MarianMT | Traduction automatique français-anglais et anglais-français |
 | Scikit-learn | Classification multi-intentions et recherche documentaire |
-| TF-IDF | Repr?sentation lexicale des documents et requ?tes |
+| TF-IDF | Représentation lexicale des documents et requêtes |
 | RapidFuzz | Recherche floue des examens |
 | Joblib | Persistance des classificateurs |
 | Faster-Whisper | Transcription vocale |
-| Piper TTS | Synth?se vocale |
-| SQLite | Agenda et rendez-vous simul?s |
+| Piper TTS | Synthèse vocale |
+| SQLite | Agenda et rendez-vous simulés |
 | Streamlit | Interface de consultation de l'agenda |
 | Pytest | Tests et validation |
 | Git / GitHub | Versionnement et collaboration |
 
 ---
 
-## 5. Fonctionnalit?s d?velopp?es
+## 5. Fonctionnalités développées
 
 ### 5.1 Qualification et classification des intentions
 
-Le syst?me combine un classificateur multi-label et des r?gles de coh?rence administrative.
+Le système combine un classificateur multi-label et des règles de cohérence administrative.
 
 Les intentions internes couvrent notamment :
 
-- Nouvelle r?servation.
+- Nouvelle réservation.
 - Annulation.
 - Modification de rendez-vous.
 - Demande d'information.
 - Demande de transfert humain.
-- Expressions n?cessitant une escalade de s?curit?.
+- Expressions nécessitant une escalade de sécurité.
 
-La distinction entre une demande de disponibilit? et une demande de r?servation est conserv?e.
+La distinction entre une demande de disponibilité et une demande de réservation est conservée.
 
-La qualification cible reste organis?e autour des quatre branches du cahier des charges.
+La qualification cible reste organisée autour des quatre branches du cahier des charges.
 
 ### 5.2 Traitement multilingue
 
 Le pipeline textuel prend en charge :
 
-- Fran?ais.
+- Français.
 - Anglais.
-- Arabizi tunisien dans un vocabulaire m?tier contr?l?.
+- Arabizi tunisien dans un vocabulaire métier contrôlé.
 
-La traduction automatique est compl?t?e par un m?canisme de v?rification des informations importantes : modalit?, r?gion anatomique, lat?ralit?, n?gation et pr?f?rences temporelles.
+La traduction automatique est complétée par un mécanisme de vérification des informations importantes : modalité, région anatomique, latéralité, négation et préférences temporelles.
 
-Une restauration temporelle contr?l?e a ?t? d?velopp?e pour certaines omissions de traduction non ambigu?s.
+Une restauration temporelle contrôlée a été développée pour certaines omissions de traduction non ambiguës.
 
-L'Arabizi repose actuellement sur une normalisation sp?cialis?e et non sur un traducteur g?n?raliste.
+L'Arabizi repose actuellement sur une normalisation spécialisée et non sur un traducteur généraliste.
 
 ### 5.3 Identification des examens
 
@@ -157,27 +157,27 @@ Le moteur de matching utilise :
 - Catalogue d'examens.
 - Gazetteer et synonymes.
 - Recherche floue.
-- Filtrage par modalit?.
-- Gestion de la lat?ralit?.
-- D?tection des examens confondables.
+- Filtrage par modalité.
+- Gestion de la latéralité.
+- Détection des examens confondables.
 - Scores de confiance.
 - Clarifications conversationnelles.
 
-L'identification d'un examen ne constitue pas une validation m?dicale de sa pertinence.
+L'identification d'un examen ne constitue pas une validation médicale de sa pertinence.
 
-### 5.4 RAG s?curis?
+### 5.4 RAG sécurisé
 
-Le syst?me de recherche documentaire combine :
+Le système de recherche documentaire combine :
 
 - Base FAQ administrative fictive.
-- Repr?sentation TF-IDF.
+- Représentation TF-IDF.
 - Recherche lexicale hybride.
 - Alias multilingues.
-- Contr?les de p?rim?tre.
+- Contrôles de périmètre.
 
-Les r?ponses sont limit?es aux informations administratives disponibles dans la base documentaire.
+Les réponses sont limitées aux informations administratives disponibles dans la base documentaire.
 
-Les questions m?dicales et les demandes hors p?rim?tre n?cessitent une orientation humaine.
+Les questions médicales et les demandes hors périmètre nécessitent une orientation humaine.
 
 ### 5.5 Orchestration conversationnelle
 
@@ -185,40 +185,40 @@ Le routeur V3 permet notamment :
 
 - Gestion du contexte entre plusieurs tours.
 - Confirmation explicite de l'examen.
-- Clarification de la lat?ralit?.
+- Clarification de la latéralité.
 - Changement d'examen.
 - Interruptions par des questions administratives.
-- S?paration de demandes multi-intentions.
-- Conservation des t?ches en attente.
+- Séparation de demandes multi-intentions.
+- Conservation des tâches en attente.
 - Escalade humaine prioritaire.
 
-Le transfert humain est actuellement signal? par le logiciel.
-Il ne correspond pas encore ? un transfert t?l?phonique r?el.
+Le transfert humain est actuellement signalé par le logiciel.
+Il ne correspond pas encore à un transfert téléphonique réel.
 
-### 5.6 Gestion temporelle et disponibilit?s
+### 5.6 Gestion temporelle et disponibilités
 
-Le module temporel reconna?t un ensemble contr?l? d'expressions en fran?ais, anglais et Arabizi.
+Le module temporel reconnaît un ensemble contrôlé d'expressions en français, anglais et Arabizi.
 
 Exemples :
 
-| Expression | Interpr?tation |
+| Expression | Interprétation |
 |---|---|
 | Tomorrow morning | Demain matin |
-| Demain apr?s-midi | Demain, de 12h ? 18h |
+| Demain après-midi | Demain, de 12h à 18h |
 | Ghodwa sbe7 | Demain matin |
-| Ba3d ghodwa | Apr?s-demain |
+| Ba3d ghodwa | Après-demain |
 | Next week | Semaine prochaine |
 
 La recherche SQLite prend en compte :
 
 - L'identifiant de l'examen.
-- La date demand?e.
-- La p?riode horaire.
-- La disponibilit? du cr?neau.
-- L'exclusion des cr?neaux pass?s.
+- La date demandée.
+- La période horaire.
+- La disponibilité du créneau.
+- L'exclusion des créneaux passés.
 - Le tri chronologique.
 
-La recherche est effectu?e en lecture seule.
+La recherche est effectuée en lecture seule.
 
 Les disponibilites et la reservation transactionnelle sont integrees au parcours textuel.
 
@@ -264,24 +264,24 @@ Le fichier logs/anonymous_dialogue.jsonl est exclu de Git.
 MedicalCallAgent/
 |
 |-- src/
-|   |-- appointment/       # Agenda et r?servation
+|   |-- appointment/       # Agenda et réservation
 |   |-- exam_matching/     # Identification des examens
 |   |-- ivr/               # Qualification et intentions
 |   |-- multilingual/      # Langues et traduction
 |   |-- orchestration/     # Gestion conversationnelle
 |   |-- rag/               # Recherche documentaire
-|   |-- safety/            # Contr?les de s?curit?
+|   |-- safety/            # Contrôles de sécurité
 |   |-- stt/               # Speech-to-Text
 |   |-- tts/               # Text-to-Speech
 |
 |-- data/
-|   |-- annotations/       # Corpus annot?s
-|   |-- exams/             # Catalogue et ?valuations
+|   |-- annotations/       # Corpus annotés
+|   |-- exams/             # Catalogue et évaluations
 |   |-- faq/               # Base documentaire fictive
 |
 |-- models/                # Classificateurs locaux
 |-- dashboard/             # Interface agenda
-|-- scripts/               # Entra?nement, tests et diagnostics
+|-- scripts/               # Entraînement, tests et diagnostics
 |-- tests/                 # Tests fonctionnels
 |-- requirements.txt
 |-- requirements-lock.txt
@@ -295,16 +295,16 @@ Les environnements virtuels, enregistrements audio, sauvegardes, journaux et bas
 
 ## 7. Installation
 
-### Pr?requis
+### Prérequis
 
 - Python 3.11.
 - Git.
-- Connexion Internet pour r?cup?rer les mod?les pr?entra?n?s.
-- Microphone et p?riph?rique audio pour les futurs tests vocaux.
+- Connexion Internet pour récupérer les modèles préentraînés.
+- Microphone et périphérique audio pour les futurs tests vocaux.
 
 ### Environnement virtuel sous Windows
 
-Depuis la racine du d?p?t :
+Depuis la racine du dépôt :
 
 ```powershell
 py -3.11 -m venv .venv
@@ -314,50 +314,50 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Le fichier `requirements-lock.txt` contient un instantan? de l'environnement Windows de d?veloppement.
+Le fichier `requirements-lock.txt` contient un instantané de l'environnement Windows de développement.
 
-La reproductibilit? dans un environnement vierge reste ? v?rifier.
+La reproductibilité dans un environnement vierge reste à vérifier.
 
-### Mod?les
+### Modèles
 
-Le projet utilise des mod?les pr?entra?n?s t?l?charg?s lors de l'initialisation des composants concern?s.
+Le projet utilise des modèles préentraînés téléchargés lors de l'initialisation des composants concernés.
 
 Les classificateurs actifs sont :
 
 - `models/xlmr_language_classifier.joblib`
 - `models/multi_intent_augmented.joblib`
 
-Leur distribution d?pend de la v?rification de la provenance des donn?es d'entra?nement.
+Leur distribution dépend de la vérification de la provenance des données d'entraînement.
 
-Le mod?le vocal Piper doit ?tre obtenu s?par?ment et plac? dans :
+Le modèle vocal Piper doit être obtenu séparément et placé dans :
 
 ```text
 models/tts/fr_FR-siwis-medium.onnx
 models/tts/fr_FR-siwis-medium.onnx.json
 ```
 
-Seuls des fichiers Joblib provenant d'une source de confiance doivent ?tre charg?s.
+Seuls des fichiers Joblib provenant d'une source de confiance doivent être chargés.
 
 ---
 
-## 8. Initialisation de l'agenda simul?
+## 8. Initialisation de l'agenda simulé
 
-La base SQLite locale n'est pas distribu?e dans le d?p?t.
+La base SQLite locale n'est pas distribuée dans le dépôt.
 
-Pour initialiser le sch?ma :
+Pour initialiser le schéma :
 
 ```powershell
 python -c "from src.appointment.database import initialize_database; initialize_database()"
 ```
 
-Le script de g?n?ration des cr?neaux futurs est :
+Le script de génération des créneaux futurs est :
 
 ```powershell
 python -m scripts.seed_future_slots
 ```
 
-Ce script modifie l'agenda local en ajoutant des cr?neaux simul?s.
-Il doit ?tre utilis? uniquement dans un environnement de d?veloppement.
+Ce script modifie l'agenda local en ajoutant des créneaux simulés.
+Il doit être utilisé uniquement dans un environnement de développement.
 
 ### Dashboard
 
@@ -373,9 +373,9 @@ http://localhost:8501
 
 ---
 
-## 9. D?monstration textuelle
+## 9. Démonstration textuelle
 
-Depuis un terminal Python ouvert ? la racine du projet :
+Depuis un terminal Python ouvert à la racine du projet :
 
 ```python
 from src.orchestration.exam_conversation_router_v3 import (
@@ -397,7 +397,7 @@ print(agent.process(
 ))
 ```
 
-La confirmation de l'examen ne d?clenche pas automatiquement une r?servation.
+La confirmation de l'examen ne déclenche pas automatiquement une réservation.
 
 ---
 
@@ -414,64 +414,64 @@ python -m scripts.test_v3_rag_integration
 python -m scripts.test_temporal_constraints
 ```
 
-Le test de recherche dynamique est ?galement disponible :
+Le test de recherche dynamique est également disponible :
 
 ```powershell
 python -m scripts.test_dynamic_availability
 ```
 
-Cette derni?re suite contient des tests sur une base temporaire et des v?rifications d?pendant des cr?neaux de l'agenda local du 2 d?cembre 2026.
-Elle n?cessite donc des fixtures compatibles avec cette date de r?f?rence.
+Cette dernière suite contient des tests sur une base temporaire et des vérifications dépendant des créneaux de l'agenda local du 2 décembre 2026.
+Elle nécessite donc des fixtures compatibles avec cette date de référence.
 
-### R?sultats interm?diaires
+### Résultats intermédiaires
 
-| Composant | Contr?les r?ussis |
+| Composant | Contrôles réussis |
 |---|---:|
 | Checkpoint orchestration V3 | 231/231 |
-| Classification administrative cibl?e et multilingue | 24/24 |
-| RAG s?curis? | 134/134 |
+| Classification administrative ciblée et multilingue | 24/24 |
+| RAG sécurisé | 134/134 |
 | Extraction temporelle | 68/68 |
 | Recherche dynamique SQLite | 45/45 |
-| Restauration temporelle cibl?e | 20/20 |
+| Restauration temporelle ciblée | 20/20 |
 
-Ces r?sultats correspondent ? des campagnes de tests effectu?es pendant le d?veloppement.
+Ces résultats correspondent à des campagnes de tests effectuées pendant le développement.
 
-Certaines suites se recoupent. Ces chiffres ne repr?sentent ni une pr?cision clinique ni une ?valuation ind?pendante sur des patients r?els.
+Certaines suites se recoupent. Ces chiffres ne représentent ni une précision clinique ni une évaluation indépendante sur des patients réels.
 
-Les tests audio n?cessitent des mod?les et p?riph?riques sp?cifiques et ne doivent pas ?tre ex?cut?s automatiquement avec l'ensemble des scripts historiques.
+Les tests audio nécessitent des modèles et périphériques spécifiques et ne doivent pas être exécutés automatiquement avec l'ensemble des scripts historiques.
 
 ---
 
 ## 11. Avancement des Work Packages
 
-| WP | Contenu | ?tat |
+| WP | Contenu | État |
 |---|---|---|
-| WP1 | Donn?es simul?es et catalogue | Partiellement valid? |
-| WP2 | STT, qualit? audio et TTS | Composants d?velopp?s, validation compl?te report?e |
-| WP3 | Qualification et filtrage | Fonctionnel sur les sc?narios textuels test?s |
-| WP4 | Identification des examens | Matching d?velopp?, validation compl?te ? poursuivre |
+| WP1 | Données simulées et catalogue | Partiellement validé |
+| WP2 | STT, qualité audio et TTS | Composants développés, validation complète reportée |
+| WP3 | Qualification et filtrage | Fonctionnel sur les scénarios textuels testés |
+| WP4 | Identification des examens | Matching développé, validation complète à poursuivre |
 | WP5 | Detection neuronale de frustration | Integree, F1 externe sous la cible |
 | WP6 | Agent virtuel et agenda | Parcours textuel teste |
 | WP7 | Escalade et journalisation | Tests textuels reussis |
 
 ---
 
-## 12. S?curit? et confidentialit?
+## 12. Sécurité et confidentialité
 
-MedicalCallAgent est un prototype acad?mique.
+MedicalCallAgent est un prototype académique.
 
 Principes de conception :
 
-- Aucun diagnostic m?dical.
-- Aucune ?valuation clinique de la gravit? ou de la pertinence d'un examen.
-- Escalade humaine pour les demandes m?dicales ou hors p?rim?tre.
-- Blocage des demandes ambigu?s.
-- Confirmation explicite avant toute r?servation.
-- Consultation des disponibilit?s en lecture seule.
-- Exclusion des donn?es personnelles et enregistrements vocaux du d?p?t.
-- Utilisation pr?vue de donn?es fictives ou anonymis?es.
+- Aucun diagnostic médical.
+- Aucune évaluation clinique de la gravité ou de la pertinence d'un examen.
+- Escalade humaine pour les demandes médicales ou hors périmètre.
+- Blocage des demandes ambiguës.
+- Confirmation explicite avant toute réservation.
+- Consultation des disponibilités en lecture seule.
+- Exclusion des données personnelles et enregistrements vocaux du dépôt.
+- Utilisation prévue de données fictives ou anonymisées.
 
-Ces m?canismes ne constituent pas une certification de s?curit? m?dicale.
+Ces mécanismes ne constituent pas une certification de sécurité médicale.
 
 ---
 
@@ -493,14 +493,14 @@ Le prototype ne constitue pas un dispositif medical valide.
 
 ---
 
-## 14. Cadre acad?mique
+## 14. Cadre académique
 
-Projet d'ing?nierie de troisi?me ann?e.
+Projet d'ingénierie de troisième année.
 
 **Domaine :** Deep Learning, NLP, traitement de la parole et agents conversationnels.
 
-**Sujet :** Prise de rendez-vous en imagerie m?dicale, de l'appel ? la confirmation.
+**Sujet :** Prise de rendez-vous en imagerie médicale, de l'appel à la confirmation.
 
-**Statut :** En cours de d?veloppement.
+**Statut :** En cours de développement.
 
-Ce d?p?t documente une d?marche progressive de conception, d'impl?mentation et de validation exp?rimentale.
+Ce dépôt documente une démarche progressive de conception, d'implémentation et de validation expérimentale.
