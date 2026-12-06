@@ -177,6 +177,36 @@ def detect_multilingual_emergency(text):
 
     normalized = normalize_emergency_text(text)
 
+    explicit_emergency = re.sub(
+        r"[^a-z0-9\s]", " ", normalized
+    )
+
+    explicit_emergency = re.sub(
+        r"\s+", " ", explicit_emergency
+    ).strip()
+
+    emergency_patterns = [
+        r"^(?:urgence|une urgence|urgent)$",
+        r"\bj ai une urgence\b",
+        r"\bc est (?:une urgence|urgent)\b",
+        r"\bil y a une urgence\b",
+        r"^(?:emergency|an emergency)$",
+        r"\b(?:i have|we have) an emergency\b",
+        r"\b(?:this is|it is|it s) an emergency\b",
+        r"\bfama urgence\b",
+        r"\b3andi urgence\b"
+    ]
+
+    if any(
+        re.search(pattern, explicit_emergency)
+        for pattern in emergency_patterns
+    ):
+        return {
+            "emergency_detected": True,
+            "source": "explicit_emergency_declaration"
+        }
+
+
     # Nouvelles regles multilingues.
     for language, patterns in (
         ADDITIONAL_EMERGENCY_PATTERNS.items()

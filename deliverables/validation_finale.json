@@ -1,0 +1,14 @@
+{
+  "regression_ok": true,
+  "dependencies_ok": true,
+  "git_check_ok": true,
+  "comparative_metrics": 22,
+  "benchmark_sources_found": 6,
+  "anonymized_events": 24,
+  "pipeline_rates_complete": true,
+  "audio_samples": 8,
+  "audio_privacy_review_required": true,
+  "historical_metrics_source_review_required": true,
+  "clean_install_verified": false,
+  "git_published": false
+}

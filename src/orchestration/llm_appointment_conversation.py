@@ -24,6 +24,11 @@ class LLMAppointmentConversation(AppointmentConversation):
 
         status = result.get("status")
 
+        if result.get("reason") == "exam_anxiety_only":
+            return {
+                **result,
+                "llm_calls_this_turn": 0
+            }
         if status in {"clarification", "needs_clarification"}:
             return self._try_exam_fallback(text, result)
 
@@ -164,13 +169,30 @@ class LLMAppointmentConversation(AppointmentConversation):
         from src.llm.response_renderer import render_response
 
         result = self._process_llm(text)
+
+        if (
+            result.get("administrative_response") is True
+            or result.get("availability_response") is True
+        ):
+            return result
+
         state = self.router.dialogue.state
 
         language = (
-            state.language
+            (result.get("language")
+             if result.get("status") == "faq_answered"
+             and result.get("language") in {"fr", "en"}
+             else None)
+            or state.language
             or result.get("language")
             or "fr"
         )
+        if (
+            result.get("status") == "faq_answered"
+            and result.get("faq_response_language") in {"fr", "en"}
+        ):
+            language = result["faq_response_language"]
+
 
         exam = state.exam or {}
         status = result.get("status", "")
@@ -188,6 +210,19 @@ class LLMAppointmentConversation(AppointmentConversation):
             "response_source": "trusted_renderer"
         }
 
+        if (
+            status == "needs_clarification"
+            and result.get("reason") == "ct_region_required"
+        ):
+            result["response"] = {
+                "fr": (
+                    "Quelle partie du corps souhaitez-vous examiner ?"
+                ),
+                "en": (
+                    "Which part of the body would you like to examine?"
+                ),
+            }.get(language, safe_response)
+
         # Safety and escalation always take priority.
         if (
             "handoff" in status
@@ -204,80 +239,9 @@ class LLMAppointmentConversation(AppointmentConversation):
         if result.get("llm_calls_this_turn", 0) != 0:
             return result
 
-        administrative_stages = {
-            "slots_available",
-            "waiting_final_confirmation",
-            "appointment_booked",
-            "appointment_already_booked",
-            "booking_cancelled"
-        }
-
-        if status not in administrative_stages:
-            return result
-
-        calls = 0
-
-        try:
-
-            if self.llm_agent is None:
-                self.llm_agent = GeminiAgent()
-
-            before = self.llm_agent.calls
-
-            # Only trusted, simulated administrative information.
-            context = {
-                "stage": status,
-                "exam_id": exam.get("exam_id"),
-                "exam_name": exam.get("exam_name"),
-                "laterality": state.laterality,
-                "appointment_confirmed": (
-                    result.get("booking_completed") is True
-                ),
-                "reference_response": render_response(
-                    result,
-                    language="en",
-                    exam_name=exam.get("exam_name")
-                )
-            }
-
-            generated = self.llm_agent.generate(
-                "Generate the administrative response for the current stage.",
-                context=context
-            )
-
-            calls = self.llm_agent.calls - before
-
-            result["llm_calls_this_turn"] = calls
-
-            if calls == 1 and generated["status"] == "success":
-
-                data = generated["data"]
-
-                result["llm_status"] = "success"
-                result["llm_latency_ms"] = generated["latency_ms"]
-                result["llm_model"] = generated["model"]
-
-                proposed = data.get("exam")
-                expected = exam.get("exam_id")
-
-                if proposed is not None and proposed != expected:
-                    result["llm_status"] = "exam_conflict"
-                else:
-                    result["llm_data"] = data
-
-            else:
-                result["llm_status"] = "fallback"
-
-        except Exception as error:
-
-            result["llm_calls_this_turn"] = calls
-            result["llm_status"] = "fallback"
-            result["llm_error_type"] = type(error).__name__
-
-        # The LLM cannot change a committed appointment,
-        # safety decision or trusted patient response.
+        # Administrative responses are deterministic.
+        # Preserve LLM examination validation and safety.
         return result
-
 
 
     def process(self, text):

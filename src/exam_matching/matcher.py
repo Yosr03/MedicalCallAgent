@@ -268,6 +268,82 @@ def suggest_compound_exam(patient_text):
     return detected[0] if len(detected) == 1 else None
 
 
+
+def filter_thyroid_protocol(patient_text, df):
+    """Lexical protocol filter, not a medical recommendation."""
+    text = normalize(patient_text)
+
+    if detect_modality(text) != ["\u00c9chographie"]:
+        return df, None
+
+    if detect_region(text) != ["Thyro\u00efde"]:
+        return df, None
+
+    if detect_laterality(text):
+        return df, None
+
+    # Never resolve a request containing uncertainty,
+    # opposition or contradictory protocol instructions.
+    if re.search(
+        r"\b(?:ou|peut etre|finalement|plutot|"
+        r"pas sur|pas sure|je crois|je pense)\b",
+        text
+    ):
+        return df, "Protocole thyroidien a clarifier"
+
+    negative = list(re.finditer(
+        r"\b(?:sans|pas de|non)\s+doppler\b",
+        text
+    ))
+
+    remaining = re.sub(
+        r"\b(?:sans|pas de|non)\s+doppler\b",
+        " ",
+        text
+    )
+
+    positive = bool(re.search(r"\bdoppler\b", remaining))
+
+    if negative and positive:
+        return df, "Protocoles Doppler contradictoires"
+
+    if re.search(
+        r"\b(?:pas|ne|non|sans)\b",
+        remaining
+    ):
+        return df, "Demande thyroidienne a clarifier"
+
+    if re.search(
+        r"\b(?:biopsie|ponction|elastographie|"
+        r"injection|contraste)\b",
+        text
+    ):
+        return df, "Protocole thyroidien non confirme"
+
+    thyroid = df[
+        (df["modality"] == "\u00c9chographie")
+        & (df["region"] == "Thyro\u00efde")
+    ]
+
+    if thyroid.empty:
+        return df, None
+
+    doppler_mask = thyroid["exam_name"].apply(
+        lambda name: bool(
+            re.search(r"\bdoppler\b", normalize(name))
+        )
+    )
+
+    selected = thyroid[
+        doppler_mask if positive else ~doppler_mask
+    ]
+
+    if selected.empty:
+        return df, "Protocole absent du catalogue"
+
+    return selected, None
+
+
 def recognize_exam(patient_text):
     if has_multiple_exam_requests(patient_text):
         return {
@@ -277,6 +353,17 @@ def recognize_exam(patient_text):
         }
 
     df = get_catalogue()
+
+    df, protocol_error = filter_thyroid_protocol(
+        patient_text, df
+    )
+
+    if protocol_error is not None:
+        return {
+            "status": "clarification",
+            "reason": protocol_error,
+            "candidates": [],
+        }
 
     suggested_id = suggest_compound_exam(patient_text)
 

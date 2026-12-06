@@ -1,4 +1,12 @@
-﻿from pathlib import Path
+
+# STEP110_SHARED_MODELS
+from functools import lru_cache
+
+@lru_cache(maxsize=4)
+def _shared_pretrained(factory, model_name, **kwargs):
+    return factory.from_pretrained(model_name, **kwargs)
+
+from pathlib import Path
 
 import joblib
 import numpy as np
@@ -18,11 +26,11 @@ class LanguageDetector:
         self.classifier = config["classifier"]
         self.max_length = config["max_length"]
 
-        self.tokenizer = AutoTokenizer.from_pretrained(
+        self.tokenizer = _shared_pretrained(AutoTokenizer,
             config["model_name"]
         )
 
-        self.encoder = AutoModel.from_pretrained(
+        self.encoder = _shared_pretrained(AutoModel,
             config["model_name"]
         )
         self.encoder.eval()

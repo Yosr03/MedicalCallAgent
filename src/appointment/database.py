@@ -35,6 +35,8 @@ def initialize_database():
                 slot_id INTEGER NOT NULL UNIQUE,
                 exam_id TEXT NOT NULL,
                 patient_reference TEXT NOT NULL,
+                patient_name TEXT,
+                patient_age INTEGER CHECK(patient_age BETWEEN 0 AND 120),
                 status TEXT NOT NULL DEFAULT 'confirmed',
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY(slot_id) REFERENCES slots(slot_id)

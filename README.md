@@ -504,3 +504,64 @@ Projet d'ingénierie de troisième année.
 **Statut :** En cours de développement.
 
 Ce dépôt documente une démarche progressive de conception, d'implémentation et de validation expérimentale.
+
+<!-- FINAL_EVALUATION_START -->
+
+## Final experimental evaluation
+
+| Component | Result |
+|---|---|
+| Medical examination catalogue | 180 examinations |
+| Multi-intent annotated dataset | 551 rows |
+| Frustration dataset | 600 rows |
+| External frustration evaluation | 60 examples |
+| FR/EN STT evaluation corpus | 24 audio recordings |
+| Regression tests | 124/124 passed |
+| Examination identification Top-1 | 91.43% |
+| Frustration F1 - French and English | 87.18% |
+| Frustration F1 - All languages | 77.19% |
+| Piper French MOS | 4.76/5 |
+| ElevenLabs English MOS | 4.68/5 |
+| Previous FR/EN audio benchmark | Mean latency 3.18 s |
+| Frontend production build | Passed |
+| SQLite integrity | Passed |
+
+The examination identification benchmark obtained the same
+Top-1 accuracy with and without LLM assistance.
+The LLM fallback was invoked in 3% of the evaluation cases.
+
+### Supported languages
+
+- French: primary supported language.
+- English: supported through the multilingual pipeline.
+- Tunisian Arabic / Arabizi: experimental support.
+  Reliable end-to-end voice interaction is not yet validated.
+
+### Limitations
+
+- The audio-to-audio latency target of 5 seconds is not
+  achieved on every evaluated turn.
+- Local STT fallback can increase response latency.
+- Global frustration F1 remains below the 0.80 target,
+  although the French-English subset exceeds it.
+- Tunisian speech recognition and IVR qualification
+  require further evaluation.
+- Human handoff is simulated in the prototype.
+- This application is an academic prototype, not a
+  clinical decision-making system.
+
+### Safety and privacy
+
+The assistant handles administrative appointment logistics.
+It does not provide diagnoses, interpret medical results,
+or determine clinical urgency.
+
+Medical requests outside its scope, positive safety
+answers and explicit human requests require human handoff.
+
+Only simulated patient data should be used.
+API credentials must remain outside version control.
+Runtime appointment databases and private call logs
+must not be published.
+
+<!-- FINAL_EVALUATION_END -->

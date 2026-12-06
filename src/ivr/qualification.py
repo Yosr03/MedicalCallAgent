@@ -149,10 +149,10 @@ def qualify_request(patient_text):
 IVR_MESSAGES = {
     "fr": (
         "Bonjour, bienvenue dans notre centre d'imagerie medicale. "
-        "Pour un nouveau rendez-vous, dites 1. "
-        "Pour un rendez-vous existant, dites 2. "
-        "Pour une information generale, dites 3. "
-        "Pour parler a un agent humain, dites 4. "
+        "Pour prendre rendez-vous, dites nouveau rendez-vous. "
+        "Pour modifier un rendez-vous, dites modifier mon rendez-vous. "
+        "Pour une information generale, dites information generale. "
+        "Pour parler a une personne, dites agent humain. "
         "En cas d'urgence, signalez-le immediatement."
     ),
     "en": (
@@ -187,6 +187,8 @@ IVR_CHOICES = {
     "general_information": {
         "3", "trois", "three", "thletha",
         "information", "information generale",
+        "informations", "informations generales",
+        "general informations",
         "general information"
     },
     "human_transfer": {
@@ -201,7 +203,7 @@ def get_ivr_message(language="fr"):
     return IVR_MESSAGES.get(language, IVR_MESSAGES["fr"])
 
 
-def qualify_ivr_choice(text):
+def _qualify_ivr_choice_original(text):
 
     from src.safety.multilingual_emergency import (
         detect_multilingual_emergency
@@ -228,10 +230,434 @@ def qualify_ivr_choice(text):
     if detect_confirmation_interruption(text)["action"] == "human_handoff":
         return output("human_transfer", "explicit_human_request")
 
-    normalized = normalize_text(text).rstrip(".!?").strip()
+    # STEP110_TUNISIAN_IVR
+    # Safety checks above continue to use the original text.
+    qualification_text = text
+
+    if re.search(r"[\u0600-\u06ff]", text):
+        from src.multilingual.arabizi_medical_normalizer import (
+            normalize_arabic_tunisian
+        )
+
+        candidate = normalize_arabic_tunisian(text)
+
+        if isinstance(candidate, str):
+            normalized_candidate = candidate
+
+        elif isinstance(candidate, dict):
+            normalized_candidate = None
+
+            if candidate.get("status") == "normalized":
+                normalized_candidate = (
+                    candidate.get("normalized_text")
+                    or candidate.get("text")
+                    or candidate.get("arabizi_text")
+                )
+
+        else:
+            normalized_candidate = None
+
+        if (
+            isinstance(normalized_candidate, str)
+            and normalized_candidate.strip()
+            and not re.search(
+                r"[\u0600-\u06ff]",
+                normalized_candidate
+            )
+        ):
+            qualification_text = normalized_candidate
+
+    normalized = normalize_text(qualification_text)
+    normalized = re.sub(r"[^a-z0-9\s-]", " ", normalized)
+    normalized = re.sub(r"\s+", " ", normalized).strip()
+
+    normalized = re.sub(
+        r"^(?:je choisis |je voudrais |option |numero |choix |number )+",
+        "",
+        normalized
+    ).strip()
+
+
+    normalized = re.sub(
+        r"^(?:(?:bonjour|bonsoir|salut|allo|s il vous plait|je voudrais|j aimerais|je souhaite)\s+)+",
+        "",
+        normalized
+    ).strip()
+
+    normalized = re.sub(
+        r"\s+(?:s il vous plait|merci)$",
+        "",
+        normalized
+    ).strip()
+
+    if re.fullmatch(
+        r"(?:savoir )?(?:quand vous (?:etes ouvert(?:s|es)?|ouvrez|fermez)|a quelle heure vous (?:ouvrez|fermez))",
+        normalized
+    ):
+        return output("general_information", "explicit_ivr_choice")
 
     for branch, choices in IVR_CHOICES.items():
         if normalized in choices:
             return output(branch, "explicit_ivr_choice")
 
+
+    natural_choices = {
+        "new_appointment": {
+            "je souhaite prendre un rendez-vous",
+            "je souhaite prendre un nouveau rendez-vous",
+            "je veux prendre un rendez-vous",
+            "prendre un rendez-vous",
+            "prendre rendez-vous",
+            "prendre un nouveau rendez-vous"
+        },
+        "existing_appointment": {
+            "je souhaite modifier mon rendez-vous",
+            "je vais modifier mon rendez-vous",
+            "je veux modifier mon rendez-vous",
+            "modifier mon rendez-vous",
+            "annuler mon rendez-vous",
+            "reporter mon rendez-vous"
+        },
+        "general_information": {
+            "obtenir des informations",
+            "prendre des informations",
+            "avoir des informations",
+            "je souhaite obtenir des informations",
+            "je souhaite prendre des informations",
+            "je souhaite avoir des informations",
+            "je veux des informations",
+            "j aimerais obtenir des informations",
+            "des informations"
+        },
+        "human_transfer": {
+            "je souhaite parler a un agent humain",
+            "je souhaite parler un agent humain",
+            "parler a un agent humain",
+            "parler a un humain"
+        }
+    }
+
+    for branch, choices in natural_choices.items():
+        if normalized in choices:
+            return output(branch, "explicit_ivr_choice")
+
+
+    direct_faq_patterns = [
+        r"^(?:quels|quelles) sont vos horaires(?: d ouverture)?$",
+        r"^(?:quels|quelles) sont vos disponibilites d ouverture$",
+        r"^a quelle heure (?:ouvrez|fermez) vous$",
+        r"^(?:quel est|quelle est) votre adresse$",
+        r"^vous pouvez obtenir des informations$",
+        r"^je souhaite des informations$"
+    ]
+
+    if any(
+        re.fullmatch(pattern, normalized)
+        for pattern in direct_faq_patterns
+    ):
+        return output(
+            "general_information",
+            "explicit_ivr_choice"
+        )
+
+
+    # Natural requests: qualification only, never authorization.
+    natural = normalized.replace("-", " ")
+    natural = re.sub(r"\s+", " ", natural).strip()
+
+    # Do not infer a positive booking intention from negation.
+    negative = bool(re.search(
+        r"\b(?:ne|n|pas|jamais|not|don t|never)\b",
+        natural
+    ))
+
+    if negative:
+        return output("human_transfer", "unrecognized_choice")
+
+    admin = bool(re.search(
+        r"\b(?:annuler|modifier|deplacer|reporter|"
+        r"reprogrammer|cancel|reschedule)\b",
+        natural
+    ))
+
+    appointment = bool(re.search(
+        r"\b(?:rendez vous|rdv|appointment)\b",
+        natural
+    ))
+
+    if admin and appointment:
+        return output(
+            "existing_appointment",
+            "natural_detailed_request"
+        )
+
+    information = bool(re.search(
+        r"\b(?:horaires?|adresse|disponibilites?|"
+        r"creneaux disponibles|places disponibles|"
+        r"documents|papiers|parking|"
+        r"opening hours|availability|available slots|address)\b",
+        natural
+    ))
+
+    booking = bool(re.search(
+        r"\b(?:prendre|reserver|fixer|obtenir|"
+        r"book|schedule|make)\s+"
+        r"(?:(?:un|une|nouveau|nouvel|a|an|new|my)\s+)*"
+        r"(?:rendez vous|rdv|appointment|creneau)\b",
+        natural
+    ))
+
+    exam = bool(re.search(
+        r"\b(?:irm|scanner|radio|radiographie|"
+        r"echographie|mammographie|mri|"
+        r"ct scan|x ray|ultrasound|mammogram)\b",
+        natural
+    ))
+
+    procedural_question = bool(re.search(
+        r"^(?:comment|how to|how do i)\b",
+        natural
+    ))
+
+    if procedural_question and (booking or appointment):
+        return output(
+            "general_information",
+            "natural_detailed_request"
+        )
+
+    if booking and exam and not admin:
+        return output(
+            "new_appointment",
+            "natural_detailed_request"
+        )
+
+    if information and not booking:
+        return output(
+            "general_information",
+            "natural_detailed_request"
+        )
+
+    exam_request = bool(re.match(
+        r"^(?:(?:je veux|je dois|je souhaite|"
+        r"j aimerais|faire|passer|avoir|"
+        r"i want|i need|to book)\s+)*"
+        r"(?:(?:un|une|a|an)\s+)?"
+        r"(?:irm|scanner|radio|radiographie|"
+        r"echographie|mammographie|mri|"
+        r"ct scan|x ray|ultrasound|mammogram)\b",
+        natural
+    ))
+
+    if exam_request and not admin:
+        return output(
+            "new_appointment",
+            "natural_detailed_request"
+        )
+
+    if booking and not admin:
+        return output(
+            "new_appointment",
+            "natural_detailed_request"
+        )
+
+
+    # Multilingual qualification.
+    # Routing only: no medical or booking authorization.
+
+    multi = normalized.replace("-", " ")
+    multi = re.sub(r"[^\w\s]", " ", multi)
+    multi = " ".join(multi.split())
+
+    negative_multi = bool(re.search(
+        r"\b(?:not|never|dont|don t|"
+        r"ma nhebch|manhebch|"
+        r"ma n7ebbech|man7ebch|"
+        r"mouch|mech)\b",
+        multi
+    ))
+
+    if negative_multi:
+        return output("human_transfer", "unrecognized_choice")
+
+    english_exam = bool(re.search(
+        r"\b(?:mri|ct scan|ct|x ray|"
+        r"ultrasound|mammogram|radiography)\b",
+        multi
+    ))
+
+    english_booking = bool(re.search(
+        r"\b(?:book|schedule|arrange|"
+        r"would like|want|need)\b",
+        multi
+    ))
+
+    tunisian_exam = bool(re.search(
+        r"\b(?:irm|scanner|radio|"
+        r"echographie|echo|mammographie)\b",
+        multi
+    ))
+
+    tunisian_booking = bool(re.search(
+        r"\b(?:nheb|n7eb|n7ebbe|"
+        r"neheb|n7ib|naamel|na3mel|"
+        r"ne5ou|nekh eth|nekhou|"
+        r"nakhou|nhab)\b",
+        multi
+    ))
+
+    information_multi = bool(re.search(
+        r"\b(?:where|location|address|"
+        r"opening hours|working hours|"
+        r"available slots|availability|"
+        r"win|wa9tech|waktech|"
+        r"horaires|disponibilites)\b",
+        multi
+    ))
+
+    admin_multi = bool(re.search(
+        r"\b(?:cancel|reschedule|"
+        r"annuler|modifier|"
+        r"nbadel|nbaddel|"
+        r"nannuli|nannouli)\b",
+        multi
+    ))
+
+    appointment_multi = bool(re.search(
+        r"\b(?:appointment|rendez vous|rdv)\b",
+        multi
+    ))
+
+    if admin_multi and appointment_multi:
+        return output(
+            "existing_appointment",
+            "natural_detailed_request"
+        )
+
+    if information_multi:
+        return output(
+            "general_information",
+            "natural_detailed_request"
+        )
+
+    if english_exam and english_booking and not admin_multi:
+        return output(
+            "new_appointment",
+            "natural_detailed_request"
+        )
+
+    if tunisian_exam and tunisian_booking and not admin_multi:
+        return output(
+            "new_appointment",
+            "natural_detailed_request"
+        )
+
     return output("human_transfer", "unrecognized_choice")
+
+
+def qualify_ivr_choice(patient_text):
+    import re
+    result = _qualify_ivr_choice_original(patient_text)
+
+
+    # STEP113: controlled Tunisian routing.
+    # Preserve previously detected emergency and human requests.
+    if (
+        isinstance(patient_text, str)
+        and result.get("reason") == "unrecognized_choice"
+        and re.search(
+            r"[\u0600-\u06ff]|\b(?:nheb|n7eb|n7ib|nhib|"
+            r"wa9tech|chnowa|chneya|chniya|win|"
+            r"te5dmou|tekhdmou|te7lou|fama)\b",
+            patient_text.casefold()
+        )
+    ):
+        from src.multilingual.arabizi_medical_normalizer import (
+            ArabiziMedicalNormalizer
+        )
+
+        candidate = ArabiziMedicalNormalizer().normalize(patient_text)
+
+        if candidate.get("status") in {
+            "emergency_handoff", "human_handoff_requested"
+        }:
+            return {
+                **result,
+                "branch": "human_transfer",
+                "reason": (
+                    "emergency"
+                    if candidate["status"] == "emergency_handoff"
+                    else "explicit_human_request"
+                )
+            }
+
+        if candidate.get("status") == "normalized":
+            translated = candidate.get("translated")
+            if translated:
+                routed = _qualify_ivr_choice_original(translated)
+                if routed.get("branch") != "human_transfer":
+                    return {
+                        **routed,
+                        "reason": "natural_detailed_request"
+                    }
+
+    # Never override an already recognized request.
+    if result.get("reason") != "unrecognized_choice":
+        return result
+
+    if not isinstance(patient_text, str):
+        return result
+
+    import re
+    import unicodedata
+
+    text = "".join(
+        c for c in unicodedata.normalize(
+            "NFKD", patient_text.casefold()
+        )
+        if not unicodedata.combining(c)
+    )
+
+    text = re.sub(r"[^\w\s]", " ", text)
+    text = " ".join(text.split())
+
+    # Exact administrative questions only.
+    patterns = (
+        r"(?:what|which) (?:types of |kinds of )?"
+        r"(?:exams|examinations|scans|imaging services)"
+        r" do you (?:offer|provide|perform)",
+
+        r"what (?:are your|are the) opening hours",
+
+        r"what time do you (?:open|close)",
+
+        r"when (?:are you open|do you open|do you close)",
+
+        r"where is your (?:medical |imaging )?"
+        r"(?:center|centre) located",
+
+        r"what is your address",
+
+        r"quels (?:types d )?examens "
+        r"(?:proposez vous|realisez vous|faites vous)",
+
+        r"quels sont les types d examens "
+        r"(?:disponibles|proposes)",
+
+        r"a quelle heure (?:ouvrez vous|fermez vous)",
+
+        r"quels sont vos horaires d ouverture"
+    )
+
+    text = re.sub(
+        r"^(?:hello|hi|bonjour|bonsoir)\s+",
+        "", text
+    )
+
+    if any(re.fullmatch(p, text) for p in patterns):
+        return {
+            **result,
+            "branch": "general_information",
+            "reason": "natural_detailed_request"
+        }
+
+    return result

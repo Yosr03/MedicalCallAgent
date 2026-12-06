@@ -1,3 +1,41 @@
+
+def is_exact_catalogue_exam(text):
+    import csv
+    import re
+    import unicodedata
+    from pathlib import Path
+
+    if not isinstance(text, str) or "?" in text:
+        return False
+
+    def normalize(value):
+        value = unicodedata.normalize("NFKD", value.casefold())
+        value = "".join(
+            c for c in value
+            if not unicodedata.combining(c)
+        )
+        return " ".join(value.split()).strip(" .!")
+
+    normalized = re.sub(
+        r"^(?:un|une|le|la)\s+",
+        "",
+        normalize(text)
+    )
+
+    try:
+        with Path("data/exams/catalogue_examens.csv").open(
+            encoding="utf-8-sig"
+        ) as f:
+            matches = [
+                row for row in csv.DictReader(f)
+                if normalize(row["exam_name"]) == normalized
+            ]
+    except (OSError, ValueError):
+        return False
+
+    return len(matches) == 1
+
+
 import time
 
 from src.multilingual.language_detector import LanguageDetector
@@ -200,7 +238,52 @@ class MultilingualPipeline:
                 "explicit_english_rule"
             )
 
-        if not english_override and confidence < self.language_threshold:
+
+
+        import re
+
+        tunisian_script_override = (
+            (
+                bool(re.search(r"[\u0600-\u06ff]", text))
+                or bool(re.search(
+                    r"\b(?:nheb|n7eb|n7ib|nhib|wa9tech|"
+                    r"chnowa|chneya|chniya|win|fama|"
+                    r"te5dmou|tekhdmou|te7lou)\b",
+                    text.casefold()
+                ))
+            )
+            and arabizi_candidate.get("status") == "normalized"
+        )
+
+        if tunisian_script_override:
+            language = "arabizi"
+            result["language"] = "arabizi"
+            result["language_confidence"] = None
+            result["language_detection_method"] = (
+                "controlled_tunisian_script"
+            )
+
+        catalogue_override = (
+            getattr(self, "_ivr_booking_context", False)
+            and is_exact_catalogue_exam(text)
+            and not english_override
+        )
+
+        if catalogue_override:
+            language = "fr"
+            result["language"] = "fr"
+            result["language_confidence"] = None
+            result["language_detection_method"] = (
+                "contextual_exact_catalogue"
+            )
+
+
+        if (
+            not english_override
+            and not catalogue_override
+            and not tunisian_script_override
+            and confidence < self.language_threshold
+        ):
 
             return finish(
                 reason="uncertain_language"
@@ -228,6 +311,31 @@ class MultilingualPipeline:
                 return finish(
                     reason="translation_unavailable"
                 )
+
+            # STEP111_GENERIC_CT
+            import unicodedata
+
+            generic_request = unicodedata.normalize(
+                "NFKD", text.casefold()
+            )
+
+            generic_request = "".join(
+                c for c in generic_request
+                if not unicodedata.combining(c)
+            )
+
+            generic_request = " ".join(
+                generic_request.strip().rstrip(".!").split()
+            )
+
+            if re.fullmatch(
+                r"(?:bonjour\s*,?\s*)?"
+                r"(?:je voudrais|je souhaite|je veux)"
+                r"\s+(?:faire|passer)\s+un\s+scanner",
+                generic_request
+            ):
+                english = "I would like to have a CT scan"
+                result["controlled_generic_ct"] = True
 
             result["raw_translation"] = english
 
@@ -324,6 +432,66 @@ class MultilingualPipeline:
         step = time.perf_counter()
 
         prediction = self.classifier.predict(english)
+
+        # STEP111_ENGLISH_THORACIC_NORMALIZATION
+        # Only complete, affirmative examination requests.
+        # Never remove dates, negation or protocol information.
+        if (
+            language == "en"
+            and prediction.get("status") == "needs_clarification"
+            and not prediction.get("intents")
+            and not prediction.get("raw_intents")
+            and not prediction.get("blocked_intents")
+        ):
+            import re
+
+            normalized_request = " ".join(
+                english.casefold().strip().rstrip(".!").split()
+            )
+
+            if re.fullmatch(
+                r"(?:i need|i want|i would like|"
+                r"i want to book|i would like to book)"
+                r"\s+(?:a|an)\s+"
+                r"(?:chest ct scan|thoracic ct scan|"
+                r"ct scan of (?:my|the) chest|"
+                r"ct scan of the thorax)",
+                normalized_request
+            ):
+                canonical = "I want to book a chest CT scan"
+                candidate = self.classifier.predict(canonical)
+
+                if (
+                    candidate.get("intents") == ["book_appointment"]
+                    and candidate.get("status") == "confirmation_required"
+                    and not candidate.get("blocked_intents")
+                ):
+                    prediction = candidate
+                    english = canonical
+                    result["normalized_text"] = canonical
+                    result["qualification_source"] = (
+                        "controlled_english_terminology"
+                    )
+
+        if (
+            getattr(self, "_ivr_booking_context", False)
+            and language == "fr"
+            and prediction.get("status") == "needs_clarification"
+            and not prediction.get("intents")
+            and not prediction.get("raw_intents")
+            and not prediction.get("blocked_intents")
+            and is_exact_catalogue_exam(text)
+        ):
+            prediction = {
+                **prediction,
+                "intents": ["book_appointment"],
+                "status": "confirmation_required",
+                "requires_confirmation": True,
+                "automatic_action_allowed": False,
+                "booking_authorized": False
+            }
+
+            result["qualification_source"] = "ivr_booking_context"
 
         result["timings_ms"]["classification"] = round(
             (time.perf_counter() - step) * 1000,

@@ -1,0 +1,902 @@
+[
+  {
+    "exam_id": "EX001",
+    "fr": "IRM du genou",
+    "en": "knee MRI"
+  },
+  {
+    "exam_id": "EX002",
+    "fr": "IRM cérébrale",
+    "en": "brain MRI"
+  },
+  {
+    "exam_id": "EX003",
+    "fr": "IRM lombaire",
+    "en": "lumbar spine MRI"
+  },
+  {
+    "exam_id": "EX004",
+    "fr": "Scanner thoracique",
+    "en": "chest CT scan"
+  },
+  {
+    "exam_id": "EX005",
+    "fr": "Scanner abdominal",
+    "en": "abdominal CT scan"
+  },
+  {
+    "exam_id": "EX006",
+    "fr": "Radiographie du thorax",
+    "en": "chest X-ray"
+  },
+  {
+    "exam_id": "EX007",
+    "fr": "Radiographie du genou",
+    "en": "knee X-ray"
+  },
+  {
+    "exam_id": "EX008",
+    "fr": "Échographie abdominale",
+    "en": "abdominal ultrasound"
+  },
+  {
+    "exam_id": "EX009",
+    "fr": "Échographie thyroïdienne",
+    "en": "thyroid ultrasound"
+  },
+  {
+    "exam_id": "EX010",
+    "fr": "Mammographie bilatérale",
+    "en": "bilateral mammography"
+  },
+  {
+    "exam_id": "EX011",
+    "fr": "IRM du genou droit",
+    "en": "right knee MRI"
+  },
+  {
+    "exam_id": "EX012",
+    "fr": "IRM du genou gauche",
+    "en": "left knee MRI"
+  },
+  {
+    "exam_id": "EX013",
+    "fr": "Radiographie du genou droit",
+    "en": "right knee X-ray"
+  },
+  {
+    "exam_id": "EX014",
+    "fr": "Radiographie du genou gauche",
+    "en": "left knee X-ray"
+  },
+  {
+    "exam_id": "EX015",
+    "fr": "Mammographie du sein gauche",
+    "en": "left breast mammography"
+  },
+  {
+    "exam_id": "EX016",
+    "fr": "IRM - Épaule",
+    "en": "shoulder MRI"
+  },
+  {
+    "exam_id": "EX017",
+    "fr": "IRM - Coude",
+    "en": "elbow MRI"
+  },
+  {
+    "exam_id": "EX018",
+    "fr": "IRM - Poignet",
+    "en": "wrist MRI"
+  },
+  {
+    "exam_id": "EX019",
+    "fr": "IRM - Hanche",
+    "en": "hip MRI"
+  },
+  {
+    "exam_id": "EX020",
+    "fr": "IRM - Cheville",
+    "en": "ankle MRI"
+  },
+  {
+    "exam_id": "EX021",
+    "fr": "IRM - Bassin",
+    "en": "pelvic MRI"
+  },
+  {
+    "exam_id": "EX022",
+    "fr": "IRM - Colonne cervicale",
+    "en": "cervical spine MRI"
+  },
+  {
+    "exam_id": "EX023",
+    "fr": "IRM - Colonne dorsale",
+    "en": "thoracic spine MRI"
+  },
+  {
+    "exam_id": "EX024",
+    "fr": "Scanner - Cerveau",
+    "en": "brain CT scan"
+  },
+  {
+    "exam_id": "EX025",
+    "fr": "Scanner - Bassin",
+    "en": "pelvic CT scan"
+  },
+  {
+    "exam_id": "EX026",
+    "fr": "Scanner - Sinus",
+    "en": "sinus CT scan"
+  },
+  {
+    "exam_id": "EX027",
+    "fr": "Scanner - Colonne cervicale",
+    "en": "cervical spine CT scan"
+  },
+  {
+    "exam_id": "EX028",
+    "fr": "Radio - Épaule",
+    "en": "shoulder X-ray"
+  },
+  {
+    "exam_id": "EX029",
+    "fr": "Radio - Coude",
+    "en": "elbow X-ray"
+  },
+  {
+    "exam_id": "EX030",
+    "fr": "Radio - Poignet",
+    "en": "wrist X-ray"
+  },
+  {
+    "exam_id": "EX031",
+    "fr": "Radio - Cheville",
+    "en": "ankle X-ray"
+  },
+  {
+    "exam_id": "EX032",
+    "fr": "Échographie - Épaule",
+    "en": "shoulder ultrasound"
+  },
+  {
+    "exam_id": "EX033",
+    "fr": "Échographie - Reins",
+    "en": "renal ultrasound"
+  },
+  {
+    "exam_id": "EX034",
+    "fr": "Échographie - Vessie",
+    "en": "bladder ultrasound"
+  },
+  {
+    "exam_id": "EX035",
+    "fr": "Échographie - Prostate",
+    "en": "prostate ultrasound"
+  },
+  {
+    "exam_id": "EX036",
+    "fr": "IRM - Main",
+    "en": "hand MRI"
+  },
+  {
+    "exam_id": "EX037",
+    "fr": "IRM - Pied",
+    "en": "foot MRI"
+  },
+  {
+    "exam_id": "EX038",
+    "fr": "IRM - Cou",
+    "en": "neck MRI"
+  },
+  {
+    "exam_id": "EX039",
+    "fr": "IRM - Utérus",
+    "en": "uterine MRI"
+  },
+  {
+    "exam_id": "EX040",
+    "fr": "IRM - Cœur",
+    "en": "cardiac MRI"
+  },
+  {
+    "exam_id": "EX041",
+    "fr": "Scanner - Main",
+    "en": "hand CT scan"
+  },
+  {
+    "exam_id": "EX042",
+    "fr": "Scanner - Pied",
+    "en": "foot CT scan"
+  },
+  {
+    "exam_id": "EX043",
+    "fr": "Scanner - Cou",
+    "en": "neck CT scan"
+  },
+  {
+    "exam_id": "EX044",
+    "fr": "Scanner - Reins",
+    "en": "renal CT scan"
+  },
+  {
+    "exam_id": "EX045",
+    "fr": "Scanner - Colonne lombaire",
+    "en": "lumbar spine CT scan"
+  },
+  {
+    "exam_id": "EX046",
+    "fr": "Radio - Main",
+    "en": "hand X-ray"
+  },
+  {
+    "exam_id": "EX047",
+    "fr": "Radio - Pied",
+    "en": "foot X-ray"
+  },
+  {
+    "exam_id": "EX048",
+    "fr": "Radio - Hanche",
+    "en": "hip X-ray"
+  },
+  {
+    "exam_id": "EX049",
+    "fr": "Radio - Bassin",
+    "en": "pelvic X-ray"
+  },
+  {
+    "exam_id": "EX050",
+    "fr": "Radio - Colonne cervicale",
+    "en": "cervical spine X-ray"
+  },
+  {
+    "exam_id": "EX051",
+    "fr": "Échographie - Utérus",
+    "en": "uterine ultrasound"
+  },
+  {
+    "exam_id": "EX052",
+    "fr": "Échographie - Ovaires",
+    "en": "ovarian ultrasound"
+  },
+  {
+    "exam_id": "EX053",
+    "fr": "Échographie - Cou",
+    "en": "neck ultrasound"
+  },
+  {
+    "exam_id": "EX054",
+    "fr": "Échographie - Poignet",
+    "en": "wrist ultrasound"
+  },
+  {
+    "exam_id": "EX055",
+    "fr": "Échographie - Hanche",
+    "en": "hip ultrasound"
+  },
+  {
+    "exam_id": "EX056",
+    "fr": "IRM thoracique",
+    "en": "chest MRI"
+  },
+  {
+    "exam_id": "EX057",
+    "fr": "IRM abdominale",
+    "en": "abdominal MRI"
+  },
+  {
+    "exam_id": "EX058",
+    "fr": "IRM mammaire",
+    "en": "breast MRI"
+  },
+  {
+    "exam_id": "EX059",
+    "fr": "IRM rénale",
+    "en": "renal MRI"
+  },
+  {
+    "exam_id": "EX060",
+    "fr": "IRM prostatique",
+    "en": "prostate MRI"
+  },
+  {
+    "exam_id": "EX061",
+    "fr": "IRM ovarienne",
+    "en": "ovarian MRI"
+  },
+  {
+    "exam_id": "EX062",
+    "fr": "IRM des sinus",
+    "en": "sinus MRI"
+  },
+  {
+    "exam_id": "EX063",
+    "fr": "Angio-IRM",
+    "en": "MR angiography"
+  },
+  {
+    "exam_id": "EX064",
+    "fr": "Scanner du genou",
+    "en": "knee CT scan"
+  },
+  {
+    "exam_id": "EX065",
+    "fr": "Scanner de l'épaule",
+    "en": "shoulder CT scan"
+  },
+  {
+    "exam_id": "EX066",
+    "fr": "Scanner du coude",
+    "en": "elbow CT scan"
+  },
+  {
+    "exam_id": "EX067",
+    "fr": "Scanner du poignet",
+    "en": "wrist CT scan"
+  },
+  {
+    "exam_id": "EX068",
+    "fr": "Scanner de la hanche",
+    "en": "hip CT scan"
+  },
+  {
+    "exam_id": "EX069",
+    "fr": "Scanner de la cheville",
+    "en": "ankle CT scan"
+  },
+  {
+    "exam_id": "EX070",
+    "fr": "Scanner dorsal",
+    "en": "thoracic spine CT scan"
+  },
+  {
+    "exam_id": "EX071",
+    "fr": "Radiographie lombaire",
+    "en": "lumbar spine X-ray"
+  },
+  {
+    "exam_id": "EX072",
+    "fr": "Radiographie dorsale",
+    "en": "thoracic spine X-ray"
+  },
+  {
+    "exam_id": "EX073",
+    "fr": "Radiographie abdominale",
+    "en": "abdominal X-ray"
+  },
+  {
+    "exam_id": "EX074",
+    "fr": "Radiographie des sinus",
+    "en": "sinus X-ray"
+  },
+  {
+    "exam_id": "EX075",
+    "fr": "Échographie mammaire",
+    "en": "breast ultrasound"
+  },
+  {
+    "exam_id": "EX076",
+    "fr": "Échographie du genou",
+    "en": "knee ultrasound"
+  },
+  {
+    "exam_id": "EX077",
+    "fr": "Échographie du coude",
+    "en": "elbow ultrasound"
+  },
+  {
+    "exam_id": "EX078",
+    "fr": "Échographie de la main",
+    "en": "hand ultrasound"
+  },
+  {
+    "exam_id": "EX079",
+    "fr": "Échographie de la cheville",
+    "en": "ankle ultrasound"
+  },
+  {
+    "exam_id": "EX080",
+    "fr": "Échographie du pied",
+    "en": "foot ultrasound"
+  },
+  {
+    "exam_id": "EX081",
+    "fr": "Échocardiographie",
+    "en": "echocardiography"
+  },
+  {
+    "exam_id": "EX082",
+    "fr": "Échographie vasculaire",
+    "en": "vascular ultrasound"
+  },
+  {
+    "exam_id": "EX083",
+    "fr": "IRM hypophysaire",
+    "en": "pituitary MRI"
+  },
+  {
+    "exam_id": "EX084",
+    "fr": "IRM des orbites",
+    "en": "orbital MRI"
+  },
+  {
+    "exam_id": "EX085",
+    "fr": "IRM des conduits auditifs internes",
+    "en": "MRI of the internal auditory canals"
+  },
+  {
+    "exam_id": "EX086",
+    "fr": "IRM cerebrale avec perfusion",
+    "en": "brain MRI with perfusion imaging"
+  },
+  {
+    "exam_id": "EX087",
+    "fr": "IRM cerebrale de diffusion",
+    "en": "diffusion-weighted brain MRI"
+  },
+  {
+    "exam_id": "EX088",
+    "fr": "IRM cerebrale avec spectroscopie",
+    "en": "brain MRI with spectroscopy"
+  },
+  {
+    "exam_id": "EX089",
+    "fr": "IRM cerebrale avec injection",
+    "en": "brain MRI with contrast"
+  },
+  {
+    "exam_id": "EX090",
+    "fr": "IRM lombaire avec injection",
+    "en": "lumbar spine MRI with contrast"
+  },
+  {
+    "exam_id": "EX091",
+    "fr": "IRM cervicale avec injection",
+    "en": "cervical spine MRI with contrast"
+  },
+  {
+    "exam_id": "EX092",
+    "fr": "IRM dorsale avec injection",
+    "en": "thoracic spine MRI with contrast"
+  },
+  {
+    "exam_id": "EX093",
+    "fr": "IRM hepatique",
+    "en": "liver MRI"
+  },
+  {
+    "exam_id": "EX094",
+    "fr": "Bili IRM",
+    "en": "MR cholangiopancreatography"
+  },
+  {
+    "exam_id": "EX095",
+    "fr": "IRM pancreatique",
+    "en": "pancreatic MRI"
+  },
+  {
+    "exam_id": "EX096",
+    "fr": "IRM des surrenales",
+    "en": "adrenal gland MRI"
+  },
+  {
+    "exam_id": "EX097",
+    "fr": "IRM pelvienne avec injection",
+    "en": "pelvic MRI with contrast"
+  },
+  {
+    "exam_id": "EX098",
+    "fr": "IRM prostatique multiparametrique",
+    "en": "multiparametric prostate MRI"
+  },
+  {
+    "exam_id": "EX099",
+    "fr": "IRM pour bilan d endometriose",
+    "en": "MRI for endometriosis assessment"
+  },
+  {
+    "exam_id": "EX100",
+    "fr": "IRM cardiaque de stress",
+    "en": "stress cardiac MRI"
+  },
+  {
+    "exam_id": "EX101",
+    "fr": "IRM cardiaque de viabilite",
+    "en": "cardiac viability MRI"
+  },
+  {
+    "exam_id": "EX102",
+    "fr": "Angio IRM cerebrale",
+    "en": "cerebral MR angiography"
+  },
+  {
+    "exam_id": "EX103",
+    "fr": "Angio IRM des troncs supra aortiques",
+    "en": "MR angiography of the supra-aortic arteries"
+  },
+  {
+    "exam_id": "EX104",
+    "fr": "Angio IRM des membres inferieurs",
+    "en": "lower limb MR angiography"
+  },
+  {
+    "exam_id": "EX105",
+    "fr": "IRM du genou avec injection",
+    "en": "knee MRI with contrast"
+  },
+  {
+    "exam_id": "EX106",
+    "fr": "Arthro IRM de l epaule",
+    "en": "shoulder MR arthrography"
+  },
+  {
+    "exam_id": "EX107",
+    "fr": "Arthro IRM de la hanche",
+    "en": "hip MR arthrography"
+  },
+  {
+    "exam_id": "EX108",
+    "fr": "Angioscanner pulmonaire",
+    "en": "pulmonary CT angiography"
+  },
+  {
+    "exam_id": "EX109",
+    "fr": "Scanner thoracique faible dose",
+    "en": "low-dose chest CT scan"
+  },
+  {
+    "exam_id": "EX110",
+    "fr": "Scanner thoracique haute resolution",
+    "en": "high-resolution chest CT scan"
+  },
+  {
+    "exam_id": "EX111",
+    "fr": "Scanner thoracique avec injection",
+    "en": "chest CT scan with contrast"
+  },
+  {
+    "exam_id": "EX112",
+    "fr": "Scanner abdominal avec injection",
+    "en": "abdominal CT scan with contrast"
+  },
+  {
+    "exam_id": "EX113",
+    "fr": "Scanner hepatique multiphasique",
+    "en": "multiphase liver CT scan"
+  },
+  {
+    "exam_id": "EX114",
+    "fr": "Scanner pancreatique multiphasique",
+    "en": "multiphase pancreatic CT scan"
+  },
+  {
+    "exam_id": "EX115",
+    "fr": "Uroscanner",
+    "en": "CT urography"
+  },
+  {
+    "exam_id": "EX116",
+    "fr": "Scanner renal sans injection",
+    "en": "non-contrast renal CT scan"
+  },
+  {
+    "exam_id": "EX117",
+    "fr": "Scanner abdomino pelvien",
+    "en": "abdominal and pelvic CT scan"
+  },
+  {
+    "exam_id": "EX118",
+    "fr": "Scanner cerebral avec injection",
+    "en": "brain CT scan with contrast"
+  },
+  {
+    "exam_id": "EX119",
+    "fr": "Angioscanner cerebral",
+    "en": "cerebral CT angiography"
+  },
+  {
+    "exam_id": "EX120",
+    "fr": "Scanner des orbites",
+    "en": "orbital CT scan"
+  },
+  {
+    "exam_id": "EX121",
+    "fr": "Scanner des rochers",
+    "en": "temporal bone CT scan"
+  },
+  {
+    "exam_id": "EX122",
+    "fr": "Scanner des sinus basse dose",
+    "en": "low-dose sinus CT scan"
+  },
+  {
+    "exam_id": "EX123",
+    "fr": "Scanner cervical avec reconstruction",
+    "en": "cervical spine CT scan with reconstruction"
+  },
+  {
+    "exam_id": "EX124",
+    "fr": "Scanner lombaire avec reconstruction",
+    "en": "lumbar spine CT scan with reconstruction"
+  },
+  {
+    "exam_id": "EX125",
+    "fr": "Coroscanner",
+    "en": "coronary CT angiography"
+  },
+  {
+    "exam_id": "EX126",
+    "fr": "Score calcique coronaire",
+    "en": "coronary artery calcium scoring"
+  },
+  {
+    "exam_id": "EX127",
+    "fr": "Angioscanner de l aorte",
+    "en": "CT angiography of the aorta"
+  },
+  {
+    "exam_id": "EX128",
+    "fr": "Angioscanner des membres inferieurs",
+    "en": "lower limb CT angiography"
+  },
+  {
+    "exam_id": "EX129",
+    "fr": "Angioscanner des troncs supra aortiques",
+    "en": "CT angiography of the supra-aortic arteries"
+  },
+  {
+    "exam_id": "EX130",
+    "fr": "Arthroscanner de l epaule",
+    "en": "shoulder CT arthrography"
+  },
+  {
+    "exam_id": "EX131",
+    "fr": "Arthroscanner de la hanche",
+    "en": "hip CT arthrography"
+  },
+  {
+    "exam_id": "EX132",
+    "fr": "Arthroscanner du genou",
+    "en": "knee CT arthrography"
+  },
+  {
+    "exam_id": "EX133",
+    "fr": "Radiographie thoracique de face",
+    "en": "frontal chest X-ray"
+  },
+  {
+    "exam_id": "EX134",
+    "fr": "Radiographie thoracique de profil",
+    "en": "lateral chest X-ray"
+  },
+  {
+    "exam_id": "EX135",
+    "fr": "Radiographie abdomen sans preparation",
+    "en": "plain abdominal X-ray"
+  },
+  {
+    "exam_id": "EX136",
+    "fr": "Radiographie du bassin de face",
+    "en": "frontal pelvic X-ray"
+  },
+  {
+    "exam_id": "EX137",
+    "fr": "Radiographie lombaire de face",
+    "en": "frontal lumbar spine X-ray"
+  },
+  {
+    "exam_id": "EX138",
+    "fr": "Radiographie lombaire de profil",
+    "en": "lateral lumbar spine X-ray"
+  },
+  {
+    "exam_id": "EX139",
+    "fr": "Radiographie lombaire dynamique",
+    "en": "dynamic lumbar spine X-ray"
+  },
+  {
+    "exam_id": "EX140",
+    "fr": "Radiographie cervicale de face",
+    "en": "frontal cervical spine X-ray"
+  },
+  {
+    "exam_id": "EX141",
+    "fr": "Radiographie cervicale de profil",
+    "en": "lateral cervical spine X-ray"
+  },
+  {
+    "exam_id": "EX142",
+    "fr": "Radiographie cervicale dynamique",
+    "en": "dynamic cervical spine X-ray"
+  },
+  {
+    "exam_id": "EX143",
+    "fr": "Radiographie dorsale de face",
+    "en": "frontal thoracic spine X-ray"
+  },
+  {
+    "exam_id": "EX144",
+    "fr": "Radiographie dorsale de profil",
+    "en": "lateral thoracic spine X-ray"
+  },
+  {
+    "exam_id": "EX145",
+    "fr": "Radiographie du genou en charge",
+    "en": "weight-bearing knee X-ray"
+  },
+  {
+    "exam_id": "EX146",
+    "fr": "Radiographie axiale de rotule",
+    "en": "axial patellar X-ray"
+  },
+  {
+    "exam_id": "EX147",
+    "fr": "Radiographie de la hanche de profil",
+    "en": "lateral hip X-ray"
+  },
+  {
+    "exam_id": "EX148",
+    "fr": "Radiographie de l epaule de face",
+    "en": "frontal shoulder X-ray"
+  },
+  {
+    "exam_id": "EX149",
+    "fr": "Radiographie de l epaule en rotation externe",
+    "en": "shoulder X-ray in external rotation"
+  },
+  {
+    "exam_id": "EX150",
+    "fr": "Radiographie du poignet de profil",
+    "en": "lateral wrist X-ray"
+  },
+  {
+    "exam_id": "EX151",
+    "fr": "Radiographie de la main de face",
+    "en": "frontal hand X-ray"
+  },
+  {
+    "exam_id": "EX152",
+    "fr": "Radiographie de la cheville de profil",
+    "en": "lateral ankle X-ray"
+  },
+  {
+    "exam_id": "EX153",
+    "fr": "Radiographie du pied en charge",
+    "en": "weight-bearing foot X-ray"
+  },
+  {
+    "exam_id": "EX154",
+    "fr": "Radiographie du coude de profil",
+    "en": "lateral elbow X-ray"
+  },
+  {
+    "exam_id": "EX155",
+    "fr": "Radiographie des sinus de face",
+    "en": "frontal sinus X-ray"
+  },
+  {
+    "exam_id": "EX156",
+    "fr": "Radiographie des sacro iliaques",
+    "en": "sacroiliac joint X-ray"
+  },
+  {
+    "exam_id": "EX157",
+    "fr": "Radiographie du rachis entier",
+    "en": "whole-spine X-ray"
+  },
+  {
+    "exam_id": "EX158",
+    "fr": "Echographie hepatique",
+    "en": "liver ultrasound"
+  },
+  {
+    "exam_id": "EX159",
+    "fr": "Echographie de la vesicule biliaire",
+    "en": "gallbladder ultrasound"
+  },
+  {
+    "exam_id": "EX160",
+    "fr": "Echographie pancreatique",
+    "en": "pancreatic ultrasound"
+  },
+  {
+    "exam_id": "EX161",
+    "fr": "Echographie renale avec Doppler",
+    "en": "renal ultrasound with Doppler"
+  },
+  {
+    "exam_id": "EX162",
+    "fr": "Echographie vesicale avec residu post mictionnel",
+    "en": "bladder ultrasound with post-void residual measurement"
+  },
+  {
+    "exam_id": "EX163",
+    "fr": "Echographie prostatique endorectale",
+    "en": "transrectal prostate ultrasound"
+  },
+  {
+    "exam_id": "EX164",
+    "fr": "Echographie pelvienne endovaginale",
+    "en": "transvaginal pelvic ultrasound"
+  },
+  {
+    "exam_id": "EX165",
+    "fr": "Echographie pelvienne sus pubienne",
+    "en": "suprapubic pelvic ultrasound"
+  },
+  {
+    "exam_id": "EX166",
+    "fr": "Echographie folliculaire",
+    "en": "follicular ultrasound"
+  },
+  {
+    "exam_id": "EX167",
+    "fr": "Echographie mammaire ciblee",
+    "en": "targeted breast ultrasound"
+  },
+  {
+    "exam_id": "EX168",
+    "fr": "Echographie thyroidienne avec Doppler",
+    "en": "thyroid ultrasound with Doppler"
+  },
+  {
+    "exam_id": "EX169",
+    "fr": "Echographie des glandes salivaires",
+    "en": "salivary gland ultrasound"
+  },
+  {
+    "exam_id": "EX170",
+    "fr": "Echocardiographie transthoracique Doppler",
+    "en": "transthoracic Doppler echocardiography"
+  },
+  {
+    "exam_id": "EX171",
+    "fr": "Echocardiographie transoesophagienne",
+    "en": "transesophageal echocardiography"
+  },
+  {
+    "exam_id": "EX172",
+    "fr": "Echocardiographie de stress",
+    "en": "stress echocardiography"
+  },
+  {
+    "exam_id": "EX173",
+    "fr": "Doppler veineux des membres inferieurs",
+    "en": "lower limb venous Doppler ultrasound"
+  },
+  {
+    "exam_id": "EX174",
+    "fr": "Doppler arteriel des membres inferieurs",
+    "en": "lower limb arterial Doppler ultrasound"
+  },
+  {
+    "exam_id": "EX175",
+    "fr": "Doppler des troncs supra aortiques",
+    "en": "Doppler ultrasound of the supra-aortic arteries"
+  },
+  {
+    "exam_id": "EX176",
+    "fr": "Echographie de la coiffe des rotateurs",
+    "en": "rotator cuff ultrasound"
+  },
+  {
+    "exam_id": "EX177",
+    "fr": "Echographie du tendon rotulien",
+    "en": "patellar tendon ultrasound"
+  },
+  {
+    "exam_id": "EX178",
+    "fr": "Echographie du tendon d Achille",
+    "en": "Achilles tendon ultrasound"
+  },
+  {
+    "exam_id": "EX179",
+    "fr": "Echographie du canal carpien",
+    "en": "carpal tunnel ultrasound"
+  },
+  {
+    "exam_id": "EX180",
+    "fr": "Echographie des tendons de la hanche",
+    "en": "hip tendon ultrasound"
+  }
+]

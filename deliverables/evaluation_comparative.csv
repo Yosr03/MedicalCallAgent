@@ -1,0 +1,23 @@
+﻿component,variant,metric,value,unit
+STT,Groq guided,WER,7.28,%
+STT,Whisper local guided,WER,17.22,%
+STT,Groq guided,Latency,468.98,ms
+STT,Whisper local guided,Latency,1673.78,ms
+TTS,Piper FR,MOS,4.76,/5
+TTS,ElevenLabs FR,MOS,3.68,/5
+TTS,Piper EN,MOS,4.42,/5
+TTS,ElevenLabs EN,MOS,4.68,/5
+WP4,Gazetteer,Top-1,91.43,%
+WP4,Gazetteer + LLM,Top-1,91.43,%
+WP4,Hybrid,LLM call rate,3,%
+WP4,Hybrid,Clarification rate,57,%
+Frustration,Lexical baseline,F1,0,ratio
+Frustration,Neural MLP,Precision,81.47,%
+Frustration,Neural MLP,Recall,73.33,%
+Frustration,Neural MLP,F1 global,0.7719,ratio
+Frustration,Neural MLP FR/EN,F1,0.8718,ratio
+Frustration,Neural MLP,False positive rate,16.67,%
+Pipeline,FR/EN 24 turns,Mean latency,3182.87,ms
+Pipeline,FR/EN 24 turns,Under 5 seconds,91.67,%
+Pipeline,FR/EN 24 turns,STT fallback,41.67,%
+Pipeline,FR/EN 24 turns,Maximum latency,7207.32,ms

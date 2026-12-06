@@ -1,4 +1,3 @@
-
 [
   {
     "id": "FAQ001",
@@ -21,7 +20,7 @@
   {
     "id": "FAQ004",
     "question": "Comment annuler un rendez-vous ?",
-    "answer": "Pour annuler un rendez-vous, vous devez contacter le secrétariat du centre. L'agent vocal peut orienter votre demande vers un humain.",
+    "answer": "Vous pouvez demander l'annulation de votre rendez-vous à notre agent vocal. Il vérifiera les informations nécessaires pour identifier votre rendez-vous et vous demandera de confirmer l'annulation. Si la demande ne peut pas être traitée, elle sera orientée vers le personnel du centre.",
     "category": "rendez_vous"
   },
   {
@@ -51,7 +50,7 @@
   {
     "id": "FAQ009",
     "question": "Peut-on modifier un rendez-vous existant ?",
-    "answer": "Pour modifier un rendez-vous existant, la demande est transmise au secrétariat du centre.",
+    "answer": "Vous pouvez demander la modification de votre rendez-vous à notre agent vocal. Après identification du rendez-vous, il vous proposera les nouveaux créneaux disponibles. La modification nécessite votre confirmation. En cas de difficulté, la demande sera orientée vers le personnel du centre.",
     "category": "rendez_vous"
   },
   {

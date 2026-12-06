@@ -10,7 +10,120 @@ from src.multilingual.arabizi_safety import (
 )
 
 
+
+
+# Controlled Arabic-script Tunisian vocabulary.
+# Unknown words are preserved, never silently removed.
+
+ARABIC_TUNISIAN_TERMS = {
+    "نحب": "nheb",
+    "نبي": "nheb",
+    "نعمل": "naamel",
+    "ناخذ": "nekhou",
+    "ناخو": "nekhou",
+    "موعد": "rdv",
+    "رانديفو": "rdv",
+    "للركبة": "lel rokba",
+    "الركبة": "rokba",
+    "ركبة": "rokba",
+    "اليمين": "limin",
+    "يمين": "limin",
+    "اليسار": "lisar",
+    "يسار": "lisar",
+    "للصدر": "lel sadr",
+    "الصدر": "sadr",
+    "للمخ": "lel mokh",
+    "المخ": "mokh",
+    "للكتف": "lel ktef",
+    "للبطن": "lel batn",
+    "سكانار": "scanner",
+    "سكانير": "scanner",
+    "سكانر": "scanner",
+    "راديو": "radio",
+    "ايكو": "echo",
+    "إيكو": "echo",
+    "غدوة": "ghodwa",
+    "غدا": "ghodwa",
+    "الصباح": "sbe7",
+    "صباح": "sbe7",
+    "العشية": "la3chiya",
+    "اليوم": "lyoum",
+    "وين": "win",
+    "المركز": "el centre",
+    "متاعكم": "mte3kom",
+    "وقتاش": "wa9tech",
+    "تحلو": "te7lou",
+    "تحلوا": "te7lou",
+    "مانحبش": "manhebch",
+    "ما": "ma",
+    "مش": "mouch",
+    "موش": "mouch",
+    "لا": "le",
+    "نعم": "ey",
+    "شكرا": "3aychek",
+    "بالسلامة": "beslema",
+}
+
+
+
+# STEP113_TUNISIAN_VOCABULARY
+ARABIC_TUNISIAN_TERMS.update({
+    "\u0639\u0633\u0644\u0627\u0645\u0629": "aslema",
+    "\u0646\u062d\u0628\u064a\u062a": "nheb",
+    "\u0627\u0644\u0633\u0643\u0627\u0646\u0627\u0631": "scanner",
+    "\u0633\u0643\u0627\u0646\u0627\u0631": "scanner",
+    "\u062a\u0648\u0631\u0627\u0633\u064a\u0643": "thoracique",
+    "\u0635\u062f\u0631": "sadr",
+    "\u0634\u0646\u0648\u0629": "chnowa",
+    "\u0634\u0646\u0648": "chnowa",
+    "\u0634\u0646\u064a\u0629": "chneya",
+    "\u0645\u0648\u062c\u0648\u062f": "mawjoud",
+    "\u0645\u0648\u062c\u0648\u062f\u064a\u0646": "mawjoudin",
+    "\u0646\u062d\u0643\u064a": "nahki",
+    "\u0645\u0639": "maa",
+    "\u0645\u0639\u0627": "maa",
+    "\u0633\u0643\u0631\u062a\u064a\u0631\u0629": "secretaire",
+    "\u0633\u0643\u0631\u064a\u062a\u064a\u0631": "secretaire",
+    "\u0646\u0628\u062f\u0644": "nbadel",
+    "\u0646\u0628\u062f\u0651\u0644": "nbadel",
+    "\u0646\u0644\u063a\u064a": "nalghi",
+    "\u0646\u0641\u0633\u062e": "nfassakh",
+    "\u0645\u062a\u0627\u0639\u064a": "mte3i",
+    "\u0641\u0645\u0627": "fama",
+    "\u0627\u0644\u0645\u0648\u0639\u062f": "rdv",
+    "\u0627\u0644\u0631\u0627\u0646\u062f\u064a\u0641\u0648": "rdv",
+    "\u0627\u0644\u064a\u062f": "yed",
+    "\u0644\u0644\u064a\u062f": "lel yed",
+    "\u064a\u062f": "yed",
+    "\u0627\u064a": "ey",
+    "\u0625\u064a": "ey",
+})
+
+
+def normalize_arabic_tunisian(text):
+
+    if not isinstance(text, str):
+        return text
+
+    text = unicodedata.normalize("NFKC", text).replace("\u061f", "?").replace("\u060c", ",")
+
+    text = "".join(
+        c for c in text
+        if not unicodedata.combining(c)
+        and c != "\u0640"
+    )
+
+    return re.sub(
+        r"[\u0621-\u064a]+",
+        lambda m: ARABIC_TUNISIAN_TERMS.get(
+            m.group(0), m.group(0)
+        ),
+        text
+    )
+
+
 def normalize(text):
+    text = normalize_arabic_tunisian(text)
 
     text = unicodedata.normalize(
         "NFKD", text.casefold()
@@ -59,6 +172,8 @@ ANATOMY = {
     "ras": "head",
     "cerveau": "brain",
     "sadr": "chest",
+    "thoracique": "chest",
+    "yed": "hand",
     "thorax": "chest",
     "batn": "abdomen",
     "ventre": "abdomen",
@@ -118,7 +233,7 @@ EXAM_PATTERN = (
 
     rf"(?P<modality>{MODALITY_PATTERN})"
 
-    rf"(?:\s+(?:lel|lil|fil|fi|pour)\s+"
+    rf"(?:\s+(?:(?:lel|lil|fil|fi|pour)\s+)?"
 
     rf"(?P<anatomy>{ANATOMY_PATTERN}))?"
 
@@ -143,7 +258,7 @@ HUMAN_PATTERNS = [
 CANCEL_PATTERNS = [
 
     rf"{WANT}\s+"
-    rf"(?:nfassakh|nfassa5|nannuli|nannuler)"
+    rf"(?:nfassakh|nfassa5|nannuli|nannuler|nalghi)"
     rf"\s+(?:el\s+)?{RDV}(?:\s+mte3i)?",
 
 ]
@@ -164,6 +279,16 @@ RESCHEDULE_PATTERNS = [
 
 
 FAQ_PATTERNS = [
+    (
+        r"(?:chnowa|chneya|chniya)\s+(?:les|el)\s+horaires"
+        r"(?:\s+mte3kom)?",
+        "What are your opening hours?"
+    ),
+    (
+        r"(?:te5dmou|tekhdmou|te7lou)\s+(?:nhar\s+)?dimanche",
+        "Are you open on Sundays?"
+    ),
+
     ('wa9tech\\ te7lou', 'What are your opening hours?'),
     ('wa9tech\\ t7ellou', 'What are your opening hours?'),
     ('wakteh\\ tehlou', 'What are your opening hours?'),
@@ -561,6 +686,8 @@ def normalize_composed(self, text):
     if not isinstance(text, str) or not text.strip():
 
         return self._normalize_single(text)
+
+    text = normalize_arabic_tunisian(text)
 
     # Verifier la demande complete avant segmentation.
 

@@ -1,19 +1,40 @@
 import MedicalCalendar from '../components/MedicalCalendar'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import {
   ScanHeart, LayoutDashboard, CalendarDays,
   ClipboardList, Clock, RefreshCw,
-  ArrowLeft, ChartNoAxesColumn, CalendarCheck
+  ChartNoAxesColumn, CalendarCheck
 } from 'lucide-react'
 
 async function getData(path) {
   const response = await fetch(`/api/agenda/${path}`)
+  if (response.status === 401) {
+    window.location.replace('/connexion')
+    throw new Error('Session expired')
+  }
   if (!response.ok) throw new Error('Agenda indisponible')
   return response.json()
 }
 
 export default function SecretariatPage() {
+  const navigate = useNavigate()
+
+  async function logout() {
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin'
+      })
+
+      if (!response.ok) throw new Error('Logout failed')
+
+      navigate('/connexion', { replace: true })
+    } catch {
+      setError('Impossible de terminer la session.')
+    }
+  }
+
   const [stats, setStats] = useState(null)
   const [rows, setRows] = useState([])
   const [view, setView] = useState('appointments')
@@ -22,6 +43,9 @@ export default function SecretariatPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
   const [refresh, setRefresh] = useState(0)
+  const [page, setPage] = useState(1)
+  const [selectedMonth, setSelectedMonth] = useState(() => new Date())
+  const pageSize = 10
 
   useEffect(() => {
     let cancelled = false
@@ -30,19 +54,21 @@ export default function SecretariatPage() {
       try {
         const params = new URLSearchParams()
         if (day) params.set('day', day)
-        if (view === 'slots') {
-          params.set('future_only', 'true')
-        }
 
-        const [statistics, records] = await Promise.all([
-          getData('statistics'),
-          getData(`${view}?${params}`)
+
+        const [statistics, records] = await Promise.allSettled([
+          getData(`statistics?year=${selectedMonth.getFullYear()}&month=${selectedMonth.getMonth() + 1}`),
+          getData(`appointments?${params}`)
         ])
 
         if (!cancelled) {
-          setStats(statistics)
-          setRows(records)
-          setError('')
+          setStats(statistics.status === 'fulfilled' ? statistics.value : null)
+          setRows(records.status === 'fulfilled' ? records.value : [])
+          setError(
+            statistics.status === 'rejected' || records.status === 'rejected'
+              ? "Certaines donn\u00e9es sont indisponibles."
+              : ''
+          )
         }
       } catch {
         if (!cancelled) {
@@ -60,20 +86,36 @@ export default function SecretariatPage() {
       cancelled = true
       clearInterval(timer)
     }
-  }, [view, day, refresh])
+  }, [day, refresh, selectedMonth])
 
   const cards = [
-    ['Créneaux disponibles', stats?.available_slots, CalendarCheck],
-    ['Rendez-vous enregistrés', stats?.total_appointments, ClipboardList],
+    ['Créneaux disponibles ce mois', stats?.available_slots, CalendarCheck],
+    ['Rendez-vous du mois', stats?.total_appointments, ClipboardList],
     ["Rendez-vous aujourd’hui", stats?.today_appointments, Clock],
-    ['Occupation future', stats ? `${stats.occupancy_rate}%` : null, ChartNoAxesColumn]
+    ['Occupation future du mois', stats ? `${stats.occupancy_rate}%` : null, ChartNoAxesColumn]
   ]
 
   const exams = [...new Set(rows.map(row => row.exam_name))].sort()
-  const filtered = rows.filter(row => !exam || row.exam_name === exam)
+  const monthKey = `${selectedMonth.getFullYear()}-${String(selectedMonth.getMonth() + 1).padStart(2, '0')}`
+  const filtered = rows.filter(row =>
+    row.status === 'confirmed' &&
+    (day || row.start_time.startsWith(monthKey)) &&
+    (!exam || row.exam_name === exam)
+  )
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
+  const currentPage = Math.min(page, totalPages)
+  const visibleRows = filtered.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
+
+  useEffect(() => {
+    setPage(1)
+  }, [day, exam, selectedMonth])
 
   function changeView(value) {
-    setView(value)
+    setView('appointments')
     setExam('')
     setLoading(true)
   }
@@ -89,9 +131,12 @@ export default function SecretariatPage() {
           </div>
         </div>
 
-        <Link to="/" className="flex items-center gap-2 text-sm text-teal-700">
-          <ArrowLeft size={18} /> Retour au site
-        </Link>
+        <button
+          onClick={logout}
+          className="rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-50"
+        >
+          Se déconnecter
+        </button>
       </header>
 
       <div className="flex min-h-screen flex-col min-[760px]:flex-row">
@@ -160,17 +205,22 @@ export default function SecretariatPage() {
 
           <MedicalCalendar
             selectedDay={day}
+            onMonthChange={value => {
+              setSelectedMonth(value)
+              setDay('')
+              setExam('')
+            }}
             onSelect={value => {
               setDay(value)
               setExam('')
-              setView('slots')
+              setView('appointments')
             }}
           />
 
           <section className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-xl font-bold">
-                {view === 'appointments' ? 'Rendez-vous' : 'Créneaux futurs'}
+                Rendez-vous confirmés
               </h3>
 
               <div className="flex flex-wrap gap-3">
@@ -210,17 +260,27 @@ export default function SecretariatPage() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-500">
                   <tr>
-                    {['Référence', 'Examen', 'Date', 'Horaire', 'Statut'].map(label => (
+                    {(view === 'appointments' ? ['Reference', 'Patient', 'Âge', 'Examen', 'Date', 'Horaire', 'Statut'] : ['Référence', 'Examen', 'Date', 'Horaire', 'Statut']).map(label => (
                       <th key={label} className="p-4">{label}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {!error && !loading && filtered.map(row => (
+                  {!loading && visibleRows.map(row => (
                     <tr key={row.appointment_id ?? row.slot_id} className="border-b border-slate-100">
                       <td className="p-4 font-medium">
                         #{row.appointment_id ?? row.slot_id}
                       </td>
+                      {view === 'appointments' && (
+                        <>
+                          <td className="p-4">
+                            {row.patient_name ?? 'Non renseigné'}
+                          </td>
+                          <td className="p-4">
+                            {row.patient_age != null ? `${row.patient_age} ans` : '-'}
+                          </td>
+                        </>
+                      )}
                       <td className="p-4">{row.exam_name}</td>
                       <td className="p-4">{row.start_time.slice(0, 10)}</td>
                       <td className="p-4">
@@ -243,6 +303,40 @@ export default function SecretariatPage() {
                   ))}
                 </tbody>
               </table>
+
+              {!loading && filtered.length > 0 && (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+                  <p className="text-sm text-slate-500">
+                    {(currentPage - 1) * pageSize + 1}
+                    {' - '}
+                    {Math.min(currentPage * pageSize, filtered.length)}
+                    {' sur '}{filtered.length} rendez-vous
+                  </p>
+
+                  <div className="flex items-center gap-3">
+                    <button
+                      disabled={currentPage <= 1}
+                      onClick={() => setPage(currentPage - 1)}
+                      className="rounded-lg border px-4 py-2 text-sm disabled:opacity-40"
+                    >
+                      Précédent
+                    </button>
+
+                    <span className="text-sm font-semibold">
+                      {currentPage} / {totalPages}
+                    </span>
+
+                    <button
+                      disabled={currentPage >= totalPages}
+                      onClick={() => setPage(currentPage + 1)}
+                      className="rounded-lg bg-teal-700 px-4 py-2 text-sm text-white disabled:opacity-40"
+                    >
+                      Suivant
+                    </button>
+                  </div>
+                </div>
+              )}
+
 
               {loading && <p className="p-8 text-center text-slate-500">Chargement...</p>}
 

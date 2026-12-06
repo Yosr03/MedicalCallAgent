@@ -1,4 +1,4 @@
-﻿import re
+import re
 import unicodedata
 
 from src.rag.faq_retriever import FAQRetriever
@@ -77,6 +77,16 @@ FAQ_QUERIES = {
     "FAQ006": [
         "What examinations do you offer?",
         "What exams do you offer?",
+        "Which exams do you offer?",
+        "Which examinations do you offer?",
+        "What types of exams do you offer?",
+        "What kind of exams do you offer?",
+        "What kinds of examinations do you offer?",
+        "Which imaging services do you provide?",
+        "What imaging services do you offer?",
+        "What scans do you offer?",
+        "What examinations are available at your centre?",
+        "What examinations are available at your center?",
         "What types of examinations do you offer?",
         "What imaging examinations are offered?",
         "Quels types d'examens proposez-vous ?",
@@ -272,4 +282,3 @@ class MultilingualFAQRetriever:
                 for doc in candidates
             ],
         )
-

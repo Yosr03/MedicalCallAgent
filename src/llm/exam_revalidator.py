@@ -104,7 +104,12 @@ def revalidate_exam(patient_text_fr, llm_data, translate_en_to_fr=None):
         "droit": "right",
         "droite": "right",
         "left": "left",
-        "gauche": "left"
+        "gauche": "left",
+        "bilateral": "bilateral",
+        "bilaterale": "bilateral",
+        "bilat\u00e9ral": "bilateral",
+        "bilat\u00e9rale": "bilateral",
+        "both sides": "bilateral"
     }
 
     if proposed_side is not None:

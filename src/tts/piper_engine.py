@@ -1,28 +1,54 @@
-
 import time
 import wave
 from pathlib import Path
+from threading import RLock
 
 from piper import PiperVoice
 
 import sounddevice as sd
 import soundfile as sf
 
+
 class PiperEngine:
+
+    MODELS = {
+        "fr": "fr_FR-siwis-medium.onnx",
+        "en": "en_US-lessac-medium.onnx"
+    }
+
     def __init__(self):
-        model_path = Path(
-            "models/tts/fr_FR-siwis-medium.onnx"
-        )
+        self.voices = {}
+        self.lock = RLock()
+        self.voice = self.get_voice("fr")
 
-        print("Chargement du modèle Piper TTS...")
-        start = time.perf_counter()
+    def get_voice(self, language):
 
-        self.voice = PiperVoice.load(str(model_path))
+        if language not in self.MODELS:
+            raise ValueError("Unsupported TTS language")
 
-        elapsed = time.perf_counter() - start
-        print(f"Modèle TTS chargé en {elapsed:.2f} secondes.")
+        with self.lock:
 
-    def synthesize(self, text, output_path):
+            if language not in self.voices:
+
+                path = Path("models/tts") / self.MODELS[language]
+
+                start = time.perf_counter()
+
+                self.voices[language] = PiperVoice.load(
+                    str(path)
+                )
+
+                print(
+                    "[TTS MODEL]",
+                    language,
+                    round(time.perf_counter() - start, 3),
+                    "seconds"
+                )
+
+            return self.voices[language]
+
+    def synthesize(self, text, output_path, language="fr"):
+
         output_path = Path(output_path)
         output_path.parent.mkdir(
             parents=True,
@@ -31,26 +57,31 @@ class PiperEngine:
 
         start = time.perf_counter()
 
-        with wave.open(str(output_path), "wb") as wav_file:
-            self.voice.synthesize_wav(text, wav_file)
+        with self.lock:
 
-        elapsed = time.perf_counter() - start
+            voice = self.get_voice(language)
+
+            with wave.open(str(output_path), "wb") as wav_file:
+                voice.synthesize_wav(text, wav_file)
 
         return {
             "audio_path": str(output_path),
-            "synthesis_seconds": round(elapsed, 3),
+            "language": language,
+            "synthesis_seconds": round(
+                time.perf_counter() - start, 3
+            )
         }
 
+    def speak(self, text, output_path, language="fr"):
 
-    def speak(self, text, output_path):
-        result = self.synthesize(text, output_path)
+        result = self.synthesize(
+            text, output_path, language
+        )
 
         audio, sample_rate = sf.read(
             result["audio_path"],
             dtype="float32"
         )
-
-        print("Agent :", text)
 
         sd.play(audio, sample_rate)
         sd.wait()

@@ -11,7 +11,7 @@ import {
 } from '../services/callApi'
 
 import {
-  createRecorder, playResponse
+  createRecorder, playResponse, stopResponse
 } from '../services/audioRecorder'
 
 import { createSpeechDetector } from '../services/speechDetector'
@@ -19,9 +19,27 @@ import { createSpeechDetector } from '../services/speechDetector'
 export default function CallPage() {
   const [status, setStatus] = useState('idle')
   const [seconds, setSeconds] = useState(0)
-  const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [booked, setBooked] = useState(false)
+
+  const ringtoneRef = useRef(null)
+
+  function startRingtone() {
+    stopRingtone()
+    const audio = new Audio('/ringback.wav')
+    audio.loop = true
+    audio.volume = 0.35
+    ringtoneRef.current = audio
+    audio.play().catch(() => {})
+  }
+
+  function stopRingtone() {
+    if (ringtoneRef.current) {
+      ringtoneRef.current.pause()
+      ringtoneRef.current.currentTime = 0
+      ringtoneRef.current = null
+    }
+  }
 
   const callRef = useRef(null)
   const recorderRef = useRef(null)
@@ -29,6 +47,7 @@ export default function CallPage() {
   const startedAt = useRef(null)
   const mounted = useRef(true)
   const busy = useRef(false)
+  const cancelled = useRef(false)
 
   const active = !['idle', 'ended'].includes(status)
 
@@ -45,6 +64,9 @@ export default function CallPage() {
 
     return () => {
       mounted.current = false
+      cancelled.current = true
+      stopResponse()
+      stopRingtone()
       clearInterval(timer)
       detectorRef.current?.close().catch(() => {})
       recorderRef.current?.close()
@@ -56,13 +78,14 @@ export default function CallPage() {
   }, [])
 
   async function handleResponse(result) {
-    if (!mounted.current) return
+    if (!mounted.current || cancelled.current) return
 
-    setMessage(result.response || '')
     setStatus('speaking')
 
     try {
       await playResponse(result.audio_base64)
+
+      if (!mounted.current || cancelled.current) return
 
       if (!result.audio_base64) {
         setError('La réponse audio est indisponible.')
@@ -71,14 +94,34 @@ export default function CallPage() {
       setError('Impossible de lire la réponse audio.')
     }
 
-    if (!mounted.current) return
+    if (!mounted.current || cancelled.current) return
 
     if (result.booking_completed) {
       setBooked(true)
-      setStatus('completed')
+    }
+
+    if (result.status === 'call_ended') {
+      await detectorRef.current?.close().catch(() => {})
+      detectorRef.current = null
+      recorderRef.current?.close()
+      recorderRef.current = null
+
+      if (callRef.current) {
+        await endCall(callRef.current)
+        callRef.current = null
+      }
+
+      startedAt.current = null
+      setStatus('ended')
+    } else if (
+      result.status === 'appointment_booked'
+    ) {
+      setBooked(true)
+      await startAutomaticListening()
     } else if (
       result.status === 'human_handoff_requested'
       || result.status === 'emergency_handoff'
+      || result.status === 'human_handoff'
     ) {
       setStatus('handoff')
     } else {
@@ -87,7 +130,7 @@ export default function CallPage() {
   }
 
   async function startAutomaticListening() {
-    if (!mounted.current || !callRef.current) return
+    if (!mounted.current || cancelled.current || !callRef.current) return
 
     try {
       recorderRef.current.start()
@@ -102,18 +145,19 @@ export default function CallPage() {
 
   async function connect() {
     if (busy.current) return
+    cancelled.current = false
 
     busy.current = true
     setError('')
-    setMessage('')
     setBooked(false)
     setSeconds(0)
     setStatus('connecting')
+    startRingtone()
 
     try {
       const recorder = await createRecorder()
 
-      if (!mounted.current) {
+      if (!mounted.current || cancelled.current) {
         recorder.close()
         return
       }
@@ -127,8 +171,9 @@ export default function CallPage() {
       )
 
       const result = await startCall('fr')
+      stopRingtone()
 
-      if (!mounted.current) {
+      if (!mounted.current || cancelled.current) {
         await endCall(result.call_id)
         return
       }
@@ -139,6 +184,8 @@ export default function CallPage() {
       await handleResponse(result)
 
     } catch {
+      if (cancelled.current) return
+      stopRingtone()
       await detectorRef.current?.close().catch(() => {})
       detectorRef.current = null
       recorderRef.current?.close()
@@ -150,6 +197,17 @@ export default function CallPage() {
 
       setStatus('idle')
     } finally {
+      if (cancelled.current && callRef.current) {
+        try {
+          await endCall(callRef.current)
+          callRef.current = null
+        } catch {
+          if (mounted.current) {
+            setError('Fermeture serveur non confirmee.')
+            setStatus('failed')
+          }
+        }
+      }
       busy.current = false
     }
   }
@@ -167,7 +225,7 @@ export default function CallPage() {
   }
 
   async function submitRecording(automatic = false) {
-    if (busy.current || !callRef.current) return
+    if (busy.current || cancelled.current || !callRef.current) return
     if (!automatic && status !== 'recording') return
 
     detectorRef.current?.stop()
@@ -177,43 +235,73 @@ export default function CallPage() {
 
     try {
       const wav = await recorderRef.current.stop()
+      if (cancelled.current) return
+
       const result = await sendAudio(callRef.current, wav)
+      if (cancelled.current) return
 
       await handleResponse(result)
 
     } catch {
+      if (cancelled.current) return
       setError(
         'Le traitement a échoué. Terminez cet appel et réessayez.'
       )
       setStatus('failed')
     } finally {
+      if (cancelled.current && callRef.current) {
+        try {
+          await endCall(callRef.current)
+          callRef.current = null
+        } catch {
+          if (mounted.current) {
+            setError('Fermeture serveur non confirmee.')
+            setStatus('failed')
+          }
+        }
+      }
       busy.current = false
     }
   }
 
   async function hangUp() {
-    if (busy.current) return
+    if (cancelled.current && busy.current) return
 
+    cancelled.current = true
+    stopResponse()
+
+    const wasBusy = busy.current
     busy.current = true
+
+    stopRingtone()
+    startedAt.current = null
+
     setError('')
+    setStatus('ended')
+
+    const detector = detectorRef.current
+    const recorder = recorderRef.current
+
+    detectorRef.current = null
+    recorderRef.current = null
 
     try {
-      await detectorRef.current?.close()
-      detectorRef.current = null
+      detector?.stop()
+      recorder?.close()
+      detector?.close().catch(() => {})
+    } catch {
+      // Local cleanup must not block session closure.
+    }
 
-      recorderRef.current?.close()
-      recorderRef.current = null
+    if (wasBusy) return
 
+    try {
       if (callRef.current) {
         await endCall(callRef.current)
         callRef.current = null
       }
-
-      startedAt.current = null
-      setStatus('ended')
-
     } catch {
-      setError('Impossible de fermer la session. Réessayez.')
+      setError('Fermeture serveur non confirmee. Reessayez.')
       setStatus('failed')
     } finally {
       busy.current = false
@@ -222,7 +310,7 @@ export default function CallPage() {
 
   const labels = {
     idle: 'Accueil téléphonique',
-    connecting: 'Connexion en cours...',
+    connecting: 'Appel en cours...',
     ready: 'À votre écoute',
     recording: 'Nous vous écoutons...',
     processing: 'Traitement de votre demande...',
@@ -301,12 +389,6 @@ export default function CallPage() {
             ))}
           </div>
 
-          {message && (
-            <div aria-live="polite" className="mb-7 rounded-xl bg-slate-50 p-5 leading-relaxed text-slate-700">
-              {message}
-            </div>
-          )}
-
           {error && (
             <div role="alert" className="mb-5 flex items-center gap-3 rounded-xl bg-red-50 p-4 text-left text-red-700">
               <AlertCircle size={22} className="shrink-0" />
@@ -323,10 +405,7 @@ export default function CallPage() {
 
           {!active ? (
             <>
-              <p className="mb-5 text-sm text-slate-500">
-                Environnement de démonstration.
-                Utilisez uniquement des données de test.
-              </p>
+
 
               <button
                 onClick={connect}
@@ -362,7 +441,6 @@ export default function CallPage() {
                 <button
                   aria-label="Raccrocher"
                   onClick={hangUp}
-                  disabled={locked}
                   className="rounded-full bg-red-500 p-6 text-white hover:bg-red-600 disabled:opacity-30"
                 >
                   <PhoneOff size={28} />

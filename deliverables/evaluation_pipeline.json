@@ -1,0 +1,11 @@
+{
+  "source": "reports/step112_5_9_20261206_012708/audio_benchmark.json",
+  "classified_turns": 24,
+  "expected_turns": 24,
+  "clarification_count": 0,
+  "escalation_count": 3,
+  "clarification_rate_pct": 0.0,
+  "escalation_rate_pct": 12.5,
+  "definition": "Explicit clarification or audio retry; human handoff for escalation",
+  "complete": true
+}

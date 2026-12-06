@@ -38,3 +38,7 @@ fastapi==0.165.0
 uvicorn==0.54.0
 python-multipart==0.0.34
 websockets==17.4
+
+# Authentication
+pwdlib[argon2]==0.4.2
+groq==1.7.0

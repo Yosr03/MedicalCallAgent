@@ -1,0 +1,26 @@
+{
+  "audio": {
+    "path": "reports/step112_5_9_20261206_012708/audio_benchmark.json",
+    "exists": true
+  },
+  "wp4": {
+    "path": "data/exams/rapport_wp4_realiste_100.json",
+    "exists": true
+  },
+  "stt": {
+    "path": "reports/step112_5_10_3_20261206_201346/normalized_wer.json",
+    "exists": true
+  },
+  "frustration": {
+    "path": "reports/final_frustration_20261204_125416",
+    "exists": true
+  },
+  "tts": {
+    "path": "reports/mos_tts_fr_en",
+    "exists": true
+  },
+  "multiturn": {
+    "path": "reports/step112_5_12_4_20261206_223228",
+    "exists": true
+  }
+}

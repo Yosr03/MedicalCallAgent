@@ -50,7 +50,22 @@ def normalize(text):
 
 
 def interpret_confirmation(text):
+    if not isinstance(text, str) or "?" in text:
+        return {
+            "decision": "unclear",
+            "confidence_type": "none"
+        }
+
     normalized = normalize(text)
+
+    words = normalized.split()
+
+    if (
+        len(words) > 1
+        and len(set(words)) == 1
+        and words[0] in {"oui", "non", "yes", "no", "ey", "le"}
+    ):
+        normalized = words[0]
 
     if normalized in CONFIRMATIONS:
         return {

@@ -128,14 +128,51 @@ export async function createRecorder() {
   }
 }
 
+let activePlayback = null
+
+export function stopResponse() {
+  activePlayback?.cancel()
+}
+
 export async function playResponse(base64) {
   if (!base64) return
+
+  stopResponse()
 
   const audio = new Audio(`data:audio/wav;base64,${base64}`)
 
   await new Promise((resolve, reject) => {
-    audio.onended = resolve
-    audio.onerror = reject
-    audio.play().catch(reject)
+    let finished = false
+
+    function finish(error = null) {
+      if (finished) return
+      finished = true
+
+      audio.onended = null
+      audio.onerror = null
+
+      if (activePlayback?.audio === audio) {
+        activePlayback = null
+      }
+
+      if (error) reject(error)
+      else resolve()
+    }
+
+    activePlayback = {
+      audio,
+      cancel() {
+        audio.pause()
+        finish()
+      }
+    }
+
+    audio.onended = () => finish()
+
+    audio.onerror = () => {
+      finish(new Error('Audio playback failed'))
+    }
+
+    audio.play().catch(error => finish(error))
   })
 }

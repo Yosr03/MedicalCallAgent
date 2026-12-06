@@ -1,39 +1,75 @@
-
-from datetime import datetime
-
-from src.appointment.database import get_connection
-
-
-def get_available_slots(exam_id, limit=5):
-    """
-    Recherche les prochains créneaux disponibles
-    pour un examen donné.
-    """
-
-    now = datetime.now().isoformat(timespec="minutes")
-
-    with get_connection() as connection:
-        rows = connection.execute(
-            """
-            SELECT slot_id, exam_id, start_time, end_time
-            FROM slots
-            WHERE exam_id = ?
-              AND status = 'available'
-              AND start_time > ?
-            ORDER BY start_time ASC
-            LIMIT ?
-            """,
-            (exam_id, now, limit),
-        ).fetchall()
-
-    return [
-        {
-            "slot_id": row[0],
-            "exam_id": row[1],
-            "start_time": row[2],
-            "end_time": row[3],
-        }
-        for row in rows
+
+
+from datetime import datetime
+
+
+
+from src.appointment.database import get_connection
+
+
+
+
+
+def get_available_slots(exam_id, limit=5):
+
+    """
+
+    Recherche les prochains créneaux disponibles
+
+    pour un examen donné.
+
+    """
+
+
+
+    now = datetime.now().isoformat(timespec="minutes")
+
+
+
+    with get_connection() as connection:
+
+        rows = connection.execute(
+
+            """
+
+            SELECT slot_id, exam_id, start_time, end_time
+
+            FROM effective_slots
+
+            WHERE exam_id = ?
+
+              AND status = 'available'
+
+              AND start_time > ?
+
+            ORDER BY start_time ASC
+
+            LIMIT ?
+
+            """,
+
+            (exam_id, now, limit),
+
+        ).fetchall()
+
+
+
+    return [
+
+        {
+
+            "slot_id": row[0],
+
+            "exam_id": row[1],
+
+            "start_time": row[2],
+
+            "end_time": row[3],
+
+        }
+
+        for row in rows
+
     ]
 
 
@@ -166,12 +202,12 @@ def search_dynamic_availability(
 
     query = (
         "SELECT slot_id, exam_id, start_time, end_time "
-        "FROM slots WHERE " + where
+        "FROM effective_slots WHERE " + where
         + " ORDER BY datetime(start_time), slot_id LIMIT ?"
     )
 
     count_query = (
-        "SELECT COUNT(*) FROM slots WHERE " + where
+        "SELECT COUNT(*) FROM effective_slots WHERE " + where
     )
 
     try:

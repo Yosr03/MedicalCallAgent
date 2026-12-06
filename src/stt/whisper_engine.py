@@ -6,14 +6,17 @@ from faster_whisper import WhisperModel
 
 class WhisperEngine:
 
-    def __init__(self, model_size="tiny"):
+    def __init__(self, model_size="base"):
 
         start = time.perf_counter()
 
         self.model = WhisperModel(
             model_size,
             device="cpu",
-            compute_type="int8"
+            compute_type="int8",
+            cpu_threads=4,
+            num_workers=1,
+            local_files_only=True
         )
 
         print(
@@ -25,21 +28,13 @@ class WhisperEngine:
 
         start = time.perf_counter()
 
-        prompt = None
-
-        if language == "fr":
-            prompt = (
-                "Centre d'imagerie medicale. "
-                "IRM, scanner, radiographie, "
-                "echographie, mammographie."
-            )
-
         segments, info = self.model.transcribe(
             str(audio_path),
             language=language,
-            beam_size=5,
-            vad_filter=False,
-            initial_prompt=prompt,
+            beam_size=1,
+            vad_filter=True,
+            initial_prompt=None,
+            temperature=0.0,
             condition_on_previous_text=False
         )
 

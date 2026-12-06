@@ -111,6 +111,105 @@ def select_multilingual_slot(text, available_slots):
         },
     }
 
+
+    # Accept polite and natural formulations.
+    normalized = re.sub(
+        r"[, ]*s[' ]il vous plait[.!?]*$",
+        "",
+        normalized
+    ).strip()
+
+    normalized = re.sub(
+        r"^(je choisis|je prends|je voudrais|je prefere) ",
+        "",
+        normalized
+    )
+
+    choices[0].update({
+        "un", "le premier creneau", "la premiere proposition",
+        "creneau 1", "le creneau 1", "numero 1", "option numero un", "option numero 1", "option un", "numero un"
+    })
+
+    choices[1].update({
+        "deux", "le deuxieme creneau", "le second",
+        "le second creneau", "la deuxieme proposition",
+        "creneau 2", "le creneau 2", "numero 2", "option numero deux", "option numero 2", "option deux", "numero deux"
+    })
+
+    choices[2].update({
+        "trois", "le troisieme creneau",
+        "la troisieme proposition",
+        "creneau 3", "le creneau 3", "numero 3", "option numero trois", "option numero 3", "option trois", "numero trois"
+    })
+
+    # Match an explicitly requested time.
+    # Never select a time shared by multiple proposed slots.
+    from datetime import datetime
+
+    numbers = [
+        "zero", "une", "deux", "trois", "quatre",
+        "cinq", "six", "sept", "huit", "neuf",
+        "dix", "onze", "douze", "treize", "quatorze",
+        "quinze", "seize", "dix sept", "dix huit",
+        "dix neuf", "vingt", "vingt et une",
+        "vingt deux", "vingt trois"
+    ]
+
+    matches = []
+
+    for slot in available_slots:
+        try:
+            dt = datetime.fromisoformat(slot["start_time"])
+        except (ValueError, KeyError, TypeError):
+            continue
+
+        h, m = dt.hour, dt.minute
+
+        times = {
+            f"{h:02d}:{m:02d}",
+            f"{h}:{m:02d}",
+            f"{h}h{m:02d}",
+            f"{h} heures {m:02d}",
+            f"{h} heures {m}",
+        }
+
+        hour_word = numbers[h]
+        hour_unit = "heure" if h == 1 else "heures"
+
+        if m == 0:
+            times.update({
+                f"{h}h",
+                f"{h} {hour_unit}",
+                f"{hour_word} {hour_unit}"
+            })
+
+        if m == 30:
+            times.update({
+                f"{hour_word} {hour_unit} trente",
+                f"{hour_word} {hour_unit} et demie"
+            })
+
+        if m == 15:
+            times.add(f"{hour_word} {hour_unit} quinze")
+
+        if m == 45:
+            times.add(f"{hour_word} {hour_unit} quarante cinq")
+
+        aliases = {
+            prefix + value
+            for value in times
+            for prefix in (
+                "", "a ", "celui de ", "celui d' ",
+                "le creneau de ", "le rendez-vous de "
+            )
+        }
+
+        if normalized in aliases:
+            matches.append(slot)
+
+    if matches:
+        return matches[0].copy() if len(matches) == 1 else None
+
     for index, aliases in choices.items():
         if normalized in aliases:
             if index < len(available_slots):

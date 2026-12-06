@@ -22,6 +22,83 @@ from src.orchestration.confirmation_interruptions import (
 
 
 
+
+# STEP112_5_12_3_CONTEXTUAL_EXAM_CONFIRMATION
+def contextual_exam_confirmation(text):
+    import re
+    import unicodedata
+
+    if not isinstance(text, str) or not text.strip():
+        return None
+
+    if any(mark in text for mark in ('?', '"', '\u201c', '\u201d')):
+        return None
+
+    value = unicodedata.normalize("NFKD", text.casefold())
+
+    value = "".join(
+        c for c in value
+        if not unicodedata.combining(c)
+    )
+
+    value = re.sub(r"[^\w\s]", " ", value)
+    value = " ".join(value.split())
+
+    positive = {
+        "oui c est bien cet examen",
+        "oui c est le bon examen",
+        "oui je confirme cet examen",
+        "je confirme cet examen",
+        "je confirme l examen",
+        "oui c est correct",
+        "oui c est exact",
+        "oui tout a fait",
+        "yes that s correct",
+        "yes that is correct",
+        "yes that s the right exam",
+        "yes that is the right exam",
+        "yes i confirm this examination",
+        "i confirm this examination",
+        "i confirm this exam",
+        "yes that s the examination i need"
+    }
+
+    negative = {
+        "non ce n est pas le bon examen",
+        "non ce n est pas cet examen",
+        "ce n est pas le bon examen",
+        "je ne confirme pas cet examen",
+        "non c est incorrect",
+        "non ce n est pas correct",
+        "no that s not the right exam",
+        "no that is not the right exam",
+        "that is not the right examination",
+        "i do not confirm this examination",
+        "i don t confirm this exam",
+        "no that s incorrect"
+    }
+
+    ambiguous_appointment = {
+        "je confirme mon rendez vous",
+        "oui je confirme mon rendez vous",
+        "je confirme le rendez vous",
+        "i confirm my appointment",
+        "yes i confirm my appointment",
+        "i confirm the appointment"
+    }
+
+    if value in positive:
+        return "confirmed"
+
+    if value in negative:
+        return "rejected"
+
+    if value in ambiguous_appointment:
+        return "clarify_exam"
+
+    return None
+
+
 class ExamConversationRouterV3(ExamConversationRouterV2):
 
 
@@ -699,6 +776,44 @@ class ExamConversationRouterV3(ExamConversationRouterV2):
             interpret_confirmation
         )
 
+
+        # Interpret only complete, controlled answers
+        # while an examination is awaiting confirmation.
+        if (
+            state.stage == "waiting_confirmation"
+            and state.exam
+            and self.clarifier.pending_request is None
+        ):
+            decision = contextual_exam_confirmation(text)
+
+            if decision is not None:
+                # Keep the original utterance for ML safety.
+                prediction = (
+                    self.router.intent_router.classifier.predict(text)
+                )
+
+                if (
+                    prediction.get("status") == "emergency_handoff"
+                    or "emergency" in prediction.get("intents", [])
+                ):
+                    return self._handoff("emergency")
+
+                if "human_transfer" in prediction.get("intents", []):
+                    return self._handoff("human_request")
+
+                if decision == "clarify_exam":
+                    return {
+                        **self._context_metadata(),
+                        "status": "exam_confirmation_clarification",
+                        "reason": "exam_not_appointment_confirmation",
+                        "booking_authorized": False,
+                        "booking_completed": False,
+                        "automatic_action_allowed": False,
+                    }
+
+                # Reuse the existing confirmation/rejection flow.
+                text = "yes" if decision == "confirmed" else "no"
+
         contextual = (
             state.stage != "waiting_request"
             or self.clarifier.pending_request is not None
@@ -856,6 +971,8 @@ class ExamConversationRouterV3(ExamConversationRouterV2):
                     **contextual_result,
                     **self._context_metadata(),
                     "status": "faq_pending",
+                    "language": contextual_result.get("language") or state.language,
+                    "faq_response_language": contextual_result.get("language"),
                     "reason": "contextual_faq_preserved",
                     "resume_stage": (
                         "waiting_laterality"
@@ -966,6 +1083,95 @@ class ExamConversationRouterV3(ExamConversationRouterV2):
                 "booking_authorized": False,
                 "automatic_action_allowed": False,
             }
+
+        # STEP111_CONTEXTUAL_CT
+        import unicodedata
+
+        request_key = unicodedata.normalize(
+            "NFKD", text.casefold()
+        )
+
+        request_key = "".join(
+            c for c in request_key
+            if not unicodedata.combining(c)
+        )
+
+        request_key = " ".join(
+            request_key.strip().rstrip(".!").split()
+        )
+
+        ct_pending = getattr(
+            self, "_pending_generic_ct_state", None
+        ) is state
+
+        region_replies = {
+            "thorax": "I want to book a chest CT scan",
+            "le thorax": "I want to book a chest CT scan",
+            "thoracique": "I want to book a chest CT scan",
+            "chest": "I want to book a chest CT scan",
+            "the chest": "I want to book a chest CT scan",
+            "abdomen": "I want to book an abdominal CT scan",
+            "l'abdomen": "I want to book an abdominal CT scan",
+            "abdominal": "I want to book an abdominal CT scan",
+            "the abdomen": "I want to book an abdominal CT scan",
+        }
+
+        generic_fr = re.fullmatch(
+            r"(?:bonjour\s*,?\s*)?"
+            r"(?:je voudrais|je souhaite|je veux)"
+            r"\s+(?:faire|passer)\s+un\s+scanner",
+            request_key
+        )
+
+        generic_en = re.fullmatch(
+            r"(?:i need|i want|i would like|"
+            r"i would like to have|i want to book)"
+            r"\s+a\s+ct scan",
+            request_key
+        )
+
+        if not state.pending_intents and not state.exam:
+
+            if generic_fr or generic_en:
+
+                state.language = "fr" if generic_fr else "en"
+
+                self._pending_generic_ct_state = state
+
+                return {
+                    "status": "needs_clarification",
+                    "reason": "ct_region_required",
+                    "language": state.language,
+                    "booking_authorized": False,
+                    "automatic_action_allowed": False,
+                }
+
+            if ct_pending and request_key in region_replies:
+
+                original_language = state.language
+
+                if request_key in {
+                    "thorax", "le thorax", "thoracique"
+                }:
+                    text = "Je voudrais faire un scanner thoracique"
+
+                elif request_key in {
+                    "l'abdomen", "abdominal"
+                } or (
+                    request_key == "abdomen"
+                    and original_language == "fr"
+                ):
+                    text = "Je voudrais faire un scanner abdominal"
+
+                else:
+                    text = region_replies[request_key]
+
+                self._pending_generic_ct_state = None
+
+            elif ct_pending:
+
+                # Do not silently combine arbitrary requests.
+                self._pending_generic_ct_state = None
 
         # New requests use the multilingual pipeline.
         result = self.multilingual_pipeline.process(text)

@@ -1,8 +1,8 @@
-﻿export function createSpeechDetector(stream, onSpeechEnd, options = {}) {
+export function createSpeechDetector(stream, onSpeechEnd, options = {}) {
   const {
-    threshold = 0.018,
-    silenceMs = 1100,
-    minSpeechMs = 250,
+    threshold = 0.012,
+    silenceMs = 750,
+    minSpeechMs = 120,
     maxDurationMs = 20000
   } = options
 

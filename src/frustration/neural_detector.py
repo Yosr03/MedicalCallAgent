@@ -1,10 +1,61 @@
-﻿import torch
+
+# STEP110_SHARED_MODELS
+from functools import lru_cache
+
+@lru_cache(maxsize=4)
+def _shared_pretrained(factory, model_name, **kwargs):
+    return factory.from_pretrained(model_name, **kwargs)
+
+import torch
 import joblib
 
 from torch import nn
 from transformers import AutoTokenizer, AutoModel
 from sklearn.preprocessing import normalize
 from time import perf_counter
+
+
+
+# STEP112_SHARED_FRUSTRATION_RESOURCES
+from pathlib import Path as _ResourcePath
+from functools import lru_cache as _resource_cache
+from threading import RLock as _ResourceLock
+
+_frustration_resource_lock = _ResourceLock()
+
+
+def _resource_key(path):
+    resolved = _ResourcePath(path).resolve()
+    stat = resolved.stat()
+    return (
+        str(resolved),
+        stat.st_mtime_ns,
+        stat.st_size
+    )
+
+
+@_resource_cache(maxsize=2)
+def _load_frustration_checkpoint(key):
+    return torch.load(
+        key[0],
+        map_location="cpu",
+        weights_only=True
+    )
+
+
+@_resource_cache(maxsize=2)
+def _load_frustration_features(key):
+    return joblib.load(key[0])
+
+
+def _shared_frustration_checkpoint(key):
+    with _frustration_resource_lock:
+        return _load_frustration_checkpoint(key)
+
+
+def _shared_frustration_features(key):
+    with _frustration_resource_lock:
+        return _load_frustration_features(key)
 
 
 class NeuralFrustrationDetector:
@@ -14,24 +65,20 @@ class NeuralFrustrationDetector:
         model_path="models/frustration_mlp_v3.pt",
         features_path="models/frustration_hybrid_features.joblib",
     ):
-        self.checkpoint = torch.load(
-            model_path,
-            map_location="cpu",
-            weights_only=True,
-        )
+        self.checkpoint = _shared_frustration_checkpoint(_resource_key(model_path))
 
-        self.features = joblib.load(features_path)
+        self.features = _shared_frustration_features(_resource_key(features_path))
 
         self.threshold = float(
             self.checkpoint["threshold"]
         )
 
-        self.tokenizer = AutoTokenizer.from_pretrained(
+        self.tokenizer = _shared_pretrained(AutoTokenizer,
             self.checkpoint["encoder_name"],
             local_files_only=True,
         )
 
-        self.encoder = AutoModel.from_pretrained(
+        self.encoder = _shared_pretrained(AutoModel,
             self.checkpoint["encoder_name"],
             local_files_only=True,
         ).eval()

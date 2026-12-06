@@ -1,4 +1,12 @@
-﻿import time
+
+# STEP110_SHARED_MODELS
+from functools import lru_cache
+
+@lru_cache(maxsize=4)
+def _shared_pretrained(factory, model_name, **kwargs):
+    return factory.from_pretrained(model_name, **kwargs)
+
+import time
 
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
@@ -15,10 +23,10 @@ class MedicalTranslator:
 
     def _load_french_model(self):
         if self.model is None:
-            self.tokenizer = AutoTokenizer.from_pretrained(
+            self.tokenizer = _shared_pretrained(AutoTokenizer,
                 self.MODEL_NAME
             )
-            self.model = AutoModelForSeq2SeqLM.from_pretrained(
+            self.model = _shared_pretrained(AutoModelForSeq2SeqLM,
                 self.MODEL_NAME
             )
             self.model.eval()
