@@ -111,7 +111,6 @@ Le parcours textuel integre Gemini, la frustration, la reservation transactionne
 | Faster-Whisper | Transcription vocale |
 | Piper TTS | Synthèse vocale |
 | SQLite | Agenda et rendez-vous simulés |
-| Streamlit | Interface de consultation de l'agenda |
 | Pytest | Tests et validation |
 | Git / GitHub | Versionnement et collaboration |
 
