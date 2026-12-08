@@ -141,13 +141,10 @@ Le pipeline textuel prend en charge :
 
 - Français.
 - Anglais.
-- Arabizi tunisien dans un vocabulaire métier contrôlé.
 
 La traduction automatique est complétée par un mécanisme de vérification des informations importantes : modalité, région anatomique, latéralité, négation et préférences temporelles.
 
 Une restauration temporelle contrôlée a été développée pour certaines omissions de traduction non ambiguës.
-
-L'Arabizi repose actuellement sur une normalisation spécialisée et non sur un traducteur généraliste.
 
 ### 5.3 Identification des examens
 
@@ -204,8 +201,6 @@ Exemples :
 |---|---|
 | Tomorrow morning | Demain matin |
 | Demain après-midi | Demain, de 12h à 18h |
-| Ghodwa sbe7 | Demain matin |
-| Ba3d ghodwa | Après-demain |
 | Next week | Semaine prochaine |
 
 La recherche SQLite prend en compte :
