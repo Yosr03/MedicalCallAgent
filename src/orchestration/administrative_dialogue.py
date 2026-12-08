@@ -106,13 +106,23 @@ _ADMIN_EN_RESPONSES = {'Bien sur. Quel est votre nom et votre prenom ?': 'Of cou
 
 
 def normalize_admin_date(text, reference):
-    import calendar
+    import re
+    import unicodedata
+    from datetime import datetime
 
-    value = normalize(text).strip(".! ")
+    value = unicodedata.normalize("NFKD", text.casefold())
+    value = "".join(
+        c for c in value
+        if not unicodedata.combining(c)
+    )
+    value = value.replace("\u2019", "'")
+    value = " ".join(value.strip(" .!?").split())
 
-    # Preserve ISO dates and unsupported expressions.
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        return value
+        try:
+            return datetime.fromisoformat(value).date().isoformat()
+        except ValueError:
+            return text
 
     relative = {
         "today": "aujourd'hui",
@@ -123,48 +133,138 @@ def normalize_admin_date(text, reference):
     if value in relative:
         return relative[value]
 
-    months = {
-        name.casefold(): i
-        for i, name in enumerate(calendar.month_name)
-        if i
+    prefixes = [
+        "mon rendez-vous est prevu",
+        "mon rendez vous est prevu",
+        "mon rendez-vous est",
+        "mon rendez vous est",
+        "mon rendez-vous etait",
+        "mon rendez vous etait",
+        "my appointment is scheduled for",
+        "my appointment is",
+        "my appointment was",
+        "c'est",
+        "it is",
+        "it was"
+    ]
+
+    for prefix in prefixes:
+        if value.startswith(prefix + " "):
+            value = value[len(prefix):].strip()
+            break
+
+    value = value.replace("-", " ").replace(",", " ")
+    tokens = value.split()
+
+    weekdays = {
+        "lundi", "mardi", "mercredi", "jeudi",
+        "vendredi", "samedi", "dimanche",
+        "monday", "tuesday", "wednesday",
+        "thursday", "friday", "saturday", "sunday"
     }
 
-    months.update({
-        name.casefold(): i
-        for i, name in enumerate(calendar.month_abbr)
-        if i
-    })
+    while tokens and (
+        tokens[0] in {"le", "on", "the"}
+        or tokens[0] in weekdays
+    ):
+        tokens.pop(0)
 
-    value = re.sub(r"^(?:on|the)\s+", "", value)
-
-    first = re.fullmatch(
-        r"([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?"
-        r"(?:,?\s+(\d{4}))?",
-        value
+    french_months = (
+        "janvier", "fevrier", "mars", "avril",
+        "mai", "juin", "juillet", "aout",
+        "septembre", "octobre", "novembre", "decembre"
     )
 
-    second = re.fullmatch(
-        r"(\d{1,2})(?:st|nd|rd|th)?"
-        r"\s+(?:of\s+)?([a-z]+)"
-        r"(?:,?\s+(\d{4}))?",
-        value
+    english_months = (
+        "january", "february", "march", "april",
+        "may", "june", "july", "august",
+        "september", "october", "november", "december"
     )
 
-    if first:
-        month, day, year = first.groups()
-    elif second:
-        day, month, year = second.groups()
+    months = {
+        month: number
+        for names in (french_months, english_months)
+        for number, month in enumerate(names, 1)
+    }
+
+    french_days = (
+        "premier", "deux", "trois", "quatre",
+        "cinq", "six", "sept", "huit", "neuf",
+        "dix", "onze", "douze", "treize",
+        "quatorze", "quinze", "seize",
+        "dix sept", "dix huit", "dix neuf",
+        "vingt", "vingt et un", "vingt deux",
+        "vingt trois", "vingt quatre", "vingt cinq",
+        "vingt six", "vingt sept", "vingt huit",
+        "vingt neuf", "trente", "trente et un"
+    )
+
+    english_days = (
+        "first", "second", "third", "fourth",
+        "fifth", "sixth", "seventh", "eighth",
+        "ninth", "tenth", "eleventh", "twelfth",
+        "thirteenth", "fourteenth", "fifteenth",
+        "sixteenth", "seventeenth", "eighteenth",
+        "nineteenth", "twentieth", "twenty first",
+        "twenty second", "twenty third",
+        "twenty fourth", "twenty fifth",
+        "twenty sixth", "twenty seventh",
+        "twenty eighth", "twenty ninth",
+        "thirtieth", "thirty first"
+    )
+
+    days = {"un": 1}
+
+    for names in (french_days, english_days):
+        for number, name in enumerate(names, 1):
+            days[name] = number
+
+    year = reference.year
+
+    if tokens and re.fullmatch(r"\d{4}", tokens[-1]):
+        year = int(tokens.pop())
+
+    positions = [
+        i for i, token in enumerate(tokens)
+        if token in months
+    ]
+
+    if len(positions) != 1:
+        return text
+
+    index = positions[0]
+    month = months[tokens[index]]
+
+    if index == 0:
+        day_tokens = tokens[1:]
+    elif index == len(tokens) - 1:
+        day_tokens = tokens[:index]
     else:
         return text
 
-    # Do not guess the year of an existing appointment.
-    if month not in months or year is None:
+    if day_tokens and day_tokens[-1] == "of":
+        day_tokens.pop()
+
+    if day_tokens and day_tokens[0] == "the":
+        day_tokens.pop(0)
+
+    day_text = " ".join(day_tokens)
+
+    numeric = re.fullmatch(
+        r"(\d{1,2})(?:er|st|nd|rd|th)?",
+        day_text
+    )
+
+    day = (
+        int(numeric.group(1))
+        if numeric else days.get(day_text)
+    )
+
+    if day is None:
         return text
 
     try:
-        return datetime(
-            int(year), months[month], int(day)
-        ).date().isoformat()
+        return datetime(year, month, day).date().isoformat()
     except ValueError:
         return text
 
@@ -188,6 +288,7 @@ class AdministrativeDialogue:
         self.slots = []
         self.selected = None
         self.attempts = 0
+        self.lookup_attempts = 0
 
     def response(self, status, message, **extra):
         if self.language == "en":
@@ -263,10 +364,10 @@ class AdministrativeDialogue:
         )
 
     def format_slot(self, slot):
-        dt = datetime.fromisoformat(slot["start_time"])
-        if self.language == "en":
-            return dt.strftime("%d/%m/%Y at %H:%M")
-        return dt.strftime("%d/%m/%Y a %Hh%M")
+        from src.llm.response_renderer import format_slot_time
+        return format_slot_time(
+            slot["start_time"], self.language
+        )
 
     def process(self, text):
 
@@ -384,12 +485,8 @@ class AdministrativeDialogue:
 
         if self.stage == "date":
 
-            date_text = (
-                normalize_admin_date(
-                    text, self.reference or datetime.now()
-                )
-                if self.language == "en"
-                else text
+            date_text = normalize_admin_date(
+                text, self.reference or datetime.now()
             )
 
             constraints = extract_temporal_constraints(
@@ -416,6 +513,30 @@ class AdministrativeDialogue:
                 day,
                 self.exam_id
             )
+
+            if result["status"] == "appointment_not_found":
+                self.lookup_attempts += 1
+
+                if self.lookup_attempts < 2:
+                    self.name = None
+                    self.age = None
+                    self.exam_id = None
+                    self.exam_name = None
+
+                    message = (
+                        "Je n'ai pas retrouve votre rendez-vous. "
+                        "Verifions ensemble vos informations. "
+                        "Quel est votre nom et votre prenom ?"
+                    )
+
+                    if self.language == "en":
+                        message = (
+                            "I could not find your appointment. "
+                            "Let us check your information again. "
+                            "What is your first and last name?"
+                        )
+
+                    return self.ask("name", message)
 
             # Remove identity data after lookup.
             self.name = None
@@ -451,12 +572,8 @@ class AdministrativeDialogue:
 
         if self.stage == "new_date":
 
-            date_text = (
-                normalize_admin_date(
-                    text, self.reference or datetime.now()
-                )
-                if self.language == "en"
-                else text
+            date_text = normalize_admin_date(
+                text, self.reference or datetime.now()
             )
 
             result = search_dynamic_availability(

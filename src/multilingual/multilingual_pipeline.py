@@ -22,13 +22,23 @@ def is_exact_catalogue_exam(text):
         normalize(text)
     )
 
+    aliases = {
+        "irm du cerveau": "irm cerebrale",
+        "irm de cerveau": "irm cerebrale"
+    }
+
+    normalized = aliases.get(normalized, normalized)
+
     try:
         with Path("data/exams/catalogue_examens.csv").open(
             encoding="utf-8-sig"
         ) as f:
             matches = [
                 row for row in csv.DictReader(f)
-                if normalize(row["exam_name"]) == normalized
+                if aliases.get(
+                    normalize(row["exam_name"]),
+                    normalize(row["exam_name"])
+                ) == normalized
             ]
     except (OSError, ValueError):
         return False

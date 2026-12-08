@@ -1084,6 +1084,50 @@ class ExamConversationRouterV3(ExamConversationRouterV2):
                 "automatic_action_allowed": False,
             }
 
+        # STEP121_CONTEXTUAL_MRI
+        if not state.pending_intents and not state.exam:
+
+            pending_mri = getattr(
+                self, "_pending_generic_mri", None
+            )
+
+            pending_language = (
+                pending_mri[1]
+                if pending_mri and pending_mri[0] is state
+                else None
+            )
+
+            mri_action = contextual_mri_request(
+                text, pending_language
+            )
+
+            if mri_action and mri_action[0] == "clarify":
+
+                state.language = mri_action[1]
+
+                self._pending_generic_mri = (
+                    state, state.language
+                )
+
+                self._pending_generic_ct_state = None
+
+                return {
+                    "status": "needs_clarification",
+                    "reason": "ct_region_required",
+                    "language": state.language,
+                    "booking_authorized": False,
+                    "automatic_action_allowed": False,
+                }
+
+            if mri_action and mri_action[0] == "complete":
+
+                text = mri_action[1]
+                self._pending_generic_mri = None
+
+            elif pending_language:
+
+                self._pending_generic_mri = None
+
         # STEP111_CONTEXTUAL_CT
         import unicodedata
 
@@ -1438,4 +1482,86 @@ class ExamConversationRouterV3(ExamConversationRouterV2):
 
         return result
 
+def contextual_mri_request(text, pending_language=None):
+    import re
+    import unicodedata
 
+    key = unicodedata.normalize("NFKD", text.casefold())
+    key = "".join(
+        c for c in key
+        if not unicodedata.combining(c)
+    )
+    key = key.replace("\u2019", "'")
+    key = " ".join(key.strip(" .!?").split())
+
+    french = re.fullmatch(
+        r"(?:bonjour[, ]+)?"
+        r"(?:(?:je voudrais|je souhaite|je veux|"
+        r"j'aimerais) +)?"
+        r"(?:(?:faire|passer) +)?"
+        r"(?:une +)?irm",
+        key
+    )
+
+    english = re.fullmatch(
+        r"(?:(?:i need|i want|i would like|"
+        r"i would like to have|i want to book) +)?"
+        r"(?:an? +)?mri(?: scan)?",
+        key
+    )
+
+    if french:
+        return "clarify", "fr"
+
+    if english:
+        return "clarify", "en"
+
+    if pending_language not in {"fr", "en"}:
+        return None
+
+    region = re.sub(
+        r"^(?:du |de la |de l'|des |"
+        r"le |la |les |l'|of the |the )",
+        "",
+        key
+    ).strip()
+
+    regions = {
+        "cerveau": ("cerebrale", "brain"),
+        "cerebrale": ("cerebrale", "brain"),
+        "brain": ("cerebrale", "brain"),
+        "genou": ("du genou", "knee"),
+        "knee": ("du genou", "knee"),
+        "epaule": ("de l'epaule", "shoulder"),
+        "shoulder": ("de l'epaule", "shoulder"),
+        "abdomen": ("abdominale", "abdomen"),
+        "abdominale": ("abdominale", "abdomen"),
+        "pelvis": ("pelvienne", "pelvis"),
+        "pelvienne": ("pelvienne", "pelvis"),
+        "rachis lombaire": ("lombaire", "lumbar spine"),
+        "lombaire": ("lombaire", "lumbar spine"),
+        "lumbar spine": ("lombaire", "lumbar spine"),
+        "rachis cervical": ("cervicale", "cervical spine"),
+        "cervical spine": ("cervicale", "cervical spine")
+    }
+
+    region = re.sub(
+        r"^(?:une irm |irm |an mri |mri )",
+        "",
+        region
+    )
+    region = re.sub(
+        r"^(?:du |de la |de l'|of the |of |the )",
+        "",
+        region
+    ).strip()
+
+    if region not in regions:
+        return None
+
+    fr_region, en_region = regions[region]
+
+    if pending_language == "fr":
+        return "complete", "Je voudrais faire une IRM " + fr_region
+
+    return "complete", "I would like to book an MRI of the " + en_region

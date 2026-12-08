@@ -220,7 +220,7 @@ def is_expected_administrative_identity(text, stage):
 
         r"assistant|human|humain|"
 
-        r"but|mais|and|et"
+        r"but|mais|and|et|je|vous|tu|il|elle|you|we|they|this|that|oui|non|yes|no|pas|not|never|merci|thanks|scanner|irm|mri|radio|rendez-vous|appointment|comprends|understand|attendre|waiting|nul|nulle|bad|terrible"
 
         r")\b",
 
@@ -242,9 +242,9 @@ def is_expected_administrative_identity(text, stage):
 
         match = re.fullmatch(
 
-            r"(?:je m'appelle|mon nom est|"
+            r"(?:(?:je m'appelle|mon nom est|"
 
-            r"my name is)\s+"
+            r"my name is|je suis|i am)\s+)?"
 
             r"([a-z]+(?:[-'][a-z]+)*"
 
@@ -799,6 +799,39 @@ class AppointmentConversation(ExamConversationRouterV3):
 
 
 
+
+
+        # STEP126_RESTORE_TEMPORAL_CONTEXT
+        temporal_context = getattr(
+            self, "_step126_temporal_context", None
+        )
+
+        if temporal_context:
+            context_state, preference = temporal_context
+
+            if context_state is state:
+                from src.appointment.temporal_constraints import (
+                    extract_temporal_constraints
+                )
+
+                current_constraints = extract_temporal_constraints(
+                    request, reference=self.reference
+                )
+
+                if current_constraints["status"] == "no_preference":
+                    request = preference["date"]
+
+                    period = preference["period"]
+
+                    if period:
+                        request += " " + period
+
+                elif current_constraints["status"] == "parsed":
+                    # A newer explicit preference takes priority.
+                    # Never overwrite an explicit patient correction.
+                    pass
+
+            self._step126_temporal_context = None
 
         availability = search_dynamic_availability(
 
@@ -3200,8 +3233,30 @@ class AppointmentConversation(ExamConversationRouterV3):
 
 
 
-        expected_identity = (
+        booking_identity_stage = None
 
+        if (
+            getattr(self, "_booking_state", None) is state
+            and getattr(
+                self, "_final_confirmation_pending", False
+            )
+        ):
+            if getattr(self, "_patient_name", None) is None:
+                booking_identity_stage = "name"
+            elif getattr(self, "_patient_age", None) is None:
+                booking_identity_stage = "age"
+
+        expected_booking_identity = (
+            booking_identity_stage is not None
+            and not getattr(self, "_frustration_pending", False)
+            and lexical["label"] == 0
+            and neural["label"] == 1
+            and is_expected_administrative_identity(
+                text, booking_identity_stage
+            )
+        )
+
+        expected_identity = expected_booking_identity or (
             admin_context is not None
 
             and getattr(self, "_admin_state", None) is state
@@ -3225,6 +3280,39 @@ class AppointmentConversation(ExamConversationRouterV3):
         )
 
 
+
+        # STEP123_EXPECTED_ANATOMICAL_ANSWER
+        from src.orchestration.exam_conversation_router_v3 import (
+            contextual_mri_request
+        )
+
+        pending_mri = getattr(
+            self.router, "_pending_generic_mri", None
+        )
+
+        if pending_mri is None:
+            pending_mri = getattr(
+                self, "_pending_generic_mri", None
+            )
+
+        expected_anatomy = False
+
+        if (
+            pending_mri
+            and pending_mri[0] is state
+            and lexical["label"] == 0
+            and not getattr(self, "_frustration_pending", False)
+        ):
+            contextual = contextual_mri_request(
+                text, pending_mri[1]
+            )
+
+            expected_anatomy = bool(
+                contextual and contextual[0] == "complete"
+            )
+
+        if expected_anatomy:
+            expected_identity = True
 
         if expected_identity:
 

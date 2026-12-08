@@ -178,11 +178,26 @@ def appointments(
             a.patient_age,
             a.exam_id,
             a.status,
+            CASE
+                WHEN a.status = 'cancelled' THEN 'cancelled'
+                WHEN a.status = 'confirmed'
+                  AND datetime(s.end_time) <= datetime('now', 'localtime')
+                  THEN 'completed'
+                WHEN a.status = 'confirmed' AND EXISTS (
+                    SELECT 1 FROM appointment_history h
+                    WHERE h.appointment_id = a.appointment_id
+                      AND h.action = 'reschedule'
+                ) THEN 'modified_confirmed'
+                ELSE a.status
+            END AS display_status,
             s.start_time,
             s.end_time
         FROM appointments a
         JOIN slots s ON a.slot_id = s.slot_id
-        WHERE a.status = 'confirmed' AND s.status = 'booked'
+        WHERE (
+            (a.status = 'confirmed' AND s.status = 'booked')
+            OR a.status = 'cancelled'
+        )
     """
 
     params = []
@@ -195,7 +210,7 @@ def appointments(
         query += " AND a.exam_id = ?"
         params.append(exam_id)
 
-    query += " ORDER BY s.start_time ASC, a.appointment_id ASC"
+    query += " ORDER BY         CASE WHEN datetime(s.end_time) <= datetime('now', 'localtime')              THEN 1 ELSE 0 END ASC,         a.created_at DESC, a.appointment_id DESC"
 
     with closing(connect()) as connection:
         rows = connection.execute(

@@ -167,6 +167,38 @@ def render_faq(result, language):
 def format_slot_time(value, language="fr"):
     from datetime import datetime
 
+    if language == "en":
+        try:
+            dt = datetime.fromisoformat(value)
+        except (ValueError, TypeError):
+            return value
+
+        days = (
+            "Monday", "Tuesday", "Wednesday",
+            "Thursday", "Friday", "Saturday", "Sunday"
+        )
+        months = (
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        )
+
+        suffix = "th"
+        if not 11 <= dt.day % 100 <= 13:
+            suffix = {1: "st", 2: "nd", 3: "rd"}.get(
+                dt.day % 10, "th"
+            )
+
+        hour = dt.hour % 12 or 12
+        period = "AM" if dt.hour < 12 else "PM"
+
+        return (
+            f"{days[dt.weekday()]}, "
+            f"{months[dt.month - 1]} "
+            f"{dt.day}{suffix}, {dt.year}, "
+            f"at {hour}:{dt.minute:02d} {period}"
+        )
+
     if language != "fr":
         return value
 

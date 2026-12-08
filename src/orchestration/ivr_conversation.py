@@ -202,6 +202,46 @@ def controlled_ivr_faq(text):
 
 
 
+    import re
+
+    french = re.fullmatch(
+        r"(?:(?:est ce que) )?"
+        r"(?:vous etes|etes vous|vous serez|"
+        r"le centre est|votre centre est)"
+        r" ouvert(?:e|s|es)?"
+        r" (?:le |les )?dimanches?",
+        value
+    )
+
+    french_short = re.fullmatch(
+        r"(?:vous ouvrez|ouvrez vous)"
+        r" (?:le |les )?dimanches?",
+        value
+    )
+
+    english = re.fullmatch(
+        r"(?:are you|is your centre|is your center)"
+        r" open (?:on )?sundays?",
+        value
+    )
+
+    english_short = re.fullmatch(
+        r"do you open (?:on )?sundays?",
+        value
+    )
+
+    if french or french_short:
+        return (
+            "fr",
+            "Quels sont vos horaires d'ouverture ?"
+        )
+
+    if english or english_short:
+        return (
+            "en",
+            "What are your opening hours?"
+        )
+
     return aliases.get(value)
 
 
@@ -1143,6 +1183,259 @@ class IVRConversation:
 
 
 
+        # STEP121_FINAL_MRI_CONTEXT
+        from src.orchestration.exam_conversation_router_v3 import (
+            contextual_mri_request
+        )
+
+        router = self.agent.router
+        pending = getattr(router, "_pending_generic_mri", None)
+
+        pending_language = (
+            pending[1]
+            if pending and pending[0] is state
+            else None
+        )
+
+        if (
+            self.branch in {None, "new_appointment"}
+            and state.stage == "waiting_request"
+            and not state.exam
+            and not state.pending_intents
+        ):
+            mri = contextual_mri_request(
+                text, pending_language
+            )
+
+            if mri and mri[0] == "clarify":
+                self.language = mri[1]
+                self.branch = "new_appointment"
+
+            elif mri and mri[0] == "complete":
+                self.language = pending_language
+                self.branch = "new_appointment"
+                text = mri[1]
+                router._pending_generic_mri = None
+
+
+        # STEP125_CONTROLLED_COMPOUND_DISPATCH
+
+        if (
+            self.branch in {None, "general_information"}
+            and state.stage == "waiting_request"
+            and not state.exam
+            and not state.pending_intents
+            and not self.agent.clarifier.pending_request
+        ):
+            compound = split_controlled_compound_request(text)
+
+            if compound:
+                self.language = compound["language"]
+                self.branch = "general_information"
+
+                answers = []
+                total_calls = 0
+                faq_success = True
+
+                for question in compound["faq"]:
+
+                    faq_result = self.agent.process(question)
+
+                    total_calls += int(
+                        faq_result.get("llm_calls_this_turn") or 0
+                    )
+
+                    if (
+                        faq_result.get("handoff_reason")
+                        or "handoff" in faq_result.get("status", "")
+                        or self.agent.router.dialogue.state.stage
+                        == "human_transfer_required"
+                    ):
+                        self.branch = "human_transfer"
+                        return {
+                            **faq_result,
+                            "llm_calls_this_turn": total_calls
+                        }
+
+                    if (
+                        faq_result.get("status") != "faq_answered"
+                        or not faq_result.get("response")
+                        or total_calls > 0
+                    ):
+                        faq_success = False
+                        break
+
+                    answers.append(faq_result["response"])
+
+                if not faq_success:
+                    return {
+                        **faq_result,
+                        "llm_calls_this_turn": total_calls,
+                        "booking_authorized": False,
+                        "automatic_action_allowed": False
+                    }
+
+                if compound["booking"]:
+                    self.branch = "new_appointment"
+                    self._additional_help = False
+
+                    booking_result = self.process(
+                        compound["booking"]
+                    )
+
+                    total_calls += int(
+                        booking_result.get(
+                            "llm_calls_this_turn"
+                        ) or 0
+                    )
+
+                    if (
+                        booking_result.get("handoff_reason")
+                        or "handoff" in booking_result.get("status", "")
+                    ):
+                        return booking_result
+
+                    return {
+                        **booking_result,
+                        "response": " ".join(
+                            answers + [
+                                booking_result.get("response", "")
+                            ]
+                        ),
+                        "multi_intent_processed": True,
+                        "llm_calls_this_turn": total_calls,
+                        "booking_authorized": False,
+                        "automatic_action_allowed": False
+                    }
+
+                self._additional_help = True
+
+                closing = (
+                    " Is there anything else I can help you with?"
+                    if self.language == "en"
+                    else " Puis-je vous aider pour autre chose ?"
+                )
+
+                return {
+                    "status": "waiting_additional_help",
+                    "response": " ".join(answers) + closing,
+                    "response_language": self.language,
+                    "ivr_branch": self.branch,
+                    "multi_intent_processed": True,
+                    "llm_calls_this_turn": total_calls,
+                    "booking_authorized": False,
+                    "booking_completed": False,
+                    "automatic_action_allowed": False
+                }
+
+
+        # STEP126_TEMPORAL_BOOKING_CONTEXT
+        if (
+            self.branch in {None, "new_appointment"}
+            and state.stage == "waiting_request"
+            and not state.exam
+            and not state.pending_intents
+            and not self.agent.clarifier.pending_request
+            and not getattr(self.agent, "_frustration_pending", False)
+        ):
+            temporal_booking = parse_booking_before_exam(
+                text,
+                reference=getattr(self.agent, "reference", None)
+            )
+
+            if temporal_booking:
+                self.language = temporal_booking["language"]
+                self.branch = "new_appointment"
+                self.invalid_choices = 0
+                state.language = self.language
+
+                self.agent._step126_temporal_context = (
+                    state, temporal_booking
+                )
+
+                from datetime import date
+
+                day = date.fromisoformat(
+                    temporal_booking["date"]
+                )
+
+                weekdays_fr = [
+                    "lundi", "mardi", "mercredi",
+                    "jeudi", "vendredi", "samedi", "dimanche"
+                ]
+
+                months_fr = [
+                    "janvier", "fevrier", "mars", "avril",
+                    "mai", "juin", "juillet", "aout",
+                    "septembre", "octobre", "novembre",
+                    "decembre"
+                ]
+
+                weekdays_en = [
+                    "Monday", "Tuesday", "Wednesday",
+                    "Thursday", "Friday", "Saturday", "Sunday"
+                ]
+
+                months_en = [
+                    "January", "February", "March", "April",
+                    "May", "June", "July", "August",
+                    "September", "October", "November", "December"
+                ]
+
+                period = temporal_booking["period"]
+
+                if self.language == "fr":
+                    day_label = (
+                        weekdays_fr[day.weekday()] + " "
+                        + str(day.day) + " "
+                        + months_fr[day.month - 1]
+                    )
+
+                    period_label = {
+                        "morning": " le matin",
+                        "afternoon": " l'apres-midi",
+                        "evening": " le soir",
+                        None: ""
+                    }[period]
+
+                    response = (
+                        "D'accord, pour " + day_label
+                        + period_label
+                        + ". Quel type d'examen souhaitez-vous effectuer ?"
+                    )
+
+                else:
+                    day_label = (
+                        weekdays_en[day.weekday()] + ", "
+                        + months_en[day.month - 1] + " "
+                        + str(day.day)
+                    )
+
+                    period_label = {
+                        "morning": " in the morning",
+                        "afternoon": " in the afternoon",
+                        "evening": " in the evening",
+                        None: ""
+                    }[period]
+
+                    response = (
+                        "Of course, for " + day_label
+                        + period_label
+                        + ". Which examination would you like to book?"
+                    )
+
+                return {
+                    "status": "ivr_qualified",
+                    "response": response,
+                    "response_language": self.language,
+                    "ivr_branch": self.branch,
+                    "temporal_constraints": temporal_booking["constraints"],
+                    "llm_calls_this_turn": 0,
+                    "booking_authorized": False,
+                    "booking_completed": False,
+                    "automatic_action_allowed": False
+                }
+
         # Controlled FAQ aliases must be resolved
 
         # before availability detection and IVR menus.
@@ -1699,3 +1992,263 @@ class IVRConversation:
             "booking_completed": False
 
         }
+
+# STEP125_CONTROLLED_COMPOUND_REQUEST
+
+def split_controlled_compound_request(text):
+    import re
+    import unicodedata
+
+    if not isinstance(text, str):
+        return None
+
+    value = "".join(
+        c for c in unicodedata.normalize(
+            "NFKD", text.casefold()
+        )
+        if not unicodedata.combining(c)
+    )
+
+    value = value.replace("\u2019", "'")
+    value = " ".join(value.split()).strip(" .!?")
+
+    if re.search(
+        r"\b(?:urgence|urgent|emergency|"
+        r"annuler|cancel|modifier|reschedule|"
+        r"douleur|pain|respirer|breathing|"
+        r"enceinte|pregnant|allergie|allergy|"
+        r"secretaire|secretary|agent|"
+        r"mais|but|sans|without|"
+        r"ne|not|never|cannot|pas)\b",
+        value
+    ):
+        return None
+
+    parts = re.split(
+        r"\s*,?\s+\b(?:et|and)\b\s+"
+        r"|[;?]\s*",
+        value
+    )
+
+    parts = [
+        x.strip(" ,.!?")
+        for x in parts if x.strip(" ,.!?")
+    ]
+
+    if len(parts) not in {2, 3}:
+        return None
+
+    faq = []
+    booking = None
+    language = None
+
+    for part in parts:
+
+
+        # STEP126_SUNDAY_COMPOUND_FAQ
+        sunday_fr = re.fullmatch(
+            r"(?:(?:est-ce que|est ce que)\s+)?"
+            r"(?:(?:vous etes|etes-vous|etes vous|"
+            r"le centre est|est-il|est il)\s+)"
+            r"ouvert(?:s|e|es)?\s+"
+            r"(?:le\s+)?dimanche",
+            part
+        )
+
+        sunday_en = re.fullmatch(
+            r"(?:are you|is the centre|"
+            r"is the center)\s+"
+            r"open\s+(?:on\s+)?sundays?",
+            part
+        )
+
+        if sunday_fr or sunday_en:
+
+            current_language = (
+                "fr" if sunday_fr else "en"
+            )
+
+            if language and language != current_language:
+                return None
+
+            language = current_language
+
+            question = (
+                "Quels sont vos horaires d'ouverture ?"
+                if language == "fr"
+                else "What are your opening hours?"
+            )
+
+            if question not in faq:
+                faq.append(question)
+
+            continue
+
+        fr = re.fullmatch(
+            r"(?:(?:quels sont|quelle est|"
+            r"connaitre|savoir|"
+            r"je voudrais connaitre|"
+            r"je souhaite connaitre|"
+            r"je veux connaitre)\s+)?"
+            r"(?:(?:vos|votre|les|la)\s+)?"
+            r"(horaires(?: d'ouverture)?|adresse)",
+            part
+        )
+
+        en = re.fullmatch(
+            r"(?:(?:what are|what is|"
+            r"know|tell me|"
+            r"i would like to know|"
+            r"i want to know)\s+)?"
+            r"(?:(?:your|the)\s+)?"
+            r"(opening hours|business hours|hours|address)",
+            part
+        )
+
+        if fr or en:
+            current_language = "fr" if fr else "en"
+
+            if language and language != current_language:
+                return None
+
+            language = current_language
+
+            topic = (fr or en).group(1)
+
+            kind = (
+                "address"
+                if topic in {"adresse", "address"}
+                else "hours"
+            )
+
+            questions = {
+                "fr": {
+                    "hours": "Quels sont vos horaires d'ouverture ?",
+                    "address": "Quelle est votre adresse ?"
+                },
+                "en": {
+                    "hours": "What are your opening hours?",
+                    "address": "What is your address?"
+                }
+            }
+
+            question = questions[language][kind]
+
+            if question not in faq:
+                faq.append(question)
+
+            continue
+
+        fr_booking = re.fullmatch(
+            r"(?:je voudrais|je veux|je souhaite|"
+            r"j'aimerais)\s+"
+            r"(?:(?:prendre|fixer|reserver)\s+"
+            r"(?:un\s+)?rendez[- ]vous\s+pour\s+)?"
+            r"(?:(?:faire|passer)\s+)?"
+            r"(?:un|une)\s+"
+            r"(?:scanner|irm|radiographie|"
+            r"echographie|mammographie)"
+            r"(?:\s+[a-z'-]+){0,5}",
+            part
+        )
+
+        en_booking = re.fullmatch(
+            r"(?:i would like|i want|i need)\s+"
+            r"(?:(?:to book|to make|to schedule)\s+"
+            r"an appointment for\s+)?"
+            r"(?:(?:to have|to get)\s+)?"
+            r"(?:a|an)\s+"
+            r"(?:ct scan|mri|x-ray|"
+            r"ultrasound|mammogram)"
+            r"(?:\s+[a-z'-]+){0,5}",
+            part
+        )
+
+        if fr_booking or en_booking:
+
+            if booking is not None:
+                return None
+
+            current_language = (
+                "fr" if fr_booking else "en"
+            )
+
+            if language and language != current_language:
+                return None
+
+            language = current_language
+            booking = part
+            continue
+
+        return None
+
+    if not faq:
+        return None
+
+    if not booking and len(faq) < 2:
+        return None
+
+    return {
+        "language": language,
+        "faq": faq,
+        "booking": booking
+    }
+
+# STEP126_TEMPORAL_BOOKING_PARSER
+
+def parse_booking_before_exam(text, reference=None):
+    import re
+    from src.appointment.temporal_constraints import (
+        normalize_text,
+        extract_temporal_constraints
+    )
+
+    if not isinstance(text, str):
+        return None
+
+    value = normalize_text(text).strip(" .!?")
+
+    fr = re.fullmatch(
+        r"(?:bonjour[,]?\s+)?"
+        r"(?:je voudrais|je veux|je souhaite|"
+        r"j'aimerais)\s+"
+        r"(?:(?:prendre|fixer|reserver|avoir)\s+)?"
+        r"un\s+(?:rendez[- ]vous|rdv)\s+"
+        r"(?:pour\s+)?"
+        r"(aujourd'hui|demain|apres[- ]demain)"
+        r"(?:\s+(matin|matinee|apres[- ]midi|soir))?",
+        value
+    )
+
+    en = re.fullmatch(
+        r"(?:hello[,]?\s+)?"
+        r"(?:i would like|i want|i need)\s+"
+        r"(?:(?:to book|to make|to schedule|to have)\s+)?"
+        r"an appointment\s+"
+        r"(?:for\s+)?"
+        r"(today|tomorrow|the day after tomorrow|day after tomorrow)"
+        r"(?:\s+(morning|afternoon|evening))?",
+        value
+    )
+
+    match = fr or en
+
+    if not match:
+        return None
+
+    constraints = extract_temporal_constraints(
+        value, reference=reference
+    )
+
+    if constraints["status"] != "parsed":
+        return None
+
+    if not constraints["date_from"]:
+        return None
+
+    return {
+        "language": "fr" if fr else "en",
+        "date": constraints["date_from"],
+        "period": constraints["period"],
+        "constraints": constraints
+    }

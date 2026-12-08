@@ -1,5 +1,5 @@
 import MedicalCalendar from '../components/MedicalCalendar'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ScanHeart, LayoutDashboard, CalendarDays,
@@ -19,6 +19,36 @@ async function getData(path) {
 
 export default function SecretariatPage() {
   const navigate = useNavigate()
+
+  const dashboardRef = useRef(null)
+  const agendaRef = useRef(null)
+  const appointmentsRef = useRef(null)
+
+  const [activeSection, setActiveSection] = useState('dashboard')
+  const [calendarLoading, setCalendarLoading] = useState(true)
+
+  function navigateSection(section) {
+    setActiveSection(section)
+
+    const targets = {
+      dashboard: dashboardRef,
+      agenda: agendaRef,
+      appointments: appointmentsRef
+    }
+
+    targets[section]?.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+  }
+
+  function menuClass(section, spacing = '') {
+    return `${spacing} flex w-full items-center gap-3 rounded-xl p-4 text-left transition-colors ${
+      activeSection === section
+        ? 'bg-teal-50 font-semibold text-teal-800'
+        : 'hover:bg-slate-100'
+    }`
+  }
 
   async function logout() {
     try {
@@ -49,8 +79,12 @@ export default function SecretariatPage() {
 
   useEffect(() => {
     let cancelled = false
+    let busy = false
 
     async function load() {
+      if (busy) return
+      busy = true
+
       try {
         const params = new URLSearchParams()
         if (day) params.set('day', day)
@@ -75,6 +109,7 @@ export default function SecretariatPage() {
           setError('Impossible de charger les données de l’agenda.')
         }
       } finally {
+        busy = false
         if (!cancelled) setLoading(false)
       }
     }
@@ -98,7 +133,7 @@ export default function SecretariatPage() {
   const exams = [...new Set(rows.map(row => row.exam_name))].sort()
   const monthKey = `${selectedMonth.getFullYear()}-${String(selectedMonth.getMonth() + 1).padStart(2, '0')}`
   const filtered = rows.filter(row =>
-    row.status === 'confirmed' &&
+    ['confirmed', 'cancelled'].includes(row.status) &&
     (day || row.start_time.startsWith(monthKey)) &&
     (!exam || row.exam_name === exam)
   )
@@ -114,14 +149,10 @@ export default function SecretariatPage() {
     setPage(1)
   }, [day, exam, selectedMonth])
 
-  function changeView(value) {
-    setView('appointments')
-    setExam('')
-    setLoading(true)
-  }
+
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div ref={dashboardRef} className="min-h-screen bg-slate-50">
       <header className="flex items-center justify-between border-b bg-white px-8 py-5">
         <div className="flex items-center gap-3">
           <ScanHeart size={34} className="text-teal-700" />
@@ -140,26 +171,35 @@ export default function SecretariatPage() {
       </header>
 
       <div className="flex min-h-screen flex-col min-[760px]:flex-row">
-        <aside className="w-full shrink-0 border-r border-slate-200 bg-white p-4 min-[760px]:w-56">
+        <aside className="w-full shrink-0 border-r border-slate-200 bg-white p-4 min-[760px]:w-56 min-[760px]:sticky min-[760px]:top-0 min-[760px]:self-start">
           <p className="mb-6 text-xs font-semibold tracking-widest text-slate-400">
             SECRÉTARIAT
           </p>
 
-          <div className="mb-4 flex items-center gap-3 rounded-xl bg-teal-50 p-4 font-semibold text-teal-800">
+          <button
+            type="button"
+            onClick={() => navigateSection('dashboard')}
+            aria-current={activeSection === 'dashboard' ? 'location' : undefined}
+            className={menuClass('dashboard', 'mb-4')}
+          >
             <LayoutDashboard size={21} />
             Tableau de bord
-          </div>
+          </button>
 
           <button
-            onClick={() => changeView('slots')}
-            className="mb-2 flex w-full items-center gap-3 rounded-xl p-4 text-left hover:bg-slate-100"
+            type="button"
+            onClick={() => navigateSection('agenda')}
+            aria-current={activeSection === 'agenda' ? 'location' : undefined}
+            className={menuClass('agenda', 'mb-2')}
           >
             <CalendarDays size={21} /> Agenda médical
           </button>
 
           <button
-            onClick={() => changeView('appointments')}
-            className="flex w-full items-center gap-3 rounded-xl p-4 text-left hover:bg-slate-100"
+            type="button"
+            onClick={() => navigateSection('appointments')}
+            aria-current={activeSection === 'appointments' ? 'location' : undefined}
+            className={menuClass('appointments')}
           >
             <ClipboardList size={21} /> Rendez-vous
           </button>
@@ -178,10 +218,21 @@ export default function SecretariatPage() {
             </div>
 
             <button
-              onClick={() => setRefresh(value => value + 1)}
-              className="flex items-center gap-2 rounded-lg border bg-white px-5 py-3 text-teal-700"
+              type="button"
+              disabled={loading || calendarLoading}
+              aria-busy={loading || calendarLoading}
+              onClick={() => {
+                setLoading(true)
+                setCalendarLoading(true)
+                setRefresh(value => value + 1)
+              }}
+              className="flex items-center gap-2 rounded-lg border bg-white px-5 py-3 text-teal-700 hover:bg-teal-50 transition-colors disabled:cursor-wait disabled:opacity-60"
             >
-              <RefreshCw size={18} /> Actualiser
+              <RefreshCw
+                size={18}
+                className={loading || calendarLoading ? 'animate-spin' : ''}
+              />
+              {loading || calendarLoading ? 'Actualisation...' : 'Actualiser'}
             </button>
           </div>
 
@@ -203,7 +254,10 @@ export default function SecretariatPage() {
             ))}
           </div>
 
+          <div ref={agendaRef} className="scroll-mt-6">
           <MedicalCalendar
+            refreshToken={refresh}
+            onLoadingChange={setCalendarLoading}
             selectedDay={day}
             onMonthChange={value => {
               setSelectedMonth(value)
@@ -216,11 +270,12 @@ export default function SecretariatPage() {
               setView('appointments')
             }}
           />
+          </div>
 
-          <section className="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+          <section ref={appointmentsRef} className="mt-8 scroll-mt-6 rounded-xl border border-slate-200 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-xl font-bold">
-                Rendez-vous confirmés
+                Historique des rendez-vous
               </h3>
 
               <div className="flex flex-wrap gap-3">
@@ -287,16 +342,23 @@ export default function SecretariatPage() {
                         {row.start_time.slice(11, 16)} - {row.end_time.slice(11, 16)}
                       </td>
                       <td className="p-4">
-                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                          row.status === 'available'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-teal-50 text-teal-800'
+                        <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${
+                          (row.display_status || row.status) === 'completed'
+                            ? 'bg-slate-100 text-slate-600'
+                            : (row.display_status || row.status) === 'cancelled'
+                            ? 'bg-red-50 text-red-700'
+                            : (row.display_status || row.status) === 'modified_confirmed'
+                              ? 'bg-blue-50 text-blue-700'
+                              : 'bg-emerald-50 text-emerald-700'
                         }`}>
                           {{
                             available: 'Disponible',
                             booked: 'Réservé',
-                            confirmed: 'Confirmé'
-                          }[row.status] || row.status}
+                            confirmed: 'Confirmé',
+                             modified_confirmed: 'Modifié et confirmé',
+                             completed: 'Terminé',
+                             cancelled: 'Annulé'
+                          }[row.display_status || row.status] || row.status}
                         </span>
                       </td>
                     </tr>

@@ -124,6 +124,23 @@ export default function CallPage() {
       || result.status === 'human_handoff'
     ) {
       setStatus('handoff')
+
+      // Simulated transfer only; no real telephony connection.
+      const transferCallId = callRef.current
+
+      detectorRef.current?.stop()
+      startRingtone()
+
+      setTimeout(() => {
+        if (
+          mounted.current &&
+          !cancelled.current &&
+          callRef.current === transferCallId
+        ) {
+          stopRingtone()
+          hangUp()
+        }
+      }, 5000)
     } else {
       await startAutomaticListening()
     }

@@ -31,7 +31,7 @@ ROUTES = {
 }
 
 SEPARATOR = re.compile(
-    r"\s*,?\s+\band\b\s+"
+    r"\s*,?\s+\b(?:and|et)\b\s+"
     r"|\s*;\s*"
     r"|(?<=[?!.])\s+",
     re.IGNORECASE,
@@ -281,6 +281,28 @@ class MultiIntentSeparator:
             ):
                 if "ask_information" in evidence:
                     evidence.discard("book_appointment")
+
+            # STEP123_CONTROLLED_FAQ_SEGMENT
+            faq_segment = normalized.strip(" ,;.!?")
+            faq_segment = faq_segment.replace("\u2019", "'")
+
+            controlled_faq = re.fullmatch(
+                r"(?:(?:what are|what is|where is|"
+                r"i would like to know|i want to know|"
+                r"know|tell me|"
+                r"quels sont|quelle est|connaitre|"
+                r"conna\u00eetre|je voudrais connaitre)"
+                r"\s+)?"
+                r"(?:(?:your|the|vos|votre|les|l')\s*)?"
+                r"(?:opening hours|business hours|"
+                r"hours of operation|hours|address|"
+                r"location|horaires|horaires d'ouverture|"
+                r"adresse)",
+                faq_segment
+            )
+
+            if controlled_faq:
+                evidence.add("ask_information")
 
             if len(evidence) != 1:
                 return finish(

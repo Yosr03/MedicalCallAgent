@@ -45,7 +45,13 @@ const STATES = {
   }
 }
 
-export default function MedicalCalendar({ selectedDay, onSelect, onMonthChange }) {
+export default function MedicalCalendar({
+  selectedDay,
+  onSelect,
+  onMonthChange,
+  refreshToken = 0,
+  onLoadingChange
+}) {
   const [month, setMonth] = useState(() => {
     const now = new Date()
     return new Date(now.getFullYear(), now.getMonth(), 1)
@@ -65,6 +71,7 @@ export default function MedicalCalendar({ selectedDay, onSelect, onMonthChange }
     let busy = false
 
     setLoading(true)
+    onLoadingChange?.(true)
     setDays({})
 
     async function load() {
@@ -93,7 +100,10 @@ export default function MedicalCalendar({ selectedDay, onSelect, onMonthChange }
         if (active) setError(err.message)
       } finally {
         busy = false
-        if (active) setLoading(false)
+        if (active) {
+          setLoading(false)
+          onLoadingChange?.(false)
+        }
       }
     }
 
@@ -104,7 +114,7 @@ export default function MedicalCalendar({ selectedDay, onSelect, onMonthChange }
       active = false
       clearInterval(timer)
     }
-  }, [year, monthIndex])
+  }, [year, monthIndex, refreshToken, onLoadingChange])
 
   function dateKey(day) {
     return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`

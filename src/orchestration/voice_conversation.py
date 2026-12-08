@@ -79,9 +79,31 @@ def normalize_exam_stt_grammar(text):
 
 
 def select_stt_language(status, language, duration):
-    # Safety-first automatic detection permits
-    # emergency requests and language switching.
-    # Contextual language hints remain experimental.
+    if language not in {"fr", "en"}:
+        return None
+
+    expected = {
+        "waiting_confirmation",
+        "waiting_laterality",
+        "waiting_safety_answer",
+        "waiting_slot_selection",
+        "waiting_patient_name",
+        "waiting_patient_age",
+        "waiting_final_confirmation",
+        "admin_waiting_name",
+        "admin_waiting_age",
+        "admin_waiting_exam",
+        "admin_waiting_date",
+        "admin_waiting_new_date",
+        "admin_waiting_slot",
+        "admin_waiting_confirmation",
+        "needs_clarification"
+    }
+
+    if status in expected and duration is not None:
+        if 0 < duration <= 4.0:
+            return language
+
     return None
 
 
@@ -385,6 +407,40 @@ class VoiceConversation:
                 self.language,
                 quality.get("duration_seconds")
             )
+
+            # STEP122_ANATOMICAL_CONTEXT
+            agent = getattr(self.conversation, "agent", None)
+            router = getattr(agent, "router", None)
+            dialogue = getattr(router, "dialogue", None)
+            state = getattr(dialogue, "state", None)
+
+            pending_mri = getattr(
+                router, "_pending_generic_mri", None
+            )
+
+            if (
+                pending_mri
+                and pending_mri[0] is state
+                and pending_mri[1] in {"fr", "en"}
+                and 0 < quality.get("duration_seconds", 0) <= 4
+            ):
+                language_hint = pending_mri[1]
+
+            # STEP121_FINAL_CONTEXTUAL_STT
+            identity_stages = {
+                "waiting_patient_name",
+                "waiting_patient_age",
+                "admin_waiting_name",
+                "admin_waiting_age",
+                "admin_waiting_date",
+                "admin_waiting_exam"
+            }
+
+            if (
+                self._last_dialogue_status in identity_stages
+                and self.language in {"fr", "en"}
+            ):
+                language_hint = self.language
 
             transcription = self._get_stt().transcribe(
                 audio_path,
